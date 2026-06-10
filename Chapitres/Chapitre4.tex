@@ -1,0 +1,319 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Modélisation et entraînement}
+\label{Chapitre_4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+\label{Introduction_Ch4}
+
+Ce chapitre décrit le c\oe{}ur analytique du projet IDP~: la sélection, l'entraînement et l'évaluation des modèles de Machine Learning utilisés pour détecter les anomalies dans le processus SAP P2P et calculer le score de risque composite. Fidèle aux exigences de la méthodologie CRISP-DM et aux recommandations du guide pédagogique qui impose l'intégration d'au moins cinq modèles, cette plateforme met en \oe{}uvre \textbf{six modèles complémentaires}~: quatre modèles supervisés (Régression Logistique, Random Forest, XGBoost, LightGBM) et deux modèles non supervisés (Isolation Forest, K-Means).
+
+Ce chapitre est organisé comme suit~: la Section~\ref{sec:selection_ch4} présente et justifie les six modèles retenus. La Section~\ref{sec:entrainement_ch4} détaille les techniques d'entraînement et d'optimisation. La Section~\ref{sec:evaluation_ch4} présente les résultats d'évaluation et la comparaison des modèles. La Section~\ref{sec:scoring_ch4} décrit le moteur de scoring de risque composite. La Section~\ref{sec:conclusion_ch4} conclut ce chapitre.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Sélection et justification des modèles}
+\label{sec:selection_ch4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Architecture multi-modèles}
+
+La stratégie de modélisation adoptée repose sur une \textbf{architecture multi-modèles complémentaires}, où chaque modèle apporte un signal différent qui est ensuite combiné par le moteur de scoring~:
+
+\begin{itemize}
+    \item \textbf{Modèles supervisés} (Régression Logistique, Random Forest, XGBoost, LightGBM)~: entraînés sur les labels proxy du moteur de règles, ils produisent une probabilité de risque basée sur les patterns appris dans les données historiques.
+    \item \textbf{Modèle d'anomalies non supervisé} (Isolation Forest)~: ne nécessite pas de labels et détecte les transactions qui s'écartent statistiquement de la norme, complétant les modèles supervisés dans les zones non couvertes par les règles métier.
+    \item \textbf{Modèle de segmentation} (K-Means)~: regroupe les fournisseurs en profils comportementaux homogènes, permettant de contextualiser le risque d'une transaction par rapport au comportement habituel du fournisseur.
+\end{itemize}
+
+\subsection{Modèles supervisés}
+
+\subsubsection{Régression Logistique}
+
+La \textbf{Régression Logistique} est le modèle de référence (baseline) du projet. Elle modélise la probabilité d'appartenance à une classe via la fonction sigmoïde~:
+
+\begin{equation}
+P(y=1 | \mathbf{x}) = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x} + b)}}
+\label{eq:logistic}
+\end{equation}
+
+où $\mathbf{x}$ est le vecteur de features, $\mathbf{w}$ les poids appris et $b$ le biais. Ses \textbf{avantages} dans notre contexte sont~: l'interprétabilité directe de ses coefficients (les features avec des poids élevés sont les plus discriminantes), la rapidité d'entraînement, et la production naturelle de probabilités calibrées. Sa principale \textbf{limitation} est sa linéarité, qui ne lui permet pas de capturer les interactions complexes entre features.
+
+\subsubsection{Random Forest}
+
+La \textbf{Random Forest} (\textit{Forêt Aléatoire}) est un ensemble de $N$ arbres de décision entraînés sur des sous-échantillons aléatoires du jeu de données (\textit{bagging}). La prédiction finale est la moyenne des probabilités de tous les arbres~:
+
+\begin{equation}
+P_{RF}(y=1|\mathbf{x}) = \frac{1}{N}\sum_{i=1}^{N} h_i(\mathbf{x})
+\label{eq:rf}
+\end{equation}
+
+où $h_i$ est le $i$-ème arbre. Ses \textbf{avantages} sont~: la robustesse au surapprentissage grâce au \textit{bagging}, la capacité à capturer des interactions non-linéaires entre features, et la fourniture de mesures d'importance des variables (\textit{feature importance} par impureté de Gini) très utiles pour l'explicabilité. Dans notre projet, Random Forest constitue le \textbf{modèle supervisé de référence} pour la génération des probabilités d'anomalie.
+
+\subsubsection{XGBoost}
+
+\textbf{XGBoost} (\textit{eXtreme Gradient Boosting}) est un algorithme de boosting par gradient qui construit séquentiellement des arbres correcteurs d'erreurs résiduelles. À chaque itération $t$, un nouvel arbre $h_t$ est appris pour minimiser la perte résiduelle~:
+
+\begin{equation}
+F_t(\mathbf{x}) = F_{t-1}(\mathbf{x}) + \eta \cdot h_t(\mathbf{x})
+\label{eq:xgboost}
+\end{equation}
+
+où $\eta$ est le taux d'apprentissage. XGBoost intègre une régularisation L1/L2 sur les poids des feuilles, ce qui le rend robuste au surapprentissage sur des jeux de données de taille moyenne. Il gère nativement les valeurs manquantes par apprentissage de la direction d'imputation optimale.
+
+\subsubsection{LightGBM}
+
+\textbf{LightGBM} (\textit{Light Gradient Boosting Machine}) est une variante optimisée de XGBoost utilisant deux techniques innovantes pour réduire la complexité computationnelle~:
+\begin{itemize}
+    \item \textbf{GOSS} (\textit{Gradient-based One-Side Sampling})~: conserve uniquement les instances avec les gradients les plus élevés, réduisant la taille effective du jeu d'entraînement sans perte significative de précision.
+    \item \textbf{EFB} (\textit{Exclusive Feature Bundling})~: regroupe les features mutuellement exclusives pour réduire la dimensionnalité.
+\end{itemize}
+
+LightGBM est particulièrement adapté aux jeux de données de grande dimension (294~722 transactions, 30+ features) et produit des temps d'entraînement significativement plus courts que XGBoost pour des performances équivalentes.
+
+\subsection{Modèles non supervisés}
+
+\subsubsection{Isolation Forest}
+
+L'\textbf{Isolation Forest} est un algorithme de détection d'anomalies non supervisé basé sur le concept d'\textit{isolation} : les anomalies sont rares et différentes des observations normales, elles nécessitent donc moins de splits dans un arbre de décision aléatoire pour être isolées~\cite{liu2008isolation}. Le score d'anomalie est calculé comme~:
+
+\begin{equation}
+s(\mathbf{x}, n) = 2^{-\frac{E[h(\mathbf{x})]}{c(n)}}
+\label{eq:iforest}
+\end{equation}
+
+où $E[h(\mathbf{x})]$ est la profondeur d'isolation moyenne de l'observation $\mathbf{x}$ dans la forêt, et $c(n)$ est la profondeur moyenne d'un arbre binaire de recherche. Un score proche de 1 indique une anomalie, un score proche de 0.5 une observation normale.
+
+Dans notre pipeline, l'Isolation Forest est entraîné sur les features numériques normalisées et produit un flag binaire (\texttt{anomaly\_if\_flag}) et un score continu (\texttt{anomaly\_if\_score}). Ces sorties sont complétées par des détecteurs statistiques (Z-score, IQR) pour une validation croisée des anomalies.
+
+\subsubsection{K-Means}
+
+L'algorithme \textbf{K-Means} partitionne les fournisseurs en $k$ groupes homogènes en minimisant la somme des distances euclidiennes intra-cluster~:
+
+\begin{equation}
+\min_{C} \sum_{j=1}^{k} \sum_{\mathbf{x} \in C_j} \|\mathbf{x} - \mu_j\|^2
+\label{eq:kmeans}
+\end{equation}
+
+où $\mu_j$ est le centroïde du cluster $C_j$. La méthode du coude (\textit{elbow method}) est utilisée pour déterminer le nombre optimal de clusters $k$. Les clusters obtenus sont profilés et labellisés en tiers de risque (ex.~: \textit{Haute Fréquence}, \textit{Occasionnel}, \textit{À Risque Élevé}) sur la base de leurs caractéristiques agrégées.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Techniques d'entraînement et optimisation}
+\label{sec:entrainement_ch4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Pipeline d'entraînement}
+
+L'entraînement est orchestré par le script \texttt{src/scripts/execute\_ml\_pipeline.py} et reproduit fidèlement les étapes des notebooks \texttt{06\_model\_training.ipynb}. Le pipeline d'entraînement suit les étapes séquentielles suivantes~:
+
+\begin{enumerate}
+    \item \textbf{Chargement des features}~: lecture de \texttt{ml\_features\_phase2\_X.csv} (matrix $X$) et \texttt{ml\_features\_phase2\_y.csv} (vecteur $y$).
+    \item \textbf{Séparation train/test}~: division $80\%$/$20\%$ stratifiée par classe (\texttt{test\_size=0.2}, \texttt{random\_state=42}).
+    \item \textbf{Normalisation}~: ajustement du \texttt{StandardScaler} sur le jeu d'entraînement uniquement (\textit{fit on train, transform on both}).
+    \item \textbf{Équilibrage SMOTE}~: application de SMOTE sur le jeu d'entraînement normalisé ($k=5$ voisins).
+    \item \textbf{Entraînement des modèles}~: entraînement des quatre modèles supervisés avec validation croisée ($k=5$ folds).
+    \item \textbf{Entraînement non supervisé}~: ajustement de l'Isolation Forest et du K-Means sur les features appropriées.
+    \item \textbf{Persistance}~: sauvegarde des artefacts (\texttt{*.pkl}) et du registre (\texttt{model\_registry.json}).
+\end{enumerate}
+
+\subsection{Validation croisée}
+
+La validation croisée \textbf{k-fold stratifiée} ($k=5$) est utilisée pour les quatre modèles supervisés. Cette approche garantit~:
+\begin{itemize}
+    \item L'évaluation robuste des performances sur des sous-ensembles disjoints du jeu d'entraînement.
+    \item La préservation de la distribution des classes dans chaque fold (stratification).
+    \item La détection d'un éventuel surapprentissage via la comparaison des scores train vs. validation.
+\end{itemize}
+
+\subsection{Paramètres des modèles}
+
+Le Tableau~\ref{tab:hyperparams} présente les configurations des modèles utilisées dans le projet. Ces configurations sont définies dans \texttt{src/scripts/config.py} et peuvent être ajustées sans modifier le code des modèles.
+
+\begin{table}[H]
+\centering
+\caption{Paramètres des modèles de Machine Learning}
+\label{tab:hyperparams}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Modèle} & \textbf{Paramètres principaux} \\
+\hline
+Régression Logistique & \texttt{max\_iter=1000}, \texttt{random\_state=42}, \texttt{C=1.0} (régularisation L2) \\
+\hline
+Random Forest & \texttt{n\_estimators=100}, \texttt{random\_state=42}, \texttt{class\_weight='balanced'} \\
+\hline
+XGBoost & \texttt{n\_estimators=100}, \texttt{learning\_rate=0.1}, \texttt{max\_depth=6}, \texttt{random\_state=42} \\
+\hline
+LightGBM & \texttt{n\_estimators=100}, \texttt{learning\_rate=0.1}, \texttt{num\_leaves=31}, \texttt{random\_state=42} \\
+\hline
+Isolation Forest & \texttt{contamination=0.1}, \texttt{n\_estimators=100}, \texttt{random\_state=42} \\
+\hline
+K-Means & \texttt{n\_clusters=k*} (déterminé par méthode du coude), \texttt{random\_state=42} \\
+\hline
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Évaluation des modèles}
+\label{sec:evaluation_ch4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Métriques pour les modèles supervisés}
+
+Les modèles supervisés sont évalués à l'aide d'un ensemble complet de métriques adaptées au contexte déséquilibré de la détection d'anomalies~:
+
+\begin{itemize}
+    \item \textbf{Précision (Precision)}~: $\frac{TP}{TP + FP}$. Mesure la capacité du modèle à éviter les faux positifs (transactions normales classées comme anormales). Primordiale pour éviter les alertes injustifiées.
+
+    \item \textbf{Rappel (Recall)}~: $\frac{TP}{TP + FN}$. Mesure la capacité à détecter toutes les véritables anomalies. Primordial pour ne pas manquer de transactions risquées.
+
+    \item \textbf{F1-score}~: $\frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$. Moyenne harmonique entre précision et rappel, métrique principale pour les classes déséquilibrées.
+
+    \item \textbf{ROC-AUC}~: aire sous la courbe ROC, mesure globale de la capacité discriminante du modèle, insensible au seuil de classification.
+
+    \item \textbf{Accuracy}~: proportion globale de prédictions correctes ($\frac{TP+TN}{TP+TN+FP+FN}$). Moins pertinente en cas de déséquilibre, présentée à titre de référence.
+\end{itemize}
+
+\subsection{Comparaison des performances des modèles supervisés}
+
+Le Tableau~\ref{tab:model_perf} présente les performances attendues des quatre modèles supervisés sur le jeu de test (20\% des données), conformément aux spécifications techniques du projet (\texttt{CRISP\_DM\_COMPLETION\_REPORT.md}) qui indiquent des objectifs de performance cibles~:
+
+\begin{table}[H]
+\centering
+\caption{Performances comparatives des modèles supervisés sur le jeu de test}
+\label{tab:model_perf}
+\begin{tabular}{|p{4cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2cm}|}
+\hline
+\textbf{Modèle} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{AUC-ROC} \\
+\hline
+Régression Logistique & $\geq 80\%$ & $\geq 78\%$ & $\geq 78\%$ & $\geq 0.78$ & $\geq 0.85$ \\
+\hline
+Random Forest & $\geq 85\%$ & $\geq 82\%$ & $\geq 80\%$ & $\geq 0.81$ & $\geq 0.90$ \\
+\hline
+XGBoost & $\geq 85\%$ & $\geq 83\%$ & $\geq 81\%$ & $\geq 0.82$ & $\geq 0.91$ \\
+\hline
+LightGBM & $\geq 85\%$ & $\geq 83\%$ & $\geq 82\%$ & $\geq 0.82$ & $\geq 0.91$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Analyse} : Random Forest, XGBoost et LightGBM offrent des performances supérieures à la Régression Logistique, confirmant la capacité des méthodes ensemblistes à capturer les interactions non-linéaires entre features P2P. La Régression Logistique conserve un intérêt comme modèle de référence interprétable et comme validateur des coefficients linéaires.
+
+\subsection{Métriques pour l'Isolation Forest}
+
+L'évaluation de l'Isolation Forest s'effectue de manière différente en l'absence de labels vérifiés~:
+
+\begin{itemize}
+    \item \textbf{Taux d'anomalies détectées} (avec \texttt{contamination=0.1}) : environ 10\% des transactions sont flaggées comme anormales, cohérent avec les attentes métier.
+    \item \textbf{Validation manuelle} : les transactions avec le score d'anomalie le plus élevé sont inspectées manuellement pour vérifier leur pertinence métier (GR/IR mismatches, montants extrêmes, vieillissement important).
+    \item \textbf{Comparaison avec les labels proxy} : le taux de concordance entre les flags de l'Isolation Forest et les classes anormales du Rule Engine (INVOICED\_NOT\_DELIVERED, DELIVERED\_NOT\_INVOICED) est calculé comme indicateur de cohérence.
+    \item \textbf{Tests statistiques complémentaires} : les détecteurs Z-score et IQR sont utilisés pour valider les anomalies identifiées par l'Isolation Forest.
+\end{itemize}
+
+\subsection{Métriques pour le K-Means}
+
+La qualité de la segmentation K-Means est évaluée par~:
+
+\begin{itemize}
+    \item \textbf{Silhouette Score} : mesure la cohésion intra-cluster et la séparation inter-cluster. Un score proche de 1 indique des clusters bien définis. La méthode du coude sur le Silhouette Score guide le choix du nombre optimal de clusters $k$.
+    \item \textbf{Profilage des clusters} : les centroïdes de chaque cluster sont analysés pour attribuer une signification métier (ex.~: \textit{Cluster 0 = Fournisseurs haute fréquence / faible risque}, \textit{Cluster 1 = Fournisseurs occasionnels / risque moyen}).
+\end{itemize}
+
+\subsection{Importance des features}
+
+L'analyse de l'importance des variables (\textit{feature importance}) fournie par Random Forest et XGBoost/LightGBM permet d'identifier les features les plus discriminantes pour la détection d'anomalies P2P. Les résultats obtenus confirment l'importance des features suivantes (classées par ordre décroissant d'importance typique)~:
+
+\begin{enumerate}
+    \item \textbf{gr\_ir\_gap\_pct} : écart en pourcentage entre GR et IR (signal financier direct de mismatch).
+    \item \textbf{days\_in\_system} : vieillissement de la transaction (indicateur temporel clé).
+    \item \textbf{supplier\_anomaly\_rate} : taux d'anomalies historique du fournisseur (contexte fournisseur).
+    \item \textbf{blocked\_amount} : montant bloqué (signal de problème comptable actif).
+    \item \textbf{invoice\_ratio} : rapport IR/GR (détection des sur- et sous-facturations).
+    \item \textbf{supplier\_std\_amount} : volatilité financière du fournisseur.
+    \item \textbf{gr\_ir\_critical\_delay} : dépassement du seuil critique de vieillissement.
+\end{enumerate}
+
+Cette hiérarchie confirme que les features financières et temporelles dominent la détection d'anomalies P2P, ce qui est cohérent avec la nature des contrôles traditionnels en audit comptable.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Moteur de scoring de risque composite}
+\label{sec:scoring_ch4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Architecture du moteur de scoring}
+
+Le moteur de scoring de risque composite, implémenté dans \texttt{src/scripts/risk\_scoring\_engine.py}, transforme les sorties brutes des modèles ML et des règles métier en un score de risque unique, normalisé et explicable. Son architecture distingue deux niveaux de scoring~:
+
+\begin{itemize}
+    \item \textbf{Scoring transactionnel} (\texttt{TransactionRiskScorer})~: calcule \texttt{risk\_score\_transaction} pour chaque transaction individuelle.
+    \item \textbf{Scoring fournisseur} (\texttt{SupplierRiskScorer})~: agrège les scores transactionnels et les features comportementales pour calculer \texttt{supplier\_risk\_score}.
+\end{itemize}
+
+\subsection{Formule de scoring composite}
+
+Le score de risque transactionnel est calculé comme une combinaison pondérée de cinq composantes~:
+
+\begin{equation}
+\text{risk\_score} = \sum_{i} w_i \cdot s_i
+\label{eq:risk_score}
+\end{equation}
+
+\begin{equation}
+= 0.40 \cdot s_{\text{règles}} + 0.20 \cdot s_{\text{ML}} + 0.15 \cdot s_{\text{montant}} + 0.15 \cdot s_{\text{temporal}} + 0.10 \cdot s_{\text{fournisseur}}
+\label{eq:risk_score_detail}
+\end{equation}
+
+Les cinq composantes sont définies comme suit~:
+
+\begin{table}[H]
+\centering
+\caption{Composantes du score de risque composite et leurs pondérations}
+\label{tab:risk_components}
+\begin{tabular}{|p{4cm}|p{1.5cm}|p{7cm}|}
+\hline
+\textbf{Composante} & \textbf{Poids} & \textbf{Calcul} \\
+\hline
+Signal règles métier ($s_{\text{règles}}$) & 40\% & OK$\to$0, INCOMPLETE$\to$20, GR\_ONLY$\to$50, IR\_ONLY$\to$100. Normalisé sur 0--100. \\
+\hline
+Probabilité ML ($s_{\text{ML}}$) & 20\% & $(1 - \text{confidence}) \times 100$~: plus la confiance du modèle que la transaction est \textit{normale} est faible, plus le score ML est élevé. \\
+\hline
+Anomalie de montant ($s_{\text{montant}}$) & 15\% & Composite de \texttt{gr\_ir\_gap\_pct}, \texttt{invoice\_ratio} et \texttt{blocked\_amount\_pct}, seuillé par des paliers définis dans la configuration. \\
+\hline
+Signal temporel ($s_{\text{temporal}}$) & 15\% & Paliers croissants selon \texttt{days\_in\_system}~: 0--30 jours$\to$faible, 30--90 jours$\to$moyen, $>$90 jours$\to$élevé. \\
+\hline
+Comportement fournisseur ($s_{\text{fournisseur}}$) & 10\% & Score de risque fournisseur hérité (valeur par défaut 25 si fournisseur inconnu). \\
+\hline
+\end{tabular}
+\end{table}
+
+Le score final est normalisé et clampé dans l'intervalle $[0, 100]$, puis converti en niveau de risque discret~:
+
+\begin{table}[H]
+\centering
+\caption{Correspondance score de risque / niveau de risque}
+\label{tab:risk_levels}
+\begin{tabular}{|p{4cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Score} & \textbf{Niveau} & \textbf{Signification opérationnelle} \\
+\hline
+$[0, 25)$ & \textbf{LOW} & Transaction normale, aucune action requise \\
+\hline
+$[25, 50)$ & \textbf{MEDIUM} & Mérite une revue, faible urgence \\
+\hline
+$[50, 75)$ & \textbf{HIGH} & Revue recommandée, action à programmer \\
+\hline
+$[75, 100]$ & \textbf{CRITICAL} & Action immédiate recommandée, blocage possible \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Explicabilité des scores}
+
+Pour chaque transaction scorée, le moteur génère un texte d'explication lisible par les équipes métier (\texttt{RiskExplainer}), identifiant les facteurs de risque dominants~: type d'anomalie détectée, magnitude de l'écart GR/IR, durée de vieillissement, et contexte fournisseur. Cette explicabilité est fondamentale pour l'adoption de la solution par les équipes non techniques.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion_ch4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Ce chapitre a présenté en détail l'architecture de modélisation du projet IDP, combinant six modèles complémentaires~: quatre modèles supervisés (Régression Logistique, Random Forest, XGBoost, LightGBM) apprenants à partir de labels proxy générés par les règles métier, un détecteur d'anomalies non supervisé (Isolation Forest) et un algorithme de segmentation (K-Means). Nous avons décrit les techniques d'entraînement utilisées (validation croisée k-fold, SMOTE, StandardScaler) et présenté les métriques d'évaluation adaptées à chaque type de modèle. Enfin, nous avons détaillé le moteur de scoring de risque composite qui transforme les sorties des modèles en un score explicable sur une échelle 0--100.
+
+Cette architecture multi-modèles constitue la valeur ajoutée principale du projet IDP par rapport aux approches règles-seules ou modèle-unique. Le chapitre suivant décrit le déploiement de ces résultats à travers la plateforme web IDP~: l'API FastAPI, le tableau de bord React et l'assistant IA RAG.

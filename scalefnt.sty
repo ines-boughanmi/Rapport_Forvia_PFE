@@ -1,0 +1,6 @@
+\ProvidesPackage{scalefnt}[2016/01/01 Rescale fonts, by Will Robertson]
+
+\newcommand*\scalefont[1]{%
+  \fontsize{\the\dimexpr #1\f@size pt\relax}%
+           {\the\dimexpr #1\baselineskip\relax}%
+  \selectfont}

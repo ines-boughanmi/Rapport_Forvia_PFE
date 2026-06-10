@@ -1,0 +1,57 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\addstarredchapter{Introduction générale}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+La transformation numérique de l'industrie manufacturière s'accélère à un rythme sans précédent, portée par l'essor de l'intelligence artificielle, du Big Data et des plateformes analytiques avancées. Dans ce contexte, la maîtrise des risques opérationnels et financiers constitue un enjeu stratégique de premier ordre pour les grandes entreprises. Le processus \textbf{Procure-to-Pay (P2P)}, qui couvre l'ensemble du cycle allant de la commande d'achat jusqu'au paiement du fournisseur, représente l'un des flux les plus critiques et les plus exposés aux anomalies dans les systèmes de gestion d'entreprise tels que \textbf{SAP}.
+
+Chez FORVIA, septième équipementier automobile mondial, ce processus génère chaque année plusieurs centaines de milliers de transactions impliquant des milliers de fournisseurs répartis dans le monde entier. L'ampleur de ces volumes rend les contrôles manuels traditionnels insuffisants : les anomalies de rapprochement GR/IR (Goods Receipt / Invoice Receipt), le vieillissement non contrôlé des factures et l'absence de vision consolidée du risque fournisseur constituent autant de vulnérabilités susceptibles d'engendrer des pertes financières significatives et des écarts de conformité.
+
+\vspace{4mm}
+
+\textbf{Présentation du projet et de son importance}
+
+\vspace{2mm}
+
+C'est dans ce contexte industriel exigeant que s'inscrit ce projet de fin d'études, réalisé au sein du centre \textbf{FIT (Faurecia Informatique Tunisie)} de FORVIA. Le projet consiste en le développement d'\textbf{IDP --- Intelligent Data Platform}, une plateforme intelligente de surveillance et d'analyse des risques dans le processus SAP P2P. Cette plateforme repose sur une approche hybride combinant des règles métier déterministes et des modèles de Machine Learning afin de calculer un score de risque composite pour chaque transaction et chaque fournisseur.
+
+L'intérêt de ce projet est à la fois scientifique, technique et opérationnel. Sur le plan scientifique, il met en \oe{}uvre une approche multi-modèles (classification supervisée, détection d'anomalies non supervisée et segmentation) pour répondre à une problématique réelle de surveillance de processus industriels. Sur le plan technique, il intègre un pipeline de Machine Learning complet~--- de l'ingestion des données brutes SAP jusqu'au déploiement d'une API REST et d'un tableau de bord interactif. Sur le plan opérationnel, il offre aux équipes achats et finance un outil de priorisation qui réduit significativement la charge de revue manuelle et accélère la détection des anomalies critiques.
+
+\vspace{4mm}
+
+\textbf{Objectifs et enjeux}
+
+\vspace{2mm}
+
+Les objectifs principaux de ce projet sont~:
+
+\begin{itemize}
+    \item Développer un \textbf{pipeline de Machine Learning} capable d'ingérer les extraits SAP P2P, d'en extraire des caractéristiques pertinentes et d'appliquer plusieurs modèles complémentaires (Régression Logistique, Random Forest, XGBoost, LightGBM, Isolation Forest, K-Means) pour produire un score de risque composite fiable.
+    \item Concevoir un \textbf{moteur de règles métier} (Rule Engine) qui codifie les contrôles P2P standards de FORVIA~: détection des mismatches GR/IR, vieillissement des factures, anomalies de montants.
+    \item Déployer une \textbf{API REST} (FastAPI) exposant les résultats de l'analyse en temps quasi-réel, sécurisée par authentification JWT.
+    \item Développer un \textbf{tableau de bord web interactif} (React) permettant aux analystes de visualiser les KPI globaux, d'explorer les profils fournisseurs à 360°, de filtrer les transactions à risque et d'interagir avec un assistant IA conversationnel basé sur la technologie RAG (\textit{Retrieval-Augmented Generation}).
+\end{itemize}
+
+Les défis majeurs de ce projet résident dans l'absence de données de fraude labellisées (nécessitant le recours à une supervision par proxy et à des méthodes non supervisées), dans la complexité de l'ingénierie des features à partir de données SAP hétérogènes, et dans la nécessité de produire des scores à la fois précis et explicables pour les équipes métier.
+
+\vspace{4mm}
+
+\textbf{Structure du rapport}
+
+\vspace{2mm}
+
+Ce rapport est organisé en cinq chapitres qui suivent la progression logique du projet~:
+
+\begin{itemize}
+    \item \textbf{Chapitre 1 : Cadre du projet} --- Présente l'entreprise d'accueil FORVIA et le centre FIT, expose la problématique du processus SAP P2P, décrit la solution proposée (IDP) et détaille la méthodologie CRISP-DM adoptée ainsi que la planification du projet.
+
+    \item \textbf{Chapitre 2 : État de l'art} --- Situe le projet dans son contexte technologique en présentant les concepts et outils mobilisés (Machine Learning, détection d'anomalies, NLP/RAG, FastAPI, React) et analyse les solutions existantes de surveillance P2P afin de justifier les choix effectués.
+
+    \item \textbf{Chapitre 3 : Compréhension et préparation des données} --- Décrit les sources et la structure des données SAP P2P exploitées, présente l'analyse exploratoire, détaille le pipeline de nettoyage et de normalisation, et expose la démarche d'ingénierie des features qui a permis de construire plus de 30 variables pertinentes en 5 catégories.
+
+    \item \textbf{Chapitre 4 : Modélisation et entraînement} --- Présente et justifie le choix des six modèles de Machine Learning utilisés, décrit les techniques d'entraînement (validation croisée, SMOTE, normalisation), et analyse les performances obtenues à l'aide de métriques adaptées.
+
+    \item \textbf{Chapitre 5 : Déploiement et application web} --- Décrit l'architecture de déploiement de la plateforme IDP~: API FastAPI, tableau de bord React, intégration de l'assistant IA RAG, et discute les perspectives d'industrialisation et de mise en production à grande échelle.
+\end{itemize}
+
+Une conclusion générale synthétise les apports du projet, analyse ses limites et propose des axes d'amélioration pour les travaux futurs.

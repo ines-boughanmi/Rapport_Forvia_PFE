@@ -1,0 +1,361 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Déploiement et application web}
+\label{Chapitre_5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+\label{Introduction_Ch5}
+
+La phase de déploiement constitue l'aboutissement du cycle CRISP-DM~: elle transforme les résultats du pipeline ML en une plateforme opérationnelle utilisable par les équipes métier. Ce chapitre décrit l'architecture de déploiement de la plateforme IDP, qui repose sur trois composantes interdépendantes~: un \textbf{backend REST} développé avec FastAPI, un \textbf{tableau de bord web interactif} construit avec React et TypeScript, et un \textbf{assistant IA conversationnel} basé sur la technologie RAG. Nous présentons également une \textbf{restitution complémentaire Power BI} associée à des workflows d'alerte automatisés via \textbf{Power Automate}, ainsi que les perspectives d'industrialisation complète intégrant les pratiques MLOps, la conteneurisation Docker et la surveillance continue des modèles.
+
+Ce chapitre est structuré comme suit~: la Section~\ref{sec:backend_ch5} décrit l'API REST FastAPI. La Section~\ref{sec:frontend_ch5} présente le tableau de bord React. La Section~\ref{sec:chatbot_ch5} détaille l'assistant IA RAG. La Section~\ref{sec:powerbi_ch5} présente la restitution Power BI et l'automatisation des alertes via Power Automate. La Section~\ref{sec:mlops_ch5} discute les perspectives MLOps et d'industrialisation. La Section~\ref{sec:conclusion_ch5} conclut ce chapitre.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Backend REST avec FastAPI}
+\label{sec:backend_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Architecture de l'API}
+
+Le backend de la plateforme IDP est développé avec \textbf{FastAPI} (Python 3.10+). L'application est structurée selon le patron d'architecture en couches~:
+
+\begin{itemize}
+    \item \textbf{Couche \textit{routers}}~: handlers HTTP groupés par domaine fonctionnel, responsables de la validation des entrées et du formatage des réponses.
+    \item \textbf{Couche \textit{services}}~: logique métier encapsulée (chargement des données, orchestration du scoring, agrégations).
+    \item \textbf{Couche \textit{models}}~: schémas Pydantic pour la validation des requêtes/réponses.
+    \item \textbf{Couche \textit{auth}}~: authentification JWT avec gestion des tokens.
+    \item \textbf{Couche \textit{db}}~: connexion à la base de données SQLite pour le développement.
+\end{itemize}
+
+\subsection{Endpoints principaux}
+
+Le Tableau~\ref{tab:api_endpoints} présente les endpoints principaux exposés par l'API IDP~:
+
+\begin{table}[H]
+\centering
+\caption{Principaux endpoints de l'API REST FastAPI}
+\label{tab:api_endpoints}
+\begin{tabular}{|p{1.5cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Fonctionnalité} \\
+\hline
+POST & \texttt{/auth/token} & Authentification~: génération d'un token JWT \\
+\hline
+GET & \texttt{/analytics/risk-distribution} & Distribution des niveaux de risque (KPI global) \\
+\hline
+GET & \texttt{/analytics/overview} & Métriques globales de la plateforme \\
+\hline
+GET & \texttt{/transactions} & Liste filtrée des transactions avec scores de risque \\
+\hline
+GET & \texttt{/transactions/\{id\}} & Détail d'une transaction avec explication du risque \\
+\hline
+GET & \texttt{/risk/score/\{transaction\_id\}} & Score de risque complet d'une transaction \\
+\hline
+GET & \texttt{/risk/explain/\{transaction\_id\}} & Explication détaillée du risque transactionnel \\
+\hline
+GET & \texttt{/suppliers} & Liste des fournisseurs avec scores de risque agrégés \\
+\hline
+GET & \texttt{/suppliers/\{id\}} & Profil 360° d'un fournisseur \\
+\hline
+GET & \texttt{/supplier360/\{id\}} & Vue 360° enrichie (comportement, cluster, transactions) \\
+\hline
+GET & \texttt{/alerts} & Alertes actives (transactions CRITICAL/HIGH) \\
+\hline
+GET & \texttt{/executive} & KPIs résumés pour la vue direction \\
+\hline
+POST & \texttt{/api/chatbot/query} & Requête à l'assistant IA RAG \\
+\hline
+GET & \texttt{/search} & Recherche plein-texte dans transactions et fournisseurs \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Authentification JWT}
+
+La sécurisation de l'API repose sur un mécanisme d'\textbf{authentification par token JWT} (\textit{JSON Web Token})~\cite{jwt_rfc7519}. Le flux d'authentification est le suivant~:
+
+\begin{enumerate}
+    \item L'utilisateur envoie ses identifiants (\texttt{username}, \texttt{password}) à l'endpoint \texttt{POST /auth/token}.
+    \item Le serveur valide les identifiants via la couche \texttt{api/auth/password.py} (hachage bcrypt).
+    \item En cas de succès, un token JWT signé (HS256, TTL configurable) est renvoyé.
+    \item Les endpoints protégés utilisent la dépendance \texttt{get\_current\_user} (via \texttt{api/auth/dependencies.py}) pour vérifier la signature du token et extraire l'identité de l'utilisateur.
+\end{enumerate}
+
+\subsection{Chargement et mise en cache des données}
+
+Le service \textbf{DataLoaderService} (\texttt{api/services/data\_loader.py}) gère l'ingestion des données de production dans l'API~:
+
+\begin{itemize}
+    \item Au démarrage de l'application, les datasets \texttt{transactions\_risk.csv} et \texttt{supplier\_risk.csv} sont chargés en mémoire sous forme de DataFrames Pandas.
+    \item Un index de recherche par clé primaire (\texttt{transaction\_id}, \texttt{supplier\_id}) est construit en mémoire (dictionnaire Python) pour des accès en $O(1)$.
+    \item Les agrégations précalculées (distributions, top risques, métriques temporelles) sont mises en cache pour éviter des recalculs coûteux à chaque requête.
+    \item Cette architecture in-memory est adaptée au contexte de prototypage~; en production, un RDBMS (PostgreSQL) ou un entrepôt de données (Snowflake) remplacerait cette approche.
+\end{itemize}
+
+\subsection{Gestion des CORS et déploiement local}
+
+L'API intègre une configuration \textbf{CORS} (\textit{Cross-Origin Resource Sharing}) via le middleware FastAPI, permettant au frontend React (servi sur un port différent) d'effectuer des requêtes cross-origin en développement. En production, les origins autorisées seraient restreintes aux domaines de confiance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Tableau de bord web interactif (React)}
+\label{sec:frontend_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Architecture du frontend}
+
+Le tableau de bord est développé avec \textbf{React 18} + \textbf{TypeScript} + \textbf{Vite}, selon le patron d'architecture composants~: des composants UI réutilisables (\texttt{SectionCard}, \texttt{KPICard}, \texttt{RiskBadge}) sont assemblés dans des composants de page qui orchestrent les appels API et l'état local. La couche \textbf{apiClient} centralise toutes les requêtes vers le backend (lecture de la variable d'environnement \texttt{VITE\_API\_BASE\_URL}).
+
+\subsection{Pages du tableau de bord}
+
+\subsubsection{Page Dashboard (Vue globale)}
+
+La page principale du tableau de bord présente une vue synthétique de l'état des risques dans le processus P2P~:
+
+\begin{itemize}
+    \item \textbf{KPI Cards}~: compteurs en temps réel du nombre total de transactions, du nombre de transactions flaggées, du nombre de cas CRITICAL et HIGH, et de la tendance de risque (hausse/baisse sur les 30 derniers jours).
+    \item \textbf{Distribution des risques}~: graphique à barres ou camembert montrant la répartition des transactions par niveau de risque (LOW/MEDIUM/HIGH/CRITICAL).
+    \item \textbf{Série temporelle}~: courbe d'évolution du volume de transactions à risque sur une fenêtre de 90 jours.
+    \item \textbf{Top fournisseurs à risque}~: liste classée des fournisseurs ayant les scores de risque agrégés les plus élevés.
+\end{itemize}
+
+\subsubsection{Page Supplier 360°}
+
+La page \textbf{Supplier 360°} offre une vue consolidée de chaque fournisseur~:
+
+\begin{itemize}
+    \item Identité du fournisseur (code SAP, nom, pays, organisation d'achat).
+    \item Score de risque agrégé avec évolution historique.
+    \item Métriques comportementales~: taux d'anomalies, volatilité des montants, délai de traitement moyen, taux de problèmes comptables.
+    \item Appartenance au cluster K-Means et label du cluster (ex.~: \textit{Haute Fréquence}, \textit{Fournisseur Risqué}).
+    \item Liste des transactions récentes les plus risquées avec liens de drill-down.
+\end{itemize}
+
+\subsubsection{Page Transactions}
+
+La page des transactions permet une analyse granulaire et filtrable~:
+
+\begin{itemize}
+    \item Tableau paginé avec tri multi-colonnes (score, montant, date, fournisseur).
+    \item Filtres dynamiques par niveau de risque, fournisseur, période, type d'anomalie.
+    \item Badge coloré indiquant le niveau de risque pour chaque ligne.
+    \item Accès au détail de la transaction incluant le score décomposé par composante et l'explication textuelle générée par le moteur de risque.
+\end{itemize}
+
+\subsubsection{Page Alertes}
+
+La page des alertes liste toutes les transactions classées CRITICAL ou HIGH, exportables en CSV pour les workflows d'investigation. Des indicateurs de tendance permettent de suivre l'évolution du nombre d'alertes dans le temps.
+
+\subsubsection{Page Executive}
+
+La page exécutive présente des KPIs résumés destinés au management~: économies potentielles identifiées (estimation basée sur les transactions bloquées), couverture de risque, benchmark versus la période précédente.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Assistant IA conversationnel (RAG Chatbot)}
+\label{sec:chatbot_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Architecture du module RAG}
+
+L'assistant IA est implémenté selon l'architecture RAG décrite dans le chapitre État de l'art. La Figure~\ref{fig:rag_architecture} illustre le flux de traitement d'une requête utilisateur.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/architecture_idp.png}
+    \caption{Architecture de la plateforme IDP incluant le module RAG}
+    \label{fig:rag_architecture}
+\end{figure}
+
+Le flux de traitement d'une requête est le suivant~:
+
+\begin{enumerate}
+    \item \textbf{Requête utilisateur}~: l'analyste pose une question en langue naturelle depuis l'interface React (page \texttt{/chatbot}).
+    \item \textbf{Encodage sémantique}~: la requête est encodée en vecteur dense de 384 dimensions par le modèle \texttt{all-MiniLM-L6-v2} (\textit{sentence-transformers}).
+    \item \textbf{Récupération contextuelle}~: ChromaDB recherche les $k=5$ documents les plus similaires dans la collection \texttt{p2p\_rag} (indexation des fournisseurs et transactions avec leurs scores de risque).
+    \item \textbf{Construction du prompt}~: les métadonnées des documents récupérés sont assemblées en un contexte structuré injecté dans le prompt du LLM.
+    \item \textbf{Génération de la réponse}~: le contexte structuré est transmis à l'\textbf{API Groq} (modèle \textbf{\texttt{llama-3.3-70b-versatile}}), qui génère une réponse en anglais professionnel (\texttt{temperature=0.0}, \texttt{max\_tokens=900}).
+    \item \textbf{Fallback déterministe}~: si l'API Groq est indisponible (absence de clé \texttt{GROQ\_API\_KEY} ou erreur réseau), une réponse structurée est construite directement depuis les métadonnées récupérées, garantissant la disponibilité du service.
+\end{enumerate}
+
+\subsection{Choix du moteur de génération LLM~: d'Ollama vers l'API Groq}
+
+Lors des premières itérations du module RAG, le moteur de génération retenu était \textbf{Ollama}, exécuté localement (\texttt{http://127.0.0.1:11434}) avec le modèle léger \textbf{\texttt{llama3.2:1b}} (1 milliard de paramètres). Cette solution présentait l'avantage de fonctionner entièrement hors-ligne, sans dépendance à un service tiers ni clé d'API, ce qui en faisait un choix simple pour un prototypage rapide en environnement local.
+
+\vspace{2mm}
+
+Cependant, après évaluation en conditions réelles, plusieurs limites ont conduit à remplacer Ollama par l'\textbf{API Groq} (modèle \textbf{\texttt{llama-3.3-70b-versatile}}, 70 milliards de paramètres) comme moteur de génération final de la plateforme. Le Tableau~\ref{tab:ollama_vs_groq} synthétise cette comparaison.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison entre Ollama (local) et l'API Groq}
+\label{tab:ollama_vs_groq}
+\begin{tabular}{|p{3cm}|p{5.3cm}|p{5.3cm}|}
+\hline
+\textbf{Critère} & \textbf{Ollama (local, \texttt{llama3.2:1b})} & \textbf{API Groq (\texttt{llama-3.3-70b-versatile})} \\
+\hline
+Hébergement & Local, nécessite un serveur Ollama actif sur la machine hôte & Cloud, accessible via une simple requête REST avec une clé \texttt{GROQ\_API\_KEY} \\
+\hline
+Taille du modèle & 1 milliard de paramètres (modèle compact) & 70 milliards de paramètres \\
+\hline
+Qualité de génération & Réponses parfois imprécises ou peu structurées sur des contextes longs et des consignes strictes & Réponses précises, bien structurées et respectant fidèlement les consignes du prompt système (format des scores, identifiants, niveaux de risque) \\
+\hline
+Ressources matérielles & Consomme du CPU/GPU local pendant l'inférence, ce qui peut ralentir l'API FastAPI hébergée sur la même machine & Aucune ressource locale consommée~: l'inférence est déportée sur l'infrastructure Groq (LPU) \\
+\hline
+Latence & Variable selon la machine hôte, plus élevée sans GPU dédié & Très faible latence grâce à l'architecture LPU (\textit{Language Processing Unit}) optimisée pour l'inférence \\
+\hline
+Déploiement & Peu adapté à un déploiement cloud/conteneurisé léger (nécessite d'embarquer le serveur Ollama et le modèle) & Service managé, accessible depuis n'importe quel environnement de déploiement sans dépendance lourde \\
+\hline
+Coût & Gratuit (matériel local) & Gratuit dans les limites du \textit{free tier} Groq, sans investissement matériel supplémentaire \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Justification du choix final de l'API Groq :}
+
+\begin{itemize}
+    \item \textbf{Qualité de réponse supérieure}~: avec 70 milliards de paramètres contre 1 milliard pour \texttt{llama3.2:1b}, le modèle \texttt{llama-3.3-70b-versatile} respecte beaucoup plus fidèlement les règles strictes du prompt système (réponses fondées uniquement sur le contexte récupéré, refus de répondre en l'absence d'information, formatage des scores et identifiants).
+    \item \textbf{Indépendance vis-à-vis de l'infrastructure locale}~: Ollama nécessite un serveur local actif en permanence et consomme des ressources CPU/GPU partagées avec l'API FastAPI, ce qui complique le déploiement sur un serveur ou conteneur aux ressources limitées. L'API Groq, étant un service cloud, supprime cette contrainte.
+    \item \textbf{Performance d'inférence}~: l'infrastructure Groq, basée sur des processeurs LPU spécialisés, offre des temps de réponse nettement inférieurs à une inférence locale sur CPU classique.
+    \item \textbf{Simplicité d'intégration}~: l'API Groq expose un format compatible \textit{OpenAI Chat Completions}, ce qui a permis une intégration rapide via une simple requête HTTP (\texttt{requests.post}) sans dépendance lourde supplémentaire.
+\end{itemize}
+
+\vspace{2mm}
+
+L'intégration finale repose donc sur le module \texttt{groq\_service.py}, qui appelle l'endpoint \texttt{https://api.groq.com/openai/v1/chat/completions} avec le modèle \texttt{llama-3.3-70b-versatile} (\texttt{temperature=0.0}, \texttt{max\_tokens=900}), garantissant des réponses déterministes et strictement ancrées dans le contexte récupéré par ChromaDB.
+
+\subsection{Indexation des données dans ChromaDB}
+
+La collection ChromaDB \texttt{p2p\_rag} est construite au démarrage de l'API (ou à la première requête) à partir des DataFrames de production~:
+
+\begin{itemize}
+    \item \textbf{Documents fournisseurs}~: pour chaque fournisseur, un document textuel est créé~: \textit{``Supplier \{id\}: risk score \{score\}, risk level \{level\}, anomaly rate \{rate\}''}.
+    \item \textbf{Documents transactions}~: pour chaque transaction, un document similaire est créé incluant le montant, le score de risque et la classification d'anomalie.
+    \item Les embeddings sont générés en batch pour optimiser la mémoire.
+    \item La collection est mise en cache sur l'état de l'application FastAPI (\texttt{app.state.rag\_service}) pour éviter des reconstructions coûteuses.
+\end{itemize}
+
+\subsection{Interface utilisateur du chatbot}
+
+L'interface React du chatbot (\texttt{frontend/src/pages/ChatbotPage.tsx}) implémente~:
+
+\begin{itemize}
+    \item Interface de chat moderne avec bulles de dialogue utilisateur/assistant.
+    \item Auto-scroll vers le dernier message.
+    \item Indicateur de chargement pendant la génération.
+    \item Gestion d'erreurs avec messages informatifs.
+    \item Layout responsive compatible mobile.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Restitution complémentaire~: tableau de bord Power BI et automatisation des alertes}
+\label{sec:powerbi_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+En complément du dashboard web React destiné aux analystes opérationnels, une \textbf{restitution Power BI} a été développée afin de répondre aux besoins de reporting et de pilotage des équipes métier et du management de FORVIA, dans la continuité des outils de restitution déjà utilisés au sein de l'entreprise.
+
+\subsection{Tableau de bord Power BI}
+
+Le tableau de bord \textbf{Power BI} s'appuie sur les datasets de production issus du pipeline IDP (\texttt{transactions\_risk.csv}, \texttt{supplier\_risk.csv}) et se compose de \textbf{trois interfaces} complémentaires~:
+
+\begin{enumerate}
+    \item \textbf{Interface KPI Dashboard}~: présente les indicateurs clés de performance relatifs aux transactions et aux fournisseurs (volumes traités, répartition par niveau de risque, montants engagés, nombre de fournisseurs actifs, évolution temporelle des indicateurs).
+
+    \item \textbf{Interface Transactions \& Contrats}~: propose des tables détaillées permettant d'explorer les transactions individuelles ainsi que les informations contractuelles associées (commandes, accords-cadres, conditions de paiement), avec des fonctionnalités de filtrage et de tri.
+
+    \item \textbf{Interface Alertes}~: met en évidence les alertes spécifiques et les anomalies détectées (mismatches GR/IR, factures en retard, fournisseurs à risque élevé), offrant une vue synthétique destinée au suivi et à la priorisation des actions correctives par les équipes métier.
+\end{enumerate}
+
+Cette restitution Power BI est complémentaire au dashboard web React~: alors que ce dernier offre une exploration interactive et en quasi-temps réel orientée vers les profils techniques (analystes data, équipes IT), Power BI s'adresse en priorité aux utilisateurs métier déjà familiarisés avec cet outil de reporting, assurant ainsi une continuité avec les pratiques existantes de FORVIA et une adoption facilitée de la solution.
+
+\subsection{Automatisation des alertes avec Power Automate}
+
+Afin de renforcer la réactivité du dispositif de surveillance, \textbf{Power Automate} est mobilisé en appui des tableaux de bord Power BI pour déclencher et orchestrer des \textbf{flux d'alerte automatisés}. Il permet notamment de~:
+
+\begin{itemize}
+    \item Déclencher des notifications automatiques (par exemple par e-mail ou via Microsoft Teams) lorsque de nouvelles transactions à risque élevé ou de nouvelles anomalies sont identifiées dans les données de risque.
+    \item Acheminer ces notifications vers les équipes ou les responsables concernés, en fonction du type d'anomalie détectée ou du niveau de risque associé.
+    \item Réduire le délai entre la détection d'une anomalie et sa prise en charge effective par les équipes métier, en automatisant la diffusion de l'information et en limitant la dépendance à des contrôles manuels périodiques.
+\end{itemize}
+
+L'intégration de Power Automate illustre la volonté du projet de s'inscrire dans l'écosystème d'outils Microsoft déjà déployé chez FORVIA, en complément des composantes API REST, dashboard React et assistant RAG de la plateforme IDP.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Perspectives MLOps et industrialisation}
+\label{sec:mlops_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{État actuel du déploiement}
+
+La plateforme IDP développée dans ce projet est un \textbf{prototype de haute fidélité} démontrant la viabilité de l'approche sur des données réelles FORVIA. Le déploiement actuel est de type \textit{local} : l'API FastAPI est lancée directement (\texttt{uvicorn main:app}) et le frontend React est servi par le serveur de développement Vite. Les données sont chargées en mémoire depuis des fichiers CSV et les modèles sont des pickles sur le système de fichiers.
+
+\subsection{Conteneurisation avec Docker}
+
+La première étape vers l'industrialisation consiste à \textbf{conteneuriser} les différents composants avec Docker, garantissant la reproductibilité de l'environnement d'exécution~:
+
+\begin{itemize}
+    \item \textbf{Image Backend}~: image Python 3.10-slim avec FastAPI, Uvicorn, Pandas, Scikit-learn, ChromaDB et sentence-transformers. Le script de démarrage charge les données et démarre Uvicorn en mode production.
+    \item \textbf{Image Frontend}~: image Node.js pour le build React (Vite), puis image Nginx légère pour servir les fichiers statiques compilés.
+    \item \textbf{Docker Compose}~: orchestration locale des deux services avec réseau privé et variables d'environnement externalisées (\texttt{.env}).
+\end{itemize}
+
+\subsection{Pipeline CI/CD}
+
+L'intégration d'un pipeline \textbf{CI/CD} (\textit{Continuous Integration / Continuous Deployment}) permettrait d'automatiser le cycle de vie de la plateforme~:
+
+\begin{itemize}
+    \item \textbf{Phase CI}~: à chaque commit, déclenchement automatique de tests unitaires (pytest pour le backend, Jest pour le frontend), vérification de la qualité du code (linting, type-checking TypeScript), et build des images Docker.
+    \item \textbf{Phase CD}~: publication des images sur un registre (Docker Hub ou Azure Container Registry) et déploiement automatique sur l'environnement cible (serveur dédié, Azure App Service, ou cluster Kubernetes) après validation.
+\end{itemize}
+
+\subsection{Surveillance et maintenance des modèles}
+
+En production, la surveillance continue des modèles est essentielle pour détecter et traiter les dérives de performance~:
+
+\subsubsection{Métriques de surveillance}
+
+Un système de monitoring (Prometheus + Grafana) collecterait et visualiserait les métriques suivantes~:
+\begin{itemize}
+    \item \textbf{Métriques applicatives}~: latence des endpoints (p50, p95, p99), taux d'erreurs HTTP, débit (requêtes/seconde).
+    \item \textbf{Métriques ML}~: distribution des scores de risque au fil du temps, taux d'anomalies détectées, drift des distributions de features.
+    \item \textbf{Métriques business}~: nombre d'alertes générées par jour, taux de confirmation des alertes par les analystes (feedback loop).
+\end{itemize}
+
+\subsubsection{Gestion du Data Drift}
+
+Le \textbf{Data Drift} survient lorsque la distribution des données en production s'écarte de la distribution des données d'entraînement. Pour notre projet P2P, cela pourrait se manifester par~:
+\begin{itemize}
+    \item Changement des pratiques fournisseurs (nouveaux patterns de paiement après négociation de contrats).
+    \item Évolution des processus SAP internes (nouvelles organisations d'achat, nouveaux types de documents).
+    \item Saisonnalité (fin d'exercice fiscal, periods de pointe).
+\end{itemize}
+
+La détection s'effectue via des tests statistiques (Kolmogorov-Smirnov, Population Stability Index - PSI) sur les distributions des features clés. Au-delà d'un seuil critique, un \textbf{réentraînement automatique} des modèles sur les données récentes est déclenché.
+
+\subsubsection{Versioning et gestion des modèles}
+
+En production, le système de versioning des modèles (basé sur MLflow ou DVC) permettrait de~:
+\begin{itemize}
+    \item Enregistrer toutes les expériences d'entraînement avec leurs métriques et hyperparamètres.
+    \item Comparer les performances de différentes versions avant promotion en production.
+    \item Effectuer des \textbf{Canary Deployments}~: déployer la nouvelle version sur un sous-ensemble du trafic avant généralisation.
+    \item Conserver un historique complet des modèles pour la traçabilité et la conformité audit.
+\end{itemize}
+
+\subsection{Scalabilité}
+
+Pour adapter la plateforme à un usage à l'échelle du groupe FORVIA (millions de transactions, accès simultanés multi-sites)~:
+
+\begin{itemize}
+    \item \textbf{Orchestration Kubernetes}~: déploiement multi-réplicas de l'API avec équilibrage de charge, autoscaling horizontal (HPA) basé sur le CPU/mémoire.
+    \item \textbf{Base de données relationnelle}~: migration de SQLite/CSV vers PostgreSQL pour la persistance des scores et des métadonnées utilisateurs, avec indexation optimisée.
+    \item \textbf{Cache distribué}~: Redis pour le cache des agrégations fréquentes (distributions de risque, top fournisseurs).
+    \item \textbf{Scoring en streaming}~: pour une détection en quasi-temps réel, intégration d'un pipeline de streaming (Apache Kafka) permettant de scorer les transactions SAP dès leur enregistrement.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion_ch5}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Ce chapitre a présenté l'architecture de déploiement complète de la plateforme IDP, décrivant en détail les composantes opérationnelles~: l'API REST FastAPI avec ses 14 endpoints fonctionnels et son authentification JWT, le tableau de bord React avec ses cinq pages (Dashboard, Supplier 360°, Transactions, Alertes, Executive), et l'assistant IA conversationnel RAG (ChromaDB + sentence-transformers + API Groq). Nous avons également présenté la restitution complémentaire \textbf{Power BI} (interfaces KPI Dashboard, Transactions \& Contrats et Alertes) couplée à l'automatisation des workflows d'alerte via \textbf{Power Automate}, qui assure la continuité avec les outils de reporting déjà en usage chez FORVIA. Enfin, nous avons exposé les perspectives d'industrialisation~: conteneurisation Docker, pipeline CI/CD, surveillance Prometheus/Grafana, détection de Data Drift et stratégies de scalabilité pour un déploiement à l'échelle du groupe FORVIA.
+
+La plateforme IDP, dans son état actuel de prototype haute fidélité, valide la faisabilité technique et la pertinence métier de l'approche. La voie vers la production industrielle est clairement balisée et constitue un programme de travail naturel pour la suite du projet.

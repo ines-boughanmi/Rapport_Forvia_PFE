@@ -1,0 +1,179 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{État de l'art}
+\label{Chapitre_2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+\label{Introduction_Ch2}
+
+Ce chapitre présente le cadre théorique et technologique dans lequel s'inscrit le projet IDP. Nous commençons par exposer les concepts fondamentaux mobilisés~: le processus Procure-to-Pay dans les systèmes SAP, les paradigmes du Machine Learning appliqués à la détection d'anomalies financières, les architectures RAG pour les assistants conversationnels, et les technologies de développement web utilisées. Nous analysons ensuite les solutions existantes de surveillance P2P et de détection d'anomalies, afin de positionner notre approche par rapport à l'état de l'art et de justifier nos choix méthodologiques et technologiques.
+
+Ce chapitre est organisé comme suit~: la Section~\ref{sec:concepts_ch2} présente les concepts et technologies utilisés. La Section~\ref{sec:comparaison_ch2} compare notre approche aux solutions existantes. La Section~\ref{sec:conclusion_ch2} conclut ce chapitre.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Concepts et technologies utilisées}
+\label{sec:concepts_ch2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Le processus Procure-to-Pay et SAP}
+
+Le processus \textbf{Procure-to-Pay (P2P)} est le cycle opérationnel qui gère l'ensemble des étapes allant de l'expression du besoin d'achat jusqu'au règlement de la facture fournisseur. Dans un système ERP comme \textbf{SAP}, ce processus génère une traçabilité complète des mouvements financiers et logistiques au travers de plusieurs documents comptables interconnectés~:
+
+\begin{itemize}
+    \item \textbf{Purchase Order (PO)} : la commande d'achat émise vers le fournisseur, identifiée par un numéro unique (\texttt{EBELN}).
+    \item \textbf{Goods Receipt (GR)} : l'accusé de réception des marchandises ou services, qui valorise la dette envers le fournisseur.
+    \item \textbf{Invoice Receipt (IR)} : la facture électronique enregistrée dans SAP après vérification avec la commande et la réception.
+    \item \textbf{Paiement} : le virement effectué après le rapprochement des trois documents (logique du « Three-Way Match »).
+\end{itemize}
+
+Les données P2P sont historisées dans la table SAP \textbf{EKBE} (\textit{History per Purchasing Document}), qui enregistre chaque événement (réception, facturation, régularisation) sous forme de lignes horodatées. Ces données constituent la matière première de notre pipeline analytique.
+
+Les anomalies typiques du processus P2P incluent les \textbf{mismatches GR/IR} (livraison sans facture ou facture sans livraison), le \textbf{vieillissement des factures non rapprochées}, les \textbf{écarts de montants} entre commande et facture, et les \textbf{comportements fournisseurs atypiques} (volumes inhabituels, délais anormaux). Ces anomalies, si elles ne sont pas détectées rapidement, peuvent générer des pertes financières significatives~\cite{deloitte_p2p_2022}.
+
+\subsection{Machine Learning pour la détection d'anomalies financières}
+
+La détection d'anomalies dans les données financières et comptables fait appel à deux grandes familles d'approches~:
+
+\subsubsection{Approches supervisées}
+
+Les méthodes supervisées s'appuient sur des données labellisées (transactions normales vs. anormales) pour entraîner un classificateur. En l'absence de données de fraude vérifiées, une stratégie courante consiste à utiliser des \textbf{labels proxy} générés par des règles métier déterministes~\cite{chandola2009anomaly}.
+
+\begin{itemize}
+    \item \textbf{Régression Logistique} : modèle linéaire interprétable qui estime la probabilité d'appartenance à une classe. Ses coefficients permettent d'identifier directement les variables les plus discriminantes, ce qui est précieux pour l'explicabilité auprès des équipes métier.
+
+    \item \textbf{Random Forest} : ensemble de N arbres de décision entraînés sur des sous-échantillons aléatoires du jeu de données. Ce modèle présente une robustesse naturelle au bruit et fournit des mesures d'importance des variables (\textit{feature importance}) très utiles pour l'analyse forensique.
+
+    \item \textbf{XGBoost} (\textit{Extreme Gradient Boosting}) : algorithme de boosting par gradient qui construit séquentiellement des arbres correcteurs d'erreurs. Réputé pour ses performances élevées sur des données tabulaires avec des valeurs manquantes, il intègre la régularisation L1/L2 et la gestion native du déséquilibre de classes.
+
+    \item \textbf{LightGBM} (\textit{Light Gradient Boosting Machine}) : variante optimisée pour la vitesse et la mémoire, utilisant la technique GOSS (\textit{Gradient-based One-Side Sampling}) pour réduire la taille des données d'entraînement sans sacrifier la précision. Particulièrement adapté aux jeux de données volumineux.
+\end{itemize}
+
+\subsubsection{Approches non supervisées}
+
+Lorsque les labels de fraude sont indisponibles, les méthodes non supervisées permettent d'identifier les observations qui s'écartent statistiquement de la norme~:
+
+\begin{itemize}
+    \item \textbf{Isolation Forest} : algorithme d'isolation d'anomalies basé sur la construction d'arbres de décision aléatoires. Son principe repose sur le fait que les anomalies sont plus faciles à isoler (en peu de splits) que les observations normales. Sa complexité est en $O(n \log n)$ et il est insensible à la malédiction de la dimensionnalité~\cite{liu2008isolation}.
+
+    \item \textbf{K-Means} : algorithme de partitionnement qui regroupe les observations en $k$ clusters selon la distance euclidienne à des centroïdes. Appliqué aux features fournisseurs agrégées, il permet de segmenter les fournisseurs en profils comportementaux distincts (\textit{Tier Haute Fréquence}, \textit{Tier Occasionnel}, \textit{Tier à Risque}).
+
+    \item \textbf{Méthodes statistiques} : le Z-score et l'IQR (\textit{Interquartile Range}) constituent des détecteurs complémentaires de valeurs aberrantes sur des distributions univariées, utilisés en post-traitement pour valider les flags de l'Isolation Forest.
+\end{itemize}
+
+\subsubsection{Gestion du déséquilibre de classes}
+
+Dans un contexte de détection d'anomalies, les transactions anormales sont généralement minoritaires (moins de 10\% des données). Pour éviter que les modèles supervisés ne soient biaisés vers la classe majoritaire, la technique \textbf{SMOTE} (\textit{Synthetic Minority Over-sampling Technique}) génère synthétiquement des exemples de la classe minoritaire par interpolation dans l'espace des features~\cite{chawla2002smote}.
+
+\subsection{RAG : Retrieval-Augmented Generation}
+
+Le paradigme \textbf{RAG} (\textit{Retrieval-Augmented Generation}) combine la puissance des grands modèles de langage (LLM) avec un mécanisme de récupération d'information contextualisée~\cite{lewis2020rag}. L'architecture typique comprend trois composants~:
+
+\begin{enumerate}
+    \item \textbf{Indexation} : les documents ou enregistrements de données sont encodés sous forme de vecteurs denses (\textit{embeddings}) à l'aide d'un modèle de représentation sémantique (\textit{sentence-transformers}).
+    \item \textbf{Récupération} : à chaque requête utilisateur, les $k$ documents les plus similaires sémantiquement sont récupérés depuis une base de données vectorielle (\textbf{ChromaDB}).
+    \item \textbf{Génération} : le contexte récupéré est injecté dans le prompt d'un grand modèle de langage (LLM), exécuté soit localement (par exemple via \textbf{Ollama}), soit via une \textbf{API cloud} (par exemple \textbf{Groq}), qui génère une réponse en langage naturel fondée sur les données réelles.
+\end{enumerate}
+
+Cette architecture garantit que les réponses du chatbot sont ancrées dans les données réelles du projet (scores de risque, profils fournisseurs, anomalies détectées), évitant ainsi les hallucinations caractéristiques des LLM utilisés en mode génératif pur.
+
+\subsection{Technologies de développement web}
+
+\subsubsection{FastAPI}
+
+\textbf{FastAPI} est un framework Python moderne pour la construction d'APIs REST à haute performance, basé sur les standards OpenAPI et JSON Schema~\cite{fastapi_doc}. Ses caractéristiques principales incluent~:
+
+\begin{itemize}
+    \item Validation automatique des entrées/sorties via les modèles \textbf{Pydantic}.
+    \item Génération automatique de la documentation interactive (Swagger UI, ReDoc).
+    \item Support natif de la programmation asynchrone (\texttt{async}/\texttt{await}) pour des performances élevées.
+    \item Intégration aisée avec les bibliothèques Python de Machine Learning (Scikit-learn, Pandas).
+\end{itemize}
+
+\subsubsection{React et TypeScript}
+
+\textbf{React} est une bibliothèque JavaScript pour la construction d'interfaces utilisateur basées sur le principe des composants réutilisables~\cite{react_doc}. Combiné à \textbf{TypeScript} pour le typage statique et à \textbf{Vite} pour le bundling rapide, il offre un environnement de développement front-end moderne et maintenable. Les librairies de visualisation (Recharts, Chart.js) permettent de produire des graphiques interactifs (distributions, courbes temporelles, tableaux de bord KPI) adaptés aux besoins des analystes.
+
+\subsubsection{ChromaDB et sentence-transformers}
+
+\textbf{ChromaDB} est une base de données vectorielle légère, utilisable en mémoire ou sur disque, conçue pour les applications RAG~\cite{chromadb_doc}. Elle permet le stockage et la recherche par similarité cosinus des embeddings générés par le modèle \textbf{all-MiniLM-L6-v2} de \textit{sentence-transformers}, un modèle de représentation sémantique léger (22M de paramètres) mais performant pour les tâches de recherche sémantique en anglais.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Comparaison avec des solutions existantes}
+\label{sec:comparaison_ch2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Analyse des solutions similaires}
+
+Plusieurs catégories de solutions traitent la problématique de surveillance du processus P2P et de détection d'anomalies financières~:
+
+\subsubsection{Solutions ERP natives (SAP Audit Management, SAP Analytics Cloud)}
+
+Les outils d'audit intégrés à SAP proposent des rapports standardisés (rapport de vieillissement GR/IR, analyse des factures en attente) et des tableaux de bord préconfigurés. Ces solutions présentent l'avantage d'être nativement intégrées au système transactionnel et d'exploiter l'ensemble du modèle de données SAP. Cependant, elles restent essentiellement descriptives~: elles n'intègrent pas de capacités prédictives basées sur le Machine Learning et ne proposent pas de score de risque dynamique adapté aux patterns comportementaux fournisseurs.
+
+\subsubsection{Plateformes analytiques commerciales (Power BI, Tableau)}
+
+Des plateformes de Business Intelligence telles que \textbf{Power BI} (Microsoft) ou \textbf{Tableau} permettent de construire des tableaux de bord personnalisés sur les données P2P extraites de SAP. Elles offrent une grande flexibilité de visualisation et des capacités de filtrage avancées. Toutefois, elles ne proposent pas de couche de Machine Learning intégrée pour le scoring de risque automatique et dépendent d'une connexion continue aux sources de données SAP, ce qui implique des contraintes d'infrastructure significatives.
+
+\subsubsection{Solutions spécialisées P2P (Medius, Basware, Tipalti)}
+
+Des éditeurs comme \textbf{Medius} ou \textbf{Basware} proposent des plateformes spécialisées dans l'automatisation des comptes fournisseurs, incluant des fonctionnalités de détection de doublons, de validation des factures et d'analyse des exceptions. Ces solutions offrent des capacités ML intégrées mais présentent des coûts de licence élevés, nécessitent une intégration profonde avec les systèmes existants et sont peu adaptables aux besoins spécifiques d'un groupe industriel comme FORVIA.
+
+\subsubsection{Approches académiques}
+
+Dans la littérature académique, plusieurs travaux traitent de la détection d'anomalies dans les données comptables. \cite{vanhoeyveld2020b2b} proposent une approche par isolation forest pour la détection de fraude B2B, obtenant des résultats prometteurs sur des données de facturation simulées. \cite{schultz2020machine} explorent l'application du Random Forest à l'audit des comptes fournisseurs SAP. Ces travaux valident l'applicabilité des méthodes ML au domaine P2P mais restent généralement cantonnés à des prototypes académiques sans déploiement opérationnel.
+
+\subsection{Forces et faiblesses des solutions existantes}
+
+Le Tableau~\ref{tab:comparaison_solutions} synthétise l'analyse comparative des principales solutions existantes par rapport à la plateforme IDP développée dans ce projet.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des solutions de surveillance P2P}
+\label{tab:comparaison_solutions}
+\begin{tabular}{|p{3.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|}
+\hline
+\textbf{Critère} & \textbf{SAP Audit} & \textbf{Power BI} & \textbf{Medius / Basware} & \textbf{Approches académiques} & \textbf{IDP (Notre solution)} \\
+\hline
+Scoring ML dynamique & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{orange}{Partiel} & \textcolor{green}{\ding{51}} & \textcolor{green}{\ding{51}} \\
+\hline
+Modèles multiples & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{orange}{Partiel} & \textcolor{green}{\ding{51}} \\
+\hline
+Explicabilité métier & \textcolor{orange}{Partiel} & \textcolor{orange}{Partiel} & \textcolor{orange}{Partiel} & \textcolor{red}{\ding{55}} & \textcolor{green}{\ding{51}} \\
+\hline
+Assistant IA (RAG) & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{green}{\ding{51}} \\
+\hline
+Vue 360° fournisseur & \textcolor{orange}{Partiel} & \textcolor{orange}{Partiel} & \textcolor{green}{\ding{51}} & \textcolor{red}{\ding{55}} & \textcolor{green}{\ding{51}} \\
+\hline
+Adaptabilité FORVIA & \textcolor{orange}{Partiel} & \textcolor{green}{\ding{51}} & \textcolor{red}{\ding{55}} & \textcolor{red}{\ding{55}} & \textcolor{green}{\ding{51}} \\
+\hline
+Coût de déploiement & Élevé & Moyen & Très élevé & Faible & Faible \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Positionnement de la solution IDP}
+
+L'analyse comparative met en évidence plusieurs \textbf{axes de différenciation} de la plateforme IDP~:
+
+\begin{itemize}
+    \item \textbf{Approche multi-modèles} : l'utilisation conjointe de modèles supervisés (Régression Logistique, Random Forest, XGBoost, LightGBM) et non supervisés (Isolation Forest, K-Means) offre une couverture plus large des types d'anomalies qu'aucune solution existante ne propose en standard.
+
+    \item \textbf{Score composite explicable} : le moteur de scoring combine les sorties des modèles ML avec des règles métier SAP explicites, produisant un score interprétable par les équipes non techniques.
+
+    \item \textbf{Assistant IA conversationnel} : l'intégration d'un chatbot RAG ancré dans les données réelles du projet constitue une innovation absente de toutes les solutions commerciales analysées.
+
+    \item \textbf{Coût et adaptabilité} : développée en Python open-source avec FastAPI et React, la plateforme IDP est déployable à moindre coût et entièrement personnalisable aux spécificités du processus P2P de FORVIA.
+\end{itemize}
+
+La principale limitation de notre approche, commune aux travaux académiques, réside dans l'absence de labels de fraude vérifiés, qui contraint à utiliser des labels proxy générés par les règles métier. Cette limitation est honnêtement reconnue et discutée tout au long du rapport.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion_ch2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Ce chapitre a posé les fondements conceptuels et technologiques du projet IDP. Nous avons présenté les mécanismes du processus SAP P2P et les anomalies qui lui sont caractéristiques, exposé les algorithmes de Machine Learning mobilisés (classification supervisée, détection d'anomalies, clustering), décrit l'architecture RAG pour l'assistant IA conversationnel, et analysé les technologies de développement web choisies.
+
+L'analyse comparative a montré que la plateforme IDP se distingue des solutions existantes par son approche multi-modèles, son score composite explicable et son assistant IA ancré dans les données réelles. Ces éléments justifient pleinement les choix technologiques effectués.
+
+Le chapitre suivant décrit en détail la phase de compréhension et de préparation des données SAP P2P, qui constitue le socle de tout le pipeline analytique.

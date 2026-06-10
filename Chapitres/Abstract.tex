@@ -1,0 +1,45 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{center}
+\textbf{Abstract}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\textbf{Title:} Intelligent Data Platform for SAP Procure-to-Pay Risk Monitoring at FORVIA
+
+\vspace{3mm}
+
+This report presents the development of \textbf{IDP (Intelligent Data Platform)}, a supplier risk monitoring platform applied to the SAP Procure-to-Pay (P2P) process at FORVIA, the world's seventh largest automotive supplier. The project was carried out within the FIT (Faurecia Informatique Tunisie) center in Tunis, following the CRISP-DM methodology.
+
+The platform addresses a critical operational need: the automated detection and prioritization of financial and compliance anomalies in a dataset of 294,722 SAP P2P transactions involving 2,293 suppliers. A multi-dimensional feature engineering pipeline produces over 30 variables across five categories (financial, temporal, supplier, operational, and categorical). Six complementary machine learning models are deployed: Logistic Regression and Random Forest as interpretable supervised classifiers, XGBoost and LightGBM as high-performance gradient boosting models, Isolation Forest for unsupervised anomaly detection, and K-Means for supplier behavioral segmentation. A composite risk scoring engine combines these model outputs with deterministic SAP business rules (GR/IR matching, invoice aging, amount thresholds) into a normalized 0--100 risk score with four actionable levels (LOW, MEDIUM, HIGH, CRITICAL).
+
+The platform is served through a FastAPI REST backend (14 endpoints, JWT authentication) and a React/TypeScript interactive dashboard (Dashboard, Supplier 360°, Transactions, Alerts, Executive views). A Retrieval-Augmented Generation (RAG) chatbot, powered by ChromaDB, sentence-transformers, and the Groq cloud LLM API (\texttt{llama-3.3-70b-versatile}), enables natural language queries over live risk data.
+
+\vspace{3mm}
+
+\textbf{Keywords:} Procure-to-Pay, SAP, Risk Scoring, Anomaly Detection, Machine Learning, Random Forest, XGBoost, Isolation Forest, RAG, FastAPI, React.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{center}
+\textbf{Résumé}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\textbf{Titre :} Plateforme de traitement intelligent des données pour la surveillance des risques SAP Procure-to-Pay chez FORVIA
+
+\vspace{3mm}
+
+Ce rapport présente le développement de \textbf{IDP (Intelligent Data Platform)}, une plateforme de surveillance des risques fournisseurs appliquée au processus SAP Procure-to-Pay (P2P) de FORVIA, septième équipementier automobile mondial. Le projet a été réalisé au sein du centre FIT (Faurecia Informatique Tunisie) à Tunis, en suivant la méthodologie CRISP-DM.
+
+La plateforme répond à un besoin opérationnel critique~: la détection automatisée et la priorisation des anomalies financières et de conformité dans un jeu de données de 294~722 transactions SAP P2P impliquant 2~293 fournisseurs. Un pipeline d'ingénierie des features multi-dimensionnel produit plus de 30 variables réparties en cinq catégories (financières, temporelles, fournisseur, opérationnelles et catégorielles). Six modèles de Machine Learning complémentaires sont déployés~: Régression Logistique et Random Forest comme classificateurs supervisés interprétables, XGBoost et LightGBM comme modèles de gradient boosting haute performance, Isolation Forest pour la détection d'anomalies non supervisée, et K-Means pour la segmentation comportementale des fournisseurs. Un moteur de scoring de risque composite combine les sorties de ces modèles avec des règles métier SAP déterministes (rapprochement GR/IR, vieillissement des factures, seuils de montants) en un score de risque normalisé 0--100 avec quatre niveaux d'action (LOW, MEDIUM, HIGH, CRITICAL).
+
+La plateforme est exposée via un backend REST FastAPI (14 endpoints, authentification JWT) et un tableau de bord interactif React/TypeScript (Dashboard, Supplier 360°, Transactions, Alertes, Executive). Un chatbot RAG (\textit{Retrieval-Augmented Generation}), alimenté par ChromaDB, \textit{sentence-transformers} et l'API cloud Groq (\texttt{llama-3.3-70b-versatile}), permet des requêtes en langage naturel sur les données de risque en temps réel.
+
+\vspace{3mm}
+
+\textbf{Mots-clés :} Procure-to-Pay, SAP, Score de risque, Détection d'anomalies, Machine Learning, Random Forest, XGBoost, Isolation Forest, RAG, FastAPI, React.
+
+\thispagestyle{empty}
+\strut
