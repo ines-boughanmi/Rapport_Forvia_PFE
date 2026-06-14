@@ -174,28 +174,55 @@ Les modèles supervisés sont évalués à l'aide d'un ensemble complet de métr
 
 \subsection{Comparaison des performances des modèles supervisés}
 
-Le Tableau~\ref{tab:model_perf} présente les performances attendues des quatre modèles supervisés sur le jeu de test (20\% des données), conformément aux spécifications techniques du projet (\texttt{CRISP\_DM\_COMPLETION\_REPORT.md}) qui indiquent des objectifs de performance cibles~:
+Le Tableau~\ref{tab:model_perf} présente les performances réellement obtenues par les quatre modèles supervisés sur le jeu de test (20\% des données), à l'issue de l'entraînement sur les données équilibrées par SMOTE.
 
 \begin{table}[H]
 \centering
-\caption{Performances comparatives des modèles supervisés sur le jeu de test}
+\caption{Performances comparatives des modèles supervisés sur le jeu de test (résultats obtenus)}
 \label{tab:model_perf}
 \begin{tabular}{|p{4cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2cm}|}
 \hline
 \textbf{Modèle} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{AUC-ROC} \\
 \hline
-Régression Logistique & $\geq 80\%$ & $\geq 78\%$ & $\geq 78\%$ & $\geq 0.78$ & $\geq 0.85$ \\
+Régression Logistique & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $1.000$ \\
 \hline
-Random Forest & $\geq 85\%$ & $\geq 82\%$ & $\geq 80\%$ & $\geq 0.81$ & $\geq 0.90$ \\
+Random Forest & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $1.000$ \\
 \hline
-XGBoost & $\geq 85\%$ & $\geq 83\%$ & $\geq 81\%$ & $\geq 0.82$ & $\geq 0.91$ \\
+XGBoost & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.000$ \\
 \hline
-LightGBM & $\geq 85\%$ & $\geq 83\%$ & $\geq 82\%$ & $\geq 0.82$ & $\geq 0.91$ \\
+LightGBM & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $\approx 1.0000$ & $1.000$ \\
 \hline
 \end{tabular}
 \end{table}
 
-\textbf{Analyse} : Random Forest, XGBoost et LightGBM offrent des performances supérieures à la Régression Logistique, confirmant la capacité des méthodes ensemblistes à capturer les interactions non-linéaires entre features P2P. La Régression Logistique conserve un intérêt comme modèle de référence interprétable et comme validateur des coefficients linéaires.
+La Figure~\ref{fig:roc_curves} confirme un pouvoir discriminant maximal (AUC $= 1.000$) pour les quatre modèles, bien au-delà du classifieur aléatoire (AUC $= 0.5$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/figures/05_roc_curves.png}
+    \caption{Courbes ROC (one-vs-rest) des quatre modèles supervisés sur le jeu de test}
+    \label{fig:roc_curves}
+\end{figure}
+
+La Figure~\ref{fig:confusion_matrix_best} présente la matrice de confusion du meilleur modèle (XGBoost) sur le jeu de test (58~945 transactions)~: les 53~532 transactions \texttt{OK}, les 841 transactions \texttt{INCOMPLETE} et les 4~572 transactions \texttt{DELIVERED\_NOT\_INVOICED} sont toutes correctement classées, sans aucun faux positif ni faux négatif.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/figures/05_confusion_matrix_best.png}
+    \caption{Matrice de confusion du meilleur modèle (XGBoost) sur le jeu de test}
+    \label{fig:confusion_matrix_best}
+\end{figure}
+
+La validation croisée à 5 plis (Figure~\ref{fig:cross_validation}) confirme la stabilité de ces résultats~: l'accuracy, la précision pondérée, le rappel pondéré et le F1-score pondéré sont égaux à 1.0000 sur chacun des 5 plis, sans aucune variance inter-plis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figures/05_cross_validation.png}
+    \caption{Validation croisée à 5 plis du meilleur modèle (XGBoost) : accuracy, précision, rappel et F1-score pondérés}
+    \label{fig:cross_validation}
+\end{figure}
+
+\textbf{Analyse et interprétation} : Random Forest, XGBoost et LightGBM atteignent des performances équivalentes à celles de la Régression Logistique, toutes proches de la perfection. Ces résultats quasi parfaits, observés de manière constante sur les quatre modèles, sur l'ensemble des plis de validation croisée et sur la matrice de confusion du meilleur modèle, doivent toutefois être interprétés avec prudence. En l'absence de données de fraude réellement labellisées, la variable cible $y$ est elle-même dérivée de manière déterministe de certaines features d'entrée (présence des mouvements GR/IR, écarts GR/IR, voir Section~\ref{sec:relations_vars}) par le moteur de règles métier (Tableau~\ref{tab:labels_proxy}). Les modèles supervisés disposent donc, parmi leurs features d'entrée, de variables directement corrélées --- voire fonctionnellement équivalentes --- à la règle de génération du label (\textit{fuite de label}, ou \textit{label leakage}). Les performances présentées ci-dessus reflètent ainsi avant tout la capacité des modèles à \textbf{réapprendre les règles du moteur de labellisation}, plutôt qu'à détecter des anomalies sur la base de cas non vus par construction. Dans une perspective de déploiement en production, une évaluation complémentaire sur des cas confirmés manuellement par les équipes Achats/Finance de FORVIA serait nécessaire pour mesurer la performance réelle de détection d'anomalies non couvertes par le moteur de règles.
 
 \subsection{Métriques pour l'Isolation Forest}
 
@@ -217,21 +244,54 @@ La qualité de la segmentation K-Means est évaluée par~:
     \item \textbf{Profilage des clusters} : les centroïdes de chaque cluster sont analysés pour attribuer une signification métier (ex.~: \textit{Cluster 0 = Fournisseurs haute fréquence / faible risque}, \textit{Cluster 1 = Fournisseurs occasionnels / risque moyen}).
 \end{itemize}
 
+La Figure~\ref{fig:elbow_silhouette} présente les résultats de cette analyse pour $k \in [2, 8]$. La méthode du coude (inertie) ne montre pas de rupture franche, tandis que le Silhouette Score est maximal pour $k=2$ ($\approx 0.90$) et l'indice de Davies-Bouldin est minimal pour $k=4$ (\textit{lower = better}). Ces deux critères étant divergents, un compromis a été retenu en choisissant $k=3$, qui offre un bon équilibre entre granularité métier (distinguer les profils de fournisseurs) et qualité de séparation des clusters.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figures/10_01_elbow_silhouette_analysis.png}
+    \caption{Choix du nombre de clusters~$k$ : méthode du coude, Silhouette Score et indice de Davies-Bouldin}
+    \label{fig:elbow_silhouette}
+\end{figure}
+
+La Figure~\ref{fig:cluster_pca} projette les fournisseurs segmentés ($k=3$) sur les deux premières composantes principales (PC1~: 32{,}0\% de variance expliquée, PC2~: 17{,}3\%). Un cluster majoritaire et dense (en violet) regroupe la grande majorité des fournisseurs, présentant des profils financiers homogènes et proches de l'origine. Les deux autres clusters (en jaune), beaucoup plus dispersés, correspondent à des fournisseurs aux profils atypiques (volumes ou montants extrêmes), dont les centroïdes sont nettement éloignés du cluster principal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/figures/10_02_cluster_visualization_pca.png}
+    \caption{Segmentation des fournisseurs en 3 clusters — projection PCA (PC1 = 32{,}0\%, PC2 = 17{,}3\%)}
+    \label{fig:cluster_pca}
+\end{figure}
+
+Cette segmentation par clustering est complétée par une classification métier des fournisseurs en trois niveaux (\textit{tiers}) selon leur criticité~: \textit{Tier-1 (Strategic)}, \textit{Tier-2 (Important)} et \textit{Tier-3 (Tactical)}. La Figure~\ref{fig:tier_distribution} montre que 98{,}4\% des fournisseurs appartiennent au Tier-1, alors que les fournisseurs des Tier-2 et Tier-3 — bien que très minoritaires en nombre — concentrent l'essentiel des montants engagés (respectivement environ 3{,}8~M€ et 1{,}65~M€, contre environ 0{,}45~M€ pour le Tier-1). Cette concentration confirme l'intérêt de prioriser la surveillance des anomalies sur ces fournisseurs à fort enjeu financier, malgré leur faible représentation numérique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figures/10_03_tier_distribution.png}
+    \caption{Répartition des fournisseurs par tier (gauche) et montant total engagé par tier (droite)}
+    \label{fig:tier_distribution}
+\end{figure}
+
 \subsection{Importance des features}
 
-L'analyse de l'importance des variables (\textit{feature importance}) fournie par Random Forest et XGBoost/LightGBM permet d'identifier les features les plus discriminantes pour la détection d'anomalies P2P. Les résultats obtenus confirment l'importance des features suivantes (classées par ordre décroissant d'importance typique)~:
+L'analyse de l'importance des variables (\textit{feature importance}) fournie par le modèle XGBoost permet d'identifier les features les plus discriminantes pour la détection d'anomalies P2P. La Figure~\ref{fig:feature_importance} présente le classement des 15 features les plus importantes. Les résultats obtenus mettent en évidence la hiérarchie suivante (classée par ordre décroissant d'importance)~:
 
 \begin{enumerate}
-    \item \textbf{gr\_ir\_gap\_pct} : écart en pourcentage entre GR et IR (signal financier direct de mismatch).
-    \item \textbf{days\_in\_system} : vieillissement de la transaction (indicateur temporel clé).
-    \item \textbf{supplier\_anomaly\_rate} : taux d'anomalies historique du fournisseur (contexte fournisseur).
-    \item \textbf{blocked\_amount} : montant bloqué (signal de problème comptable actif).
-    \item \textbf{invoice\_ratio} : rapport IR/GR (détection des sur- et sous-facturations).
-    \item \textbf{supplier\_std\_amount} : volatilité financière du fournisseur.
-    \item \textbf{gr\_ir\_critical\_delay} : dépassement du seuil critique de vieillissement.
+    \item \textbf{total\_ir\_amount} : montant total facturé (\textit{Invoice Receipt}), feature dominante avec une importance d'environ $0{,}34$.
+    \item \textbf{invoice\_ratio} : rapport IR/GR (détection des sur- et sous-facturations), importance $\approx 0{,}25$.
+    \item \textbf{total\_quantity} : quantité totale de la transaction, importance $\approx 0{,}25$.
+    \item \textbf{gr\_ir\_gap\_pct} : écart en pourcentage entre GR et IR (signal financier direct de mismatch), importance $\approx 0{,}12$.
+    \item \textbf{gr\_ir\_difference} : écart absolu entre GR et IR, importance $\approx 0{,}03$.
+    \item \textbf{days\_in\_system}, \textbf{amount\_per\_qty}, \textbf{abs\_gr\_ir\_diff}, \textbf{blocked\_amount} : contributions résiduelles mais non nulles, chacune avec une importance inférieure à $0{,}01$.
 \end{enumerate}
 
-Cette hiérarchie confirme que les features financières et temporelles dominent la détection d'anomalies P2P, ce qui est cohérent avec la nature des contrôles traditionnels en audit comptable.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/figures/05_feature_importance.png}
+    \caption{Importance des features — modèle XGBoost (Top 15)}
+    \label{fig:feature_importance}
+\end{figure}
+
+Cette hiérarchie confirme que les features financières directement liées au cycle GR/IR (montants facturés, ratio de facturation, écarts GR/IR) dominent très largement la détection d'anomalies P2P, ce qui est cohérent avec la logique du Rule Engine utilisé pour construire les labels proxy (cf.~Section~\ref{sec:relations_vars}). À l'inverse, les features purement temporelles (\texttt{posting\_month}, \texttt{posting\_quarter}) et le \texttt{unit\_price} présentent une importance quasi nulle dans le Top 15, et les features liées à l'historique fournisseur (\texttt{supplier\_anomaly\_rate}, \texttt{supplier\_std\_amount}, \texttt{gr\_ir\_critical\_delay}) n'apparaissent pas parmi les variables les plus discriminantes pour ce modèle.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Moteur de scoring de risque composite}
@@ -304,6 +364,35 @@ $[75, 100]$ & \textbf{CRITICAL} & Action immédiate recommandée, blocage possib
 \hline
 \end{tabular}
 \end{table}
+
+\subsection{Rôle effectif de chaque modèle dans le pipeline}
+
+Si les six modèles présentés dans ce chapitre sont tous entraînés et évalués au cours de la phase de modélisation, ils n'interviennent pas tous de la même manière dans le score de risque composite (équation~\ref{eq:risk_score_detail}). Le Tableau~\ref{tab:role_modeles} précise le rôle effectif de chacun.
+
+\begin{table}[H]
+\centering
+\caption{Rôle de chaque modèle dans le pipeline IDP}
+\label{tab:role_modeles}
+\begin{tabular}{|p{3.5cm}|p{10cm}|}
+\hline
+\textbf{Modèle} & \textbf{Rôle dans le pipeline} \\
+\hline
+Régression Logistique & Modèle de référence interprétable, comparé aux autres modèles supervisés (Tableau~\ref{tab:model_perf}) ; ne contribue pas directement au score composite. \\
+\hline
+Random Forest & Sélectionné par défaut dans \texttt{execute\_ml\_pipeline.py} (\texttt{best\_model}) pour produire la confiance de prédiction $s_{\text{ML}}$ utilisée dans la composante \textit{Probabilité ML} (20\,\%) du score composite. \\
+\hline
+XGBoost & Entraîné et comparé (validation croisée, courbes ROC, matrice de confusion, importance des features) ; ses sorties ne sont pas réinjectées dans la formule de scoring en production. \\
+\hline
+LightGBM & Entraîné et comparé au même titre que XGBoost, dans une logique de validation de l'approche multi-modèles ; n'intervient pas dans le score final. \\
+\hline
+Isolation Forest & Détection d'anomalies non supervisée indépendante, exploitée en analyse exploratoire (Chapitre~3) et en validation croisée des sorties du Rule Engine ; le signal $s_{\text{règles}}$ (40\,\%) provient du Rule Engine déterministe, pas de l'Isolation Forest. \\
+\hline
+K-Means & Segmentation des fournisseurs en tiers de criticité (Tier-1/2/3), exploitée pour le profilage Supplier~360 et les visualisations de la Section~\ref{sec:evaluation_ch4} ; n'intervient pas dans le calcul de \texttt{risk\_score\_supplier}. \\
+\hline
+\end{tabular}
+\end{table}
+
+En définitive, seul Random Forest alimente directement le score composite via la composante \textit{Probabilité ML}. Les autres modèles supervisés (Régression Logistique, XGBoost, LightGBM) participent à la démarche de comparaison et de justification de l'approche multi-modèles (Section~\ref{sec:evaluation_ch4}), tandis qu'Isolation Forest et K-Means alimentent respectivement l'analyse exploratoire des anomalies et la segmentation fournisseur exploitée par le tableau de bord. Cette distinction entre \textit{modèles évalués} et \textit{modèle effectivement pondéré dans le score} reflète une approche pragmatique~: l'ensemble multi-modèles sert à valider la robustesse de la détection, tandis qu'un unique modèle de production assure la stabilité et la traçabilité du score diffusé aux équipes métier.
 
 \subsection{Explicabilité des scores}
 

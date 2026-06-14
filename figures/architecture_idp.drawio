@@ -1,0 +1,151 @@
+<mxfile host="65bd71144e">
+    <diagram name="Architecture IDP" id="architecture-idp-page1">
+        <mxGraphModel dx="659" dy="487" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="660" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="Architecture Globale — Plateforme IDP · FORVIA SAP P2P" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="10" width="1200" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="col1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1F4E79;strokeWidth=2;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="50" width="230" height="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="col1_header" value="SAP P2P DATA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;strokeColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="50" width="230" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="sap1" value="Purchase Orders&#xa;(PO)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="104" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sap2" value="Goods Receipts&#xa;(GR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="188" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sap3" value="Invoice Receipts&#xa;(IR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="272" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sap4" value="Paiements" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="356" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sap5" value="Documents1.csv" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="440" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="col2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2E5E1E;strokeWidth=2;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="50" width="280" height="472" as="geometry"/>
+                </mxCell>
+                <mxCell id="col2_header" value="ML PIPELINE  (src/)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2E5E1E;strokeColor=#2E5E1E;fontColor=#FFFFFF;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="50" width="280" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml1" value="Nettoyage &amp; Normalisation SAP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="104" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml2" value="Feature Engineering&#xa;(Financier, Temporel, Fournisseur)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="172" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml3" value="Rule Engine&#xa;(GR/IR, Aging, Montants)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="240" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml4" value="Modèles Supervisés&#xa;LogReg · Random Forest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="308" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml5" value="Détection Anomalies&#xa;Isolation Forest · KMeans" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="376" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ml6" value="Risk Score Composite&#xa;(0 → 100)  |  4 niveaux" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="444" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="datasets_box" value="Datasets de production — Phase 3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#82b366;verticalAlign=bottom;align=center;fontStyle=2;fontSize=11;fontColor=#2E5E1E;spacingBottom=4;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="540" width="440" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="ds1" value="transactions_risk_table.csv&#xa;294 722 transactions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;fontSize=10;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="224" y="552" width="136" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="ds2" value="supplier_risk_table.csv&#xa;2 293 fournisseurs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;fontSize=10;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="371" y="552" width="118" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="ds3" value="monitoring_dataset.csv&#xa;18 KPIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;fontSize=10;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="552" width="130" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="col3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#990000;strokeWidth=2;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="610" y="50" width="240" height="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="col3_header" value="FastAPI BACKEND  (api/)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#990000;strokeColor=#990000;fontColor=#FFFFFF;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="610" y="50" width="240" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="api1" value="/analytics&#xa;métriques &amp; KPIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="104" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="api2" value="/suppliers/{id}&#xa;Vue 360° fournisseur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="188" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="api3" value="/transactions&#xa;filtres &amp; drill-down" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="272" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="api4" value="/alerts&#xa;alertes critiques" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="356" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="api5" value="/chatbot&lt;br&gt;RAG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="440" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="col4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#5B3A6E;strokeWidth=2;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="890" y="50" width="260" height="472" as="geometry"/>
+                </mxCell>
+                <mxCell id="col4_header" value="React DASHBOARD  (frontend/)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#5B3A6E;strokeColor=#5B3A6E;fontColor=#FFFFFF;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="890" y="50" width="260" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe1" value="Dashboard&#xa;KPIs globaux" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="104" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe2" value="Supplier 360°&#xa;Profil fournisseur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="172" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe3" value="Transactions&#xa;Analyse &amp; alertes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="240" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe4" value="Analytics&#xa;Distributions &amp; tendances" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="308" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe5" value="AI Assistant&#xa;(RAG Chatbot)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="376" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe6" value="Power BI Dashboard&#xa;Contract Monitoring (KPIs achats)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="444" width="220" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow_csv" value="CSV" style="edgeStyle=none;rounded=0;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontStyle=1;fontSize=12;" parent="1" source="col1" target="col2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow_json" value="JSON" style="edgeStyle=none;rounded=0;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;fontStyle=1;fontSize=12;" parent="1" source="col2" target="col3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow_rest" value="REST" style="edgeStyle=none;rounded=0;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontStyle=1;fontSize=12;" parent="1" source="col3" target="col4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="552" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;strokeColor=#1F4E79;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="560" width="18" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1_lbl" value="Données SAP" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="966" y="556" width="170" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2E5E1E;strokeColor=#2E5E1E;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="584" width="18" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2_lbl" value="Pipeline ML" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="966" y="580" width="170" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#990000;strokeColor=#990000;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="608" width="18" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3_lbl" value="Backend FastAPI" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="966" y="604" width="170" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend4_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#5B3A6E;strokeColor=#5B3A6E;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="632" width="18" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend4_lbl" value="Frontend React" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="966" y="628" width="170" height="22" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

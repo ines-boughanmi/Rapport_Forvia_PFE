@@ -1,21 +1,21 @@
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.1}Introduction}{\reset@font\mtcSfont 21}{section.2.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.2}Concepts et technologies utilisées}{\reset@font\mtcSfont 21}{section.2.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.1}Le processus Procure-to-Pay et SAP}{\reset@font\mtcSSfont 21}{subsection.2.2.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.2}Machine Learning pour la détection d'anomalies financières}{\reset@font\mtcSSfont 22}{subsection.2.2.2}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches supervisées}{\reset@font\mtcSSSfont 22}{section*.7}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches non supervisées}{\reset@font\mtcSSSfont 23}{section*.8}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Gestion du déséquilibre de classes}{\reset@font\mtcSSSfont 23}{section*.9}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.3}RAG : Retrieval-Augmented Generation}{\reset@font\mtcSSfont 23}{subsection.2.2.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.4}Technologies de développement web}{\reset@font\mtcSSfont 24}{subsection.2.2.4}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode FastAPI}{\reset@font\mtcSSSfont 24}{section*.10}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode React et TypeScript}{\reset@font\mtcSSSfont 24}{section*.11}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode ChromaDB et sentence-transformers}{\reset@font\mtcSSSfont 24}{section*.12}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.3}Comparaison avec des solutions existantes}{\reset@font\mtcSfont 24}{section.2.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.1}Analyse des solutions similaires}{\reset@font\mtcSSfont 24}{subsection.2.3.1}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Solutions ERP natives (SAP Audit Management, SAP Analytics Cloud)}{\reset@font\mtcSSSfont 24}{section*.13}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Plateformes analytiques commerciales (Power BI, Tableau)}{\reset@font\mtcSSSfont 25}{section*.14}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Solutions spécialisées P2P (Medius, Basware, Tipalti)}{\reset@font\mtcSSSfont 25}{section*.15}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches académiques}{\reset@font\mtcSSSfont 25}{section*.16}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.2}Forces et faiblesses des solutions existantes}{\reset@font\mtcSSfont 25}{subsection.2.3.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.3}Positionnement de la solution IDP}{\reset@font\mtcSSfont 26}{subsection.2.3.3}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.4}Conclusion}{\reset@font\mtcSfont 27}{section.2.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.1}Introduction}{\reset@font\mtcSfont 19}{section.2.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.2}Concepts et technologies utilisées}{\reset@font\mtcSfont 19}{section.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.1}Le processus Procure-to-Pay et SAP}{\reset@font\mtcSSfont 19}{subsection.2.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.2}Machine Learning pour la détection d'anomalies financières}{\reset@font\mtcSSfont 20}{subsection.2.2.2}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches supervisées}{\reset@font\mtcSSSfont 20}{section*.7}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches non supervisées}{\reset@font\mtcSSSfont 20}{section*.8}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Gestion du déséquilibre de classes}{\reset@font\mtcSSSfont 21}{section*.9}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.3}RAG : Retrieval-Augmented Generation}{\reset@font\mtcSSfont 21}{subsection.2.2.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.2.4}Technologies de développement web}{\reset@font\mtcSSfont 22}{subsection.2.2.4}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode FastAPI}{\reset@font\mtcSSSfont 22}{section*.10}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode React et TypeScript}{\reset@font\mtcSSSfont 22}{section*.11}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode ChromaDB et sentence-transformers}{\reset@font\mtcSSSfont 22}{section*.12}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.3}Comparaison avec des solutions existantes}{\reset@font\mtcSfont 22}{section.2.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.1}Analyse des solutions similaires}{\reset@font\mtcSSfont 22}{subsection.2.3.1}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Solutions ERP natives (SAP Audit Management, SAP Analytics Cloud)}{\reset@font\mtcSSSfont 22}{section*.13}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Plateformes analytiques commerciales (Power BI, Tableau)}{\reset@font\mtcSSSfont 23}{section*.14}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Solutions spécialisées P2P (Medius, Basware, Tipalti)}{\reset@font\mtcSSSfont 23}{section*.15}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Approches académiques}{\reset@font\mtcSSSfont 23}{section*.16}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.2}Forces et faiblesses des solutions existantes}{\reset@font\mtcSSfont 23}{subsection.2.3.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {2.3.3}Positionnement de la solution IDP}{\reset@font\mtcSSfont 24}{subsection.2.3.3}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {2.4}Conclusion}{\reset@font\mtcSfont 25}{section.2.4}}

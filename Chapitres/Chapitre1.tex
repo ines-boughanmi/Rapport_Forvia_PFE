@@ -107,7 +107,6 @@ Le processus \textbf{Procure-to-Pay (P2P)} désigne le cycle complet qui va de l
     \item \textbf{Commande d'achat (Purchase Order - PO)} : émission d'une commande vers un fournisseur.
     \item \textbf{Réception des marchandises (Goods Receipt - GR)} : enregistrement de la livraison physique des biens ou services.
     \item \textbf{Réception de la facture (Invoice Receipt - IR)} : enregistrement de la facture émise par le fournisseur.
-    \item \textbf{Paiement} : règlement de la facture après rapprochement GR/IR.
 \end{enumerate}
 
 \vspace{4mm}
@@ -187,7 +186,7 @@ Le score de risque calculé par la plateforme est un score composite intégrant 
 \hline
 Règles métier SAP & 40\% & GR/IR mismatch, vieillissement, conditions \\
 \hline
-Probabilité ML supervisé & 20\% & Random Forest / Régression Logistique \\
+Probabilité ML supervisé & 20\% & Random Forest (meilleur modèle retenu) \\
 \hline
 Anomalie montant & 15\% & Écarts importants entre GR et IR \\
 \hline
