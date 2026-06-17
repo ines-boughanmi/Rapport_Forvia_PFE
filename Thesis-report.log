@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.19)  14 JUN 2026 11:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.19)  17 JUN 2026 17:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -279,8 +279,6 @@ Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
 \symlasy=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
 (Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
-) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/makeidx.sty
-Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
 ) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
@@ -309,12 +307,7 @@ Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
 \ar@cellbox=\box61
 )
 \c@parnum=\count316
-\@indexfile=\write3
-\openout3 = `Thesis-report.idx'.
-
-
-Writing index file Thesis-report.idx
-(./phsabbreviations.sty)
+ (./phsabbreviations.sty)
 \c@axiom=\count317
 \c@proposition=\count318
 \c@examplenum=\count319
@@ -336,7 +329,7 @@ Package: mtcmess 2006/03/14
 )
 Package minitoc Info: I0001
 (minitoc)             *** minitoc package, version 62 ***.
-\tf@mtc=\write4
+\tf@mtc=\write3
 \mtcindent=\skip63
 \mtcskipamount=\skip64
 Package minitoc Info: I0005
@@ -350,9 +343,9 @@ Package minitoc Info: I0003
 \mtc@hstrutbox=\box65
 Package minitoc Info: I0002
 (minitoc)             Autoconfiguration of extensions.
-\openout4 = `Thesis-report.mtc0'.
+\openout3 = `Thesis-report.mtc0'.
 
-\openout4 = `Thesis-report.mtc'.
+\openout3 = `Thesis-report.mtc'.
 
  (./Thesis-report.mtc0)
 Package minitoc Info: I0012
@@ -360,9 +353,9 @@ Package minitoc Info: I0012
 Package minitoc Info: I0031
 (minitoc)             ==> this version is configured for UNIX-like 
 (minitoc)                 (long extensions) file names.
-\openout4 = `Thesis-report.mtc'.
+\openout3 = `Thesis-report.mtc'.
 
-\openout4 = `Thesis-report.mtc0'.
+\openout3 = `Thesis-report.mtc0'.
 
 \c@mtc=\count322
 \c@minitocdepth=\count323
@@ -381,39 +374,35 @@ Package minitoc Info: I0024
 (minitoc)             PREPARING MINITOCS FROM Thesis-report.toc on input line 25.
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc1.
-\openout4 = `Thesis-report.mtc1'.
+\openout3 = `Thesis-report.mtc1'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc2.
-\openout4 = `Thesis-report.mtc2'.
+\openout3 = `Thesis-report.mtc2'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc3.
-\openout4 = `Thesis-report.mtc3'.
+\openout3 = `Thesis-report.mtc3'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc4.
-\openout4 = `Thesis-report.mtc4'.
+\openout3 = `Thesis-report.mtc4'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc5.
-\openout4 = `Thesis-report.mtc5'.
+\openout3 = `Thesis-report.mtc5'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc6.
-\openout4 = `Thesis-report.mtc6'.
+\openout3 = `Thesis-report.mtc6'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc7.
-\openout4 = `Thesis-report.mtc7'.
+\openout3 = `Thesis-report.mtc7'.
 
 Package minitoc Info: I0033
 (minitoc)             Writing Thesis-report.mtc8.
-\openout4 = `Thesis-report.mtc8'.
-
-Package minitoc Info: I0033
-(minitoc)             Writing Thesis-report.mtc9.
-\openout4 = `Thesis-report.mtc9'.
+\openout3 = `Thesis-report.mtc8'.
 
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty
 Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
@@ -593,7 +582,7 @@ Style option: `fancybox' v1.4 <2010/05/15> (tvz)
 \the@fancyput=\toks37
 \this@fancyput=\toks38
 \EndVerbatimTokens=\toks39
-\Verbatim@Outfile=\write5
+\Verbatim@Outfile=\write4
 \Verbatim@Infile=\read5
 )
 \c@exmp=\count351
@@ -654,7 +643,7 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yc=\dimen266
 \pgf@xd=\dimen267
 \pgf@yd=\dimen268
-\w@pgf@writea=\write6
+\w@pgf@writea=\write5
 \r@pgf@reada=\read6
 \c@pgf@counta=\count358
 \c@pgf@countb=\count359
@@ -841,71 +830,96 @@ Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
 \tcb@testbox=\box90
 \tcb@totalupperbox=\box91
 \tcb@totallowerbox=\box92
+) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2025/02/11 v3.2a Micro-typographical refinements (RS)
+\MT@toks=\toks53
+\MT@tempbox=\box93
+\MT@count=\count382
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
+\MT@prot@toks=\toks54
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen308
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count383
+ (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2025/02/11 v3.2a Definitions specific to pdftex (RS)
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip72
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2025/02/11 v3.2a microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
 ) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty
 Package: biblatex 2024/03/21 v3.20 programmable bibliographies (PK/MW)
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count382
+\lrq@indent=\count384
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-\c@tabx@nest=\count383
-\c@listtotal=\count384
-\c@listcount=\count385
-\c@liststart=\count386
-\c@liststop=\count387
-\c@citecount=\count388
-\c@citetotal=\count389
-\c@multicitecount=\count390
-\c@multicitetotal=\count391
-\c@instcount=\count392
-\c@maxnames=\count393
-\c@minnames=\count394
-\c@maxitems=\count395
-\c@minitems=\count396
-\c@citecounter=\count397
-\c@maxcitecounter=\count398
-\c@savedcitecounter=\count399
-\c@uniquelist=\count400
-\c@uniquename=\count401
-\c@refsection=\count402
-\c@refsegment=\count403
-\c@maxextratitle=\count404
-\c@maxextratitleyear=\count405
-\c@maxextraname=\count406
-\c@maxextradate=\count407
-\c@maxextraalpha=\count408
-\c@abbrvpenalty=\count409
-\c@highnamepenalty=\count410
-\c@lownamepenalty=\count411
-\c@maxparens=\count412
-\c@parenlevel=\count413
-\blx@tempcnta=\count414
-\blx@tempcntb=\count415
-\blx@tempcntc=\count416
-\c@blx@maxsection=\count417
-\blx@maxsegment@0=\count418
-\blx@notetype=\count419
-\blx@parenlevel@text=\count420
-\blx@parenlevel@foot=\count421
-\blx@sectionciteorder@0=\count422
-\blx@sectionciteorderinternal@0=\count423
-\blx@entrysetcounter=\count424
-\blx@biblioinstance=\count425
-\labelnumberwidth=\skip72
-\labelalphawidth=\skip73
-\biblabelsep=\skip74
-\bibitemsep=\skip75
-\bibnamesep=\skip76
-\bibinitsep=\skip77
-\bibparsep=\skip78
-\bibhang=\skip79
+\c@tabx@nest=\count385
+\c@listtotal=\count386
+\c@listcount=\count387
+\c@liststart=\count388
+\c@liststop=\count389
+\c@citecount=\count390
+\c@citetotal=\count391
+\c@multicitecount=\count392
+\c@multicitetotal=\count393
+\c@instcount=\count394
+\c@maxnames=\count395
+\c@minnames=\count396
+\c@maxitems=\count397
+\c@minitems=\count398
+\c@citecounter=\count399
+\c@maxcitecounter=\count400
+\c@savedcitecounter=\count401
+\c@uniquelist=\count402
+\c@uniquename=\count403
+\c@refsection=\count404
+\c@refsegment=\count405
+\c@maxextratitle=\count406
+\c@maxextratitleyear=\count407
+\c@maxextraname=\count408
+\c@maxextradate=\count409
+\c@maxextraalpha=\count410
+\c@abbrvpenalty=\count411
+\c@highnamepenalty=\count412
+\c@lownamepenalty=\count413
+\c@maxparens=\count414
+\c@parenlevel=\count415
+\blx@tempcnta=\count416
+\blx@tempcntb=\count417
+\blx@tempcntc=\count418
+\c@blx@maxsection=\count419
+\blx@maxsegment@0=\count420
+\blx@notetype=\count421
+\blx@parenlevel@text=\count422
+\blx@parenlevel@foot=\count423
+\blx@sectionciteorder@0=\count424
+\blx@sectionciteorderinternal@0=\count425
+\blx@entrysetcounter=\count426
+\blx@biblioinstance=\count427
+\labelnumberwidth=\skip73
+\labelalphawidth=\skip74
+\biblabelsep=\skip75
+\bibitemsep=\skip76
+\bibnamesep=\skip77
+\bibinitsep=\skip78
+\bibparsep=\skip79
+\bibhang=\skip80
 \blx@bcfin=\read7
-\blx@bcfout=\write7
+\blx@bcfout=\write6
 \blx@langwohyphens=\language6
-\c@mincomprange=\count426
-\c@maxcomprange=\count427
-\c@mincompwidth=\count428
+\c@mincomprange=\count428
+\c@maxcomprange=\count429
+\c@mincompwidth=\count430
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def
@@ -915,88 +929,88 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'numeric.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count429
-\c@savedafterword=\count430
-\c@annotator=\count431
-\c@savedannotator=\count432
-\c@author=\count433
-\c@savedauthor=\count434
-\c@bookauthor=\count435
-\c@savedbookauthor=\count436
-\c@commentator=\count437
-\c@savedcommentator=\count438
-\c@editor=\count439
-\c@savededitor=\count440
-\c@editora=\count441
-\c@savededitora=\count442
-\c@editorb=\count443
-\c@savededitorb=\count444
-\c@editorc=\count445
-\c@savededitorc=\count446
-\c@foreword=\count447
-\c@savedforeword=\count448
-\c@holder=\count449
-\c@savedholder=\count450
-\c@introduction=\count451
-\c@savedintroduction=\count452
-\c@namea=\count453
-\c@savednamea=\count454
-\c@nameb=\count455
-\c@savednameb=\count456
-\c@namec=\count457
-\c@savednamec=\count458
-\c@translator=\count459
-\c@savedtranslator=\count460
-\c@shortauthor=\count461
-\c@savedshortauthor=\count462
-\c@shorteditor=\count463
-\c@savedshorteditor=\count464
-\c@labelname=\count465
-\c@savedlabelname=\count466
-\c@institution=\count467
-\c@savedinstitution=\count468
-\c@lista=\count469
-\c@savedlista=\count470
-\c@listb=\count471
-\c@savedlistb=\count472
-\c@listc=\count473
-\c@savedlistc=\count474
-\c@listd=\count475
-\c@savedlistd=\count476
-\c@liste=\count477
-\c@savedliste=\count478
-\c@listf=\count479
-\c@savedlistf=\count480
-\c@location=\count481
-\c@savedlocation=\count482
-\c@organization=\count483
-\c@savedorganization=\count484
-\c@origlocation=\count485
-\c@savedoriglocation=\count486
-\c@origpublisher=\count487
-\c@savedorigpublisher=\count488
-\c@publisher=\count489
-\c@savedpublisher=\count490
-\c@language=\count491
-\c@savedlanguage=\count492
-\c@origlanguage=\count493
-\c@savedoriglanguage=\count494
-\c@pageref=\count495
-\c@savedpageref=\count496
-\shorthandwidth=\skip80
-\shortjournalwidth=\skip81
-\shortserieswidth=\skip82
-\shorttitlewidth=\skip83
-\shortauthorwidth=\skip84
-\shorteditorwidth=\skip85
-\locallabelnumberwidth=\skip86
-\locallabelalphawidth=\skip87
-\localshorthandwidth=\skip88
-\localshortjournalwidth=\skip89
-\localshortserieswidth=\skip90
-\localshorttitlewidth=\skip91
-\localshortauthorwidth=\skip92
-\localshorteditorwidth=\skip93
+\c@afterword=\count431
+\c@savedafterword=\count432
+\c@annotator=\count433
+\c@savedannotator=\count434
+\c@author=\count435
+\c@savedauthor=\count436
+\c@bookauthor=\count437
+\c@savedbookauthor=\count438
+\c@commentator=\count439
+\c@savedcommentator=\count440
+\c@editor=\count441
+\c@savededitor=\count442
+\c@editora=\count443
+\c@savededitora=\count444
+\c@editorb=\count445
+\c@savededitorb=\count446
+\c@editorc=\count447
+\c@savededitorc=\count448
+\c@foreword=\count449
+\c@savedforeword=\count450
+\c@holder=\count451
+\c@savedholder=\count452
+\c@introduction=\count453
+\c@savedintroduction=\count454
+\c@namea=\count455
+\c@savednamea=\count456
+\c@nameb=\count457
+\c@savednameb=\count458
+\c@namec=\count459
+\c@savednamec=\count460
+\c@translator=\count461
+\c@savedtranslator=\count462
+\c@shortauthor=\count463
+\c@savedshortauthor=\count464
+\c@shorteditor=\count465
+\c@savedshorteditor=\count466
+\c@labelname=\count467
+\c@savedlabelname=\count468
+\c@institution=\count469
+\c@savedinstitution=\count470
+\c@lista=\count471
+\c@savedlista=\count472
+\c@listb=\count473
+\c@savedlistb=\count474
+\c@listc=\count475
+\c@savedlistc=\count476
+\c@listd=\count477
+\c@savedlistd=\count478
+\c@liste=\count479
+\c@savedliste=\count480
+\c@listf=\count481
+\c@savedlistf=\count482
+\c@location=\count483
+\c@savedlocation=\count484
+\c@organization=\count485
+\c@savedorganization=\count486
+\c@origlocation=\count487
+\c@savedoriglocation=\count488
+\c@origpublisher=\count489
+\c@savedorigpublisher=\count490
+\c@publisher=\count491
+\c@savedpublisher=\count492
+\c@language=\count493
+\c@savedlanguage=\count494
+\c@origlanguage=\count495
+\c@savedoriglanguage=\count496
+\c@pageref=\count497
+\c@savedpageref=\count498
+\shorthandwidth=\skip81
+\shortjournalwidth=\skip82
+\shortserieswidth=\skip83
+\shorttitlewidth=\skip84
+\shortauthorwidth=\skip85
+\shorteditorwidth=\skip86
+\locallabelnumberwidth=\skip87
+\locallabelalphawidth=\skip88
+\localshorthandwidth=\skip89
+\localshortjournalwidth=\skip90
+\localshortserieswidth=\skip91
+\localshorttitlewidth=\skip92
+\localshortauthorwidth=\skip93
+\localshorteditorwidth=\skip94
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def
@@ -1006,19 +1020,19 @@ Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
-\c@textcitecount=\count497
-\c@textcitetotal=\count498
-\c@textcitemaxnames=\count499
-\c@biburlbigbreakpenalty=\count500
-\c@biburlbreakpenalty=\count501
-\c@biburlnumpenalty=\count502
-\c@biburlucpenalty=\count503
-\c@biburllcpenalty=\count504
+\c@textcitecount=\count499
+\c@textcitetotal=\count500
+\c@textcitemaxnames=\count501
+\c@biburlbigbreakpenalty=\count502
+\c@biburlbreakpenalty=\count503
+\c@biburlnumpenalty=\count504
+\c@biburlucpenalty=\count505
+\c@biburllcpenalty=\count506
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count505
+\c@smartand=\count507
 )
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
@@ -1028,8 +1042,8 @@ Package biblatex Info: Trying to load bibliography style 'standard'...
 Package biblatex Info: ... file 'standard.bbx' found.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
 File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count506
-\c@bbx:relatedtotal=\count507
+\c@bbx:relatedcount=\count508
+\c@bbx:relatedtotal=\count509
 ))
 Package biblatex Info: Trying to load citation style 'numeric'...
 Package biblatex Info: ... file 'numeric.cbx' found.
@@ -1058,8 +1072,8 @@ Package biblatex Info: Document encoding is UTF8 ....
 Package: expl3 2024-12-25 L3 programming layer (loader) 
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count508
-\l__pdf_internal_box=\box93
+\l__color_backend_stack_int=\count510
+\l__pdf_internal_box=\box94
 ))
 Package biblatex Info: ... and expl3
 (biblatex)             2024-12-25 L3 programming layer (loader) 
@@ -1070,50 +1084,50 @@ Package: xparse 2024-08-16 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2024/03/21 v3.20 expl3 case changing code for biblatex
 ))
-\longueurequation=\skip94
-\longueurrestante=\skip95
+\longueurequation=\skip95
+\longueurrestante=\skip96
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
  (./Thesis-report.aux (./Chapitres/dedication.aux) (./Chapitres/Acknowledgements.aux) (./Chapitres/Abstract.aux) (./Chapitres/Notations.aux) (./Chapitres/Introduction.aux) (./Chapitres/Chapitre1.aux) (./Chapitres/Chapitre2.aux) (./Chapitres/Chapitre3.aux) (./Chapitres/Chapitre4.aux) (./Chapitres/Chapitre5.aux) (./Chapitres/Conclusion.aux))
 \openout1 = `Thesis-report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Info: Redefining \degres on input line 76.
+LaTeX Info: Redefining \degres on input line 78.
 Package french.ldf Info: Setting StandardItemizeEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 76.
+(french.ldf)             reported on input line 78.
 Package french.ldf Info: Setting StandardEnumerateEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 76.
-LaTeX Info: Redefining \up on input line 76.
+(french.ldf)             reported on input line 78.
+LaTeX Info: Redefining \up on input line 78.
 
 
 Package french.ldf Warning: OT1 encoding should not be used for French.
 (french.ldf)                Add \usepackage[T1]{fontenc} to the preamble
-(french.ldf)                of your document; reported on input line 76.
+(french.ldf)                of your document; reported on input line 78.
 
 (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
@@ -1145,11 +1159,28 @@ Package minitoc(hints) Warning: W0023
 (minitoc(hints))                --- It may be the consequence 
 (minitoc(hints))                of loading the ``hyperref'' package.
 
-Package hyperref Info: Link coloring OFF on input line 76.
+Package hyperref Info: Link coloring OFF on input line 78.
 (./Thesis-report.out) (./Thesis-report.out)
-\@outlinefile=\write8
-\openout8 = `Thesis-report.out'.
+\@outlinefile=\write7
+\openout7 = `Thesis-report.out'.
 
+LaTeX Info: Redefining \microtypecontext on input line 78.
+Package microtype Info: Applying patch `item' on input line 78.
+Package microtype Info: Applying patch `toc' on input line 78.
+Package microtype Info: Applying patch `eqnum' on input line 78.
+Package microtype Info: Applying patch `footnote' on input line 78.
+Package microtype Info: Applying patch `verbatim' on input line 78.
+LaTeX Info: Redefining \microtypesetup on input line 78.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: No font expansion.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+ (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
 Package biblatex Info: Trying to load language 'french'...
 Package biblatex Info: ... file 'french.lbx' found.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/biblatex/lbx/french.lbx
@@ -1158,20 +1189,20 @@ File: french.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Automatic encoding selection.
 (biblatex)             Assuming data encoding 'utf8'.
-\openout7 = `Thesis-report.bcf'.
+\openout6 = `Thesis-report.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Thesis-report.bbl' found.
  (./Thesis-report.bbl)
-Package biblatex Info: Reference section=0 on input line 76.
-Package biblatex Info: Reference segment=0 on input line 76.
+Package biblatex Info: Reference section=0 on input line 78.
+Package biblatex Info: Reference segment=0 on input line 78.
 
 
 pdfTeX warning: pdflatex.exe (file ./Chapitres/Page_garde_DSSD.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Chapitres/Page_garde_DSSD.pdf, id=351, 597.432pt x 845.07718pt>
+<Chapitres/Page_garde_DSSD.pdf, id=344, 597.432pt x 845.07718pt>
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf  used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf  used on input line 80.
 (pdftex.def)             Requested size: 597.43054pt x 845.07512pt.
 
 
@@ -1179,28 +1210,28 @@ pdfTeX warning: pdflatex.exe (file ./Chapitres/Page_garde_DSSD.pdf): PDF inclusi
 
 
 pdfTeX warning: pdflatex.exe (file ./Chapitres/Page_garde_DSSD.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Chapitres/Page_garde_DSSD.pdf, id=353, page=1, 597.432pt x 845.07718pt>
+<Chapitres/Page_garde_DSSD.pdf, id=346, page=1, 597.432pt x 845.07718pt>
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf, page 1>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 80.
 (pdftex.def)             Requested size: 597.43054pt x 845.07512pt.
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf, page 1>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 80.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf, page 1>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 80.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf, page 1>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 80.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 
 
 File: Chapitres/Page_garde_DSSD.pdf Graphic file (type pdf)
 <use Chapitres/Page_garde_DSSD.pdf, page 1>
-Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 78.
+Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input line 80.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 [1
 
@@ -1232,46 +1263,33 @@ Package pdftex.def Info: Chapitres/Page_garde_DSSD.pdf , page1 used on input lin
 ]
 \openout2 = `Chapitres/Abstract.aux'.
 
- (./Chapitres/Abstract.tex
-Overfull \hbox (9.92673pt too wide) in paragraph at lines 15--16
-\OT1/cmr/m/n/10.95 produces over 30 variables across five categories (financial, temporal, supplier, operational,
- []
-
-
-Overfull \hbox (16.53874pt too wide) in paragraph at lines 15--16
-\OT1/cmr/m/n/10.95 LightGBM as high-performance gradient boosting models, Isolation Forest for unsupervised
- []
-
-
+ (./Chapitres/Abstract.tex)
 
 [6
 
 
 
 ]
-Overfull \hbox (18.52686pt too wide) in paragraph at lines 38--39
-[]\OT1/cmr/m/n/10.95 La plateforme est expos^^See via un backend REST FastAPI (14 endpoints, authentification
- []
-
-
-Overfull \hbox (54.73079pt too wide) in paragraph at lines 38--39
-\OT1/cmr/m/n/10.95 aliment^^Se par ChromaDB, \OT1/cmr/m/it/10.95 sentence-transformers \OT1/cmr/m/n/10.95 et l'API cloud Groq (\OT1/cmtt/m/n/10.95 llama-3.3-70b-versatile\OT1/cmr/m/n/10.95 ),
- []
-
-)
-
-[7] (./Thesis-report.toc
-LaTeX Font Info:    Trying to load font information for U+lasy on input line 6.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ (./Thesis-report.toc
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 5.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ulasy.fd
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 6.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 6.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
  (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
 [1
@@ -1281,8 +1299,8 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ]
 
 [2])
-\tf@toc=\write9
-\openout9 = `Thesis-report.toc'.
+\tf@toc=\write8
+\openout8 = `Thesis-report.toc'.
 
 
 
@@ -1291,13 +1309,23 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 [4
 
 ] (./Thesis-report.lot
-Overfull \hbox (9.07152pt too wide) in paragraph at lines 30--30
- [][] [][]\OT1/cmr/m/n/10.95 Comparaison des solutions d'h^^Sebergement envisageables pour la plateforme 
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \hbox (badness 3009) in paragraph at lines 12--12
+ [][] [][]\OT1/cmr/m/n/10.95 Labels proxy g^^Sen^^Ser^^Ses par le moteur de r^^Regles m^^Setier (colonne 
+ []
+
+
+Underfull \hbox (badness 3815) in paragraph at lines 29--29
+ [][] [][]\OT1/cmr/m/n/10.95 Comparaison des solutions d'h^^Sebergement envisageables pour la 
  []
 
 )
-\tf@lot=\write10
-\openout10 = `Thesis-report.lot'.
+\tf@lot=\write9
+\openout9 = `Thesis-report.lot'.
 
 
 
@@ -1306,15 +1334,15 @@ Overfull \hbox (9.07152pt too wide) in paragraph at lines 30--30
 [6
 
 ] (./Thesis-report.lof
-Overfull \hbox (49.55975pt too wide) in paragraph at lines 14--14
- [][] [][]\OT1/cmr/m/n/10.95 R^^Separtition des principales valeurs des variables cat^^Segorielles \OT1/cmtt/m/n/10.95 purchasing[]doc[]type 
+Underfull \hbox (badness 6808) in paragraph at lines 13--13
+ [][] [][]\OT1/cmr/m/n/10.95 Principe g^^Sen^^Seral d'une architecture RAG (Retrieval-Augmented 
  []
 
 
 
 [7])
-\tf@lof=\write11
-\openout11 = `Thesis-report.lof'.
+\tf@lof=\write10
+\openout10 = `Thesis-report.lof'.
 
 
 
@@ -1330,13 +1358,8 @@ Overfull \hbox (49.55975pt too wide) in paragraph at lines 14--14
 \openout2 = `Chapitres/Introduction.aux'.
 
  (./Chapitres/Introduction.tex
-Overfull \hbox (10.01434pt too wide) in paragraph at lines 18--19
-\OT1/cmr/m/n/10.95 d^^Setection d'anomalies non supervis^^See et segmentation) pour r^^Sepondre ^^Ra une probl^^Sematique
- []
-
-
-Overfull \hbox (4.11833pt too wide) in paragraph at lines 18--19
-\OT1/cmr/m/n/10.95 d^^Seploiement d'une API REST et d'un tableau de bord interactif. Sur le plan op^^Serationnel,
+Underfull \hbox (badness 2057) in paragraph at lines 5--6
+[]\OT1/cmr/m/n/10.95 La transformation num^^Serique de l'industrie manufacturi^^Rere s'acc^^Sel^^Rere ^^Ra un
  []
 
 
@@ -1345,1147 +1368,733 @@ Overfull \hbox (4.11833pt too wide) in paragraph at lines 18--19
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.25 
-      [1
+l.16 \newpage
+              [1
 
 
 
 
-]
-Overfull \hbox (31.43137pt too wide) in paragraph at lines 29--30
-\OT1/cmr/m/n/10.95 mod^^Reles compl^^Sementaires (R^^Segression Logistique, Random Forest, XGBoost, LightGBM,
- []
-
-
-Overfull \hbox (8.70518pt too wide) in paragraph at lines 32--33
-[]\OT1/cmr/m/n/10.95 D^^Sevelopper un \OT1/cmr/bx/n/10.95 tableau de bord web interactif \OT1/cmr/m/n/10.95 (React) permettant aux analystes
- []
-
-
-Overfull \hbox (10.86722pt too wide) in paragraph at lines 48--49
-\OT1/cmr/m/n/10.95 pr^^Sesentant les concepts et outils mobilis^^Ses (Machine Learning, d^^Setection d'anomalies,
- []
-
-
-Overfull \hbox (21.99733pt too wide) in paragraph at lines 50--51
-\OT1/cmr/m/n/10.95 sources et la structure des donn^^Sees SAP P2P exploit^^Sees, pr^^Sesente l'analyse exploratoire,
- []
-
-
+])
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.53 
-      [2]
-Overfull \hbox (8.24893pt too wide) in paragraph at lines 54--55
-\OT1/cmr/m/n/10.95 d^^Seploiement de la plateforme IDP : API FastAPI, tableau de bord React, int^^Segration
- []
+l.106 \include{Chapitres/Introduction}
+                                       [2]
+\openout2 = `Chapitres/Chapitre1.aux'.
 
-)
+ (./Chapitres/Chapitre1.tex
+Chapitre 1.
+
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.104 \include{Chapitres/Introduction}
-                                       [3]
-\openout2 = `Chapitres/Chapitre1.aux'.
+l.34 
+      [3
 
- (./Chapitres/Chapitre1.tex
+
+
+
+]
+<figures/forvia.png, id=673, 451.6875pt x 297.36093pt>
+File: figures/forvia.png Graphic file (type png)
+<use figures/forvia.png>
+Package pdftex.def Info: figures/forvia.png  used on input line 41.
+(pdftex.def)             Requested size: 123.77074pt x 81.48184pt.
+
+Underfull \hbox (badness 1838) in paragraph at lines 56--58
+\OT1/cmr/m/n/10.95 homme-machine (HMI) intuitives, r^^Sepondant aux attentes croissantes des
+ []
+
+
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.2 \chapter
-            {Cadre du projet} [4
-
-
-
-
-]
-Chapitre 1.
-
-Overfull \hbox (19.32007pt too wide) in paragraph at lines 19--20
-[]\OT1/cmr/m/n/10.95 Dans cette section, nous pr^^Sesentons le groupe FORVIA, ses p^oles d'activit^^Ses strat^^Segiques,
- []
-
-
-Overfull \hbox (9.80742pt too wide) in paragraph at lines 27--28
-\OT1/cmr/m/n/10.95 quatre grands domaines : les si^^Reges automobiles, les int^^Serieurs de v^^Sehicules, les technologies
- []
-
-
+l.64 
+      [4 <./figures/forvia.png>]
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.5}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.32 
-      [5]
-Overfull \hbox (7.42593pt too wide) in paragraph at lines 35--36
-[]\OT1/cmr/m/n/10.95 Ensemble, FORVIA r^^Seunit ces expertises compl^^Sementaires pour proposer des solutions
- []
-
-<figures/forvia.png, id=705, 602.25pt x 602.25pt>
-File: figures/forvia.png Graphic file (type png)
-<use figures/forvia.png>
-Package pdftex.def Info: figures/forvia.png  used on input line 41.
-(pdftex.def)             Requested size: 123.77074pt x 123.7653pt.
-
-Overfull \hbox (13.59187pt too wide) in paragraph at lines 46--47
-[]\OT1/cmr/m/n/10.95 Avec plus de \OT1/cmr/bx/n/10.95 300 sites industriels\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 63 centres de R&D \OT1/cmr/m/n/10.95 et \OT1/cmr/bx/n/10.95 150 000 collaborateurs
- []
-
-
-Overfull \hbox (9.80139pt too wide) in paragraph at lines 46--47
-\OT1/cmr/m/n/10.95 approche unique et globale pour relever les d^^Sefis actuels et futurs de l'industrie automobile.
- []
-
-
-Overfull \hbox (17.436pt too wide) in paragraph at lines 56--58
-\OT1/cmr/m/n/10.95 homme-machine (HMI) intuitives, r^^Sepondant aux attentes croissantes des conducteurs
- []
-
-
+l.103 
+       [5]
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.6}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.61 
-      [6 <./figures/forvia.png>]
-Overfull \hbox (2.53429pt too wide) in paragraph at lines 62--64
-\OT1/cmr/m/n/10.95 pour proposer une offre compl^^Rete couvrant les capteurs, les actionneurs, la conduite
+l.129 
+       [6]
+Underfull \hbox (badness 1147) in paragraph at lines 135--137
+[]\OT1/cmr/m/n/10.95 D^^Setection tardive des anomalies GR/IR : Les ^^Secarts entre les r^^Seceptions
  []
 
 
-Overfull \hbox (9.85732pt too wide) in paragraph at lines 65--67
-[][]\OT1/cmr/bx/n/10.95 Eclairage automobile : \OT1/cmr/m/n/10.95 Num^^Sero 1 mondial des solutions ^^Selectroniques et logicielles
- []
-
-
-Overfull \hbox (6.7281pt too wide) in paragraph at lines 68--70
-\OT1/cmr/m/n/10.95 ind^^Sependant des pi^^Reces de rechange, faisant de FORVIA HELLA l'un des principaux
- []
-
-
-Overfull \hbox (14.88422pt too wide) in paragraph at lines 74--75
-[]\OT1/cmr/bx/n/10.95 FIT (Faurecia Informatique Tunisie) \OT1/cmr/m/n/10.95 est l'un des plus grands centres informatiques
- []
-
-
-Overfull \hbox (2.25754pt too wide) in paragraph at lines 96--97
-[]\OT1/cmr/m/n/10.95 Dans cette section, nous d^^Sefinissons le contexte du projet, la probl^^Sematique identifi^^See,
+Underfull \hbox (badness 1286) in paragraph at lines 144--146
+\OT1/cmr/m/n/10.95 manuellement de nombreux rapports SAP pour identifier les transactions
  []
 
 
 
+[7]
+<figures/crisp.png, id=694, 783.92876pt x 722.7pt>
+File: figures/crisp.png Graphic file (type png)
+<use figures/crisp.png>
+Package pdftex.def Info: figures/crisp.png  used on input line 184.
+(pdftex.def)             Requested size: 226.91197pt x 209.18063pt.
 
-pdfTeX warning (ext4): destination with the same identifier (name{page.7}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.101 
-       [7]
-Overfull \hbox (8.09294pt too wide) in paragraph at lines 104--105
-[]\OT1/cmr/m/n/10.95 Le processus \OT1/cmr/bx/n/10.95 Procure-to-Pay (P2P) \OT1/cmr/m/n/10.95 d^^Sesigne le cycle complet qui va de la commande
- []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [8]
-Overfull \hbox (17.52184pt too wide) in paragraph at lines 132--133
-[]\OT1/cmr/m/n/10.95 Le processus P2P de FORVIA g^^Sen^^Rere un volume consid^^Serable de transactions impliquant
- []
+<figures/KDD.png, id=699, 489.027pt x 353.52075pt>
+File: figures/KDD.png Graphic file (type png)
+<use figures/KDD.png>
+Package pdftex.def Info: figures/KDD.png  used on input line 194.
+(pdftex.def)             Requested size: 226.91197pt x 164.03482pt.
 
 
-Overfull \hbox (34.31607pt too wide) in paragraph at lines 144--146
-\OT1/cmr/m/n/10.95 manuellement de nombreux rapports SAP pour identifier les transactions probl^^Sematiques,
- []
+[9 <./figures/crisp.png (PNG copy)> <./figures/KDD.png>]
+<figures/SEMMA.png, id=705, 632.3625pt x 488.82625pt>
+File: figures/SEMMA.png Graphic file (type png)
+<use figures/SEMMA.png>
+Package pdftex.def Info: figures/SEMMA.png  used on input line 204.
+(pdftex.def)             Requested size: 144.40024pt x 111.6221pt.
+<figures/TDSP.png, id=706, 640.3925pt x 481.8pt>
+File: figures/TDSP.png Graphic file (type png)
+<use figures/TDSP.png>
+Package pdftex.def Info: figures/TDSP.png  used on input line 214.
+(pdftex.def)             Requested size: 206.28247pt x 155.19366pt.
 
-
-Overfull \hbox (14.36699pt too wide) in paragraph at lines 153--154
-[]\OT1/cmr/m/n/10.95 Pour r^^Sepondre ^^Ra ces enjeux, nous avons d^^Sevelopp^^Se \OT1/cmr/bx/n/10.95 IDP (Intelligent Data Platform)\OT1/cmr/m/n/10.95 ,
- []
-
-
-
-[9]
-Overfull \hbox (20.69427pt too wide) in paragraph at lines 162--164
-[]\OT1/cmr/bx/n/10.95 Dashboard Web interactif (React) : \OT1/cmr/m/n/10.95 Une interface utilisateur moderne permettant
- []
-
-
-Overfull \hbox (5.24933pt too wide) in paragraph at lines 165--167
-[]\OT1/cmr/bx/n/10.95 Restitution Power BI et automatisation Power Automate : \OT1/cmr/m/n/10.95 En compl^^Sement
- []
-
-<figures/architecture_idp.png, id=727, 1205.50375pt x 645.41125pt>
-File: figures/architecture_idp.png Graphic file (type png)
-<use figures/architecture_idp.png>
-Package pdftex.def Info: figures/architecture_idp.png  used on input line 171.
-(pdftex.def)             Requested size: 350.68272pt x 187.74551pt.
-
-Underfull \hbox (badness 5403) in paragraph at lines 187--188
-[]|\OT1/cmr/m/n/10.95 GR/IR mismatch, vieillissement,
- []
-
-
-Underfull \hbox (badness 1546) in paragraph at lines 189--190
-[]|\OT1/cmr/m/n/10.95 Random Forest (meilleur mod^^Rele
- []
-
-
-Overfull \hbox (23.37358pt too wide) in paragraph at lines 183--198
- [][] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[10 <./figures/architecture_idp.png>]
-Overfull \hbox (4.24515pt too wide) in paragraph at lines 212--214
-[]\OT1/cmr/bx/n/10.95 Scrum (m^^Sethodologie Agile) : \OT1/cmr/m/n/10.95 Scrum est une approche it^^Serative et incr^^Sementale
- []
-
-
-Overfull \hbox (8.95813pt too wide) in paragraph at lines 215--217
-\OT1/cmr/m/n/10.95 donn^^Sees (\OT1/cmr/m/it/10.95 data mining\OT1/cmr/m/n/10.95 ) et interpr^^Setation/^^Sevaluation des r^^Sesultats. Bien que pertinent
- []
-
-
-
-[11]
-Overfull \hbox (22.60512pt too wide) in paragraph at lines 221--223
-[]\OT1/cmr/bx/n/10.95 TDSP (\OT1/cmr/bx/it/10.95 Team Data Science Process\OT1/cmr/bx/n/10.95 ) : \OT1/cmr/m/n/10.95 Propos^^See par Microsoft, cette m^^Sethodologie
- []
-
-
-Overfull \hbox (21.36702pt too wide) in paragraph at lines 231--232
-\OT1/cmr/m/n/10.95 op^^Serationnel de la solution. La Figure []1.3[] illustre les diff^^Serentes phases de cette m^^Sethodologie. 
- []
-
-<figures/crisp_dm.png, id=740, 776.501pt x 741.972pt>
-File: figures/crisp_dm.png Graphic file (type png)
-<use figures/crisp_dm.png>
-Package pdftex.def Info: figures/crisp_dm.png  used on input line 235.
-(pdftex.def)             Requested size: 268.1647pt x 256.24101pt.
-
-
-[12 <./figures/crisp_dm.png>]
-Overfull \hbox (13.8152pt too wide) in paragraph at lines 243--245
-\OT1/cmr/m/n/10.95 SAP P2P de FORVIA, identification des risques op^^Serationnels et financiers, d^^Sefinition
- []
-
-
-Overfull \hbox (13.1217pt too wide) in paragraph at lines 252--254
-\OT1/cmr/m/n/10.95 Machine Learning : classification supervis^^See (R^^Segression Logistique, Random Forest),
- []
-
-
-Overfull \hbox (8.31102pt too wide) in paragraph at lines 252--254
-\OT1/cmr/m/n/10.95 d^^Setection d'anomalies non supervis^^See (Isolation Forest) et segmentation fournisseurs
- []
-
-
-Overfull \hbox (10.95967pt too wide) in paragraph at lines 255--257
-\OT1/cmr/m/n/10.95 des m^^Setriques (pr^^Secision, rappel, F1-score, AUC-ROC) et v^^Serification de la coh^^Serence
- []
-
-
-Overfull \hbox (22.29239pt too wide) in paragraph at lines 258--260
-[]\OT1/cmr/bx/n/10.95 D^^Seploiement (\OT1/cmr/bx/it/10.95 Deployment\OT1/cmr/bx/n/10.95 ) : \OT1/cmr/m/n/10.95 Productisation des datasets de risque, d^^Seveloppement
- []
-
-
-Overfull \hbox (0.93843pt too wide) in paragraph at lines 272--272
+Overfull \hbox (0.93843pt too wide) in paragraph at lines 229--229
 []|\OT1/cmr/bx/n/10.95 M^^Sethodologie| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 272--272
+Underfull \hbox (badness 10000) in paragraph at lines 229--229
 []|\OT1/cmr/bx/n/10.95 Couverture du
  []
 
 
-Underfull \hbox (badness 1558) in paragraph at lines 274--274
-[]|\OT1/cmr/m/n/10.95 Faible (gestion de
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 274--274
-[]|\OT1/cmr/m/n/10.95 D^^Seveloppement
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 274--275
-[]|\OT1/cmr/m/n/10.95 N'encadre pas les
- []
-
-
-Underfull \hbox (badness 1584) in paragraph at lines 274--275
-\OT1/cmr/m/n/10.95 ^^Setapes sp^^Secifiques ^^Ra
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 276--276
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 []|\OT1/cmr/m/n/10.95 Partielle (centr^^See
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 276--276
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 []|\OT1/cmr/m/n/10.95 Recherche
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 276--276
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \OT1/cmr/m/n/10.95 acad^^Semique en
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 276--277
+Underfull \hbox (badness 10000) in paragraph at lines 231--232
 []|\OT1/cmr/m/n/10.95 Ignore la
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 276--277
+Underfull \hbox (badness 10000) in paragraph at lines 231--232
 \OT1/cmr/m/n/10.95 compr^^Sehension
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 276--277
+Underfull \hbox (badness 10000) in paragraph at lines 231--232
 \OT1/cmr/m/n/10.95 m^^Setier et le
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 278--278
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []|\OT1/cmr/m/n/10.95 Partielle (centr^^See
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 278--278
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []|\OT1/cmr/m/n/10.95 Mod^^Selisation
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 278--278
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 \OT1/cmr/m/n/10.95 statistique
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 278--279
+Underfull \hbox (badness 10000) in paragraph at lines 233--234
 []|\OT1/cmr/m/n/10.95 D^^Sependante d'un
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--280
+Underfull \hbox (badness 10000) in paragraph at lines 235--235
 []|[]\OT1/cmr/m/n/10.95 Equipes data ^^Ra
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--280
+Underfull \hbox (badness 10000) in paragraph at lines 235--235
 \OT1/cmr/m/n/10.95 grande ^^Sechelle
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--281
+Underfull \hbox (badness 10000) in paragraph at lines 235--236
 []|\OT1/cmr/m/n/10.95 Surdimensionn^^See
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--281
+Underfull \hbox (badness 10000) in paragraph at lines 235--236
 \OT1/cmr/m/n/10.95 pour un projet
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 282--282
-[]|\OT1/cmr/bx/n/10.95 Compl^^Rete et
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+[]|\OT1/cmr/m/n/10.95 Compl^^Rete et
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 282--282
-\OT1/cmr/bx/n/10.95 g^^Sen^^Seriques,
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+[]|\OT1/cmr/m/n/10.95 Projets data/ML
  []
 
 
-Overfull \hbox (1.63078pt too wide) in paragraph at lines 270--285
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+\OT1/cmr/m/n/10.95 g^^Sen^^Seriques,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+\OT1/cmr/m/n/10.95 ind^^Sependants
+ []
+
+
+Overfull \hbox (1.63078pt too wide) in paragraph at lines 227--240
  [][] 
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[10 <./figures/SEMMA.png> <./figures/TDSP.png>]
+
+[11]
+<figures/crisp_dm.png, id=720, 776.501pt x 741.972pt>
+File: figures/crisp_dm.png Graphic file (type png)
+<use figures/crisp_dm.png>
+Package pdftex.def Info: figures/crisp_dm.png  used on input line 273.
+(pdftex.def)             Requested size: 268.1647pt x 256.24101pt.
 
 
-
-[13]
-Overfull \hbox (26.9857pt too wide) in paragraph at lines 290--292
-\OT1/cmr/m/n/10.95 (gestion de projet g^^Sen^^Seraliste), au KDD et ^^Ra SEMMA (centr^^Ses sur la seule mod^^Selisation),
+[12 <./figures/crisp_dm.png>]
+Underfull \hbox (badness 1910) in paragraph at lines 296--298
+\OT1/cmr/m/n/10.95 de l'API FastAPI et du dashboard React, int^^Segration de l'assistant IA
  []
 
-
-Overfull \hbox (4.50252pt too wide) in paragraph at lines 296--298
-[]\OT1/cmr/bx/n/10.95 Caract^^Rere it^^Seratif et flexible : \OT1/cmr/m/n/10.95 Les phases de CRISP-DM ne sont pas strictement
- []
-
-
-
-[14]
-Overfull \hbox (13.11682pt too wide) in paragraph at lines 302--304
-\OT1/cmr/m/n/10.95 stage, contrairement ^^Ra TDSP qui suppose une organisation en ^^Sequipe data structur^^See. 
- []
-
-
-Overfull \hbox (16.33923pt too wide) in paragraph at lines 313--314
-[]\OT1/cmr/m/n/10.95 Cette section pr^^Sesente la planification globale du projet, structur^^See en phases successives
- []
-
-
-Overfull \hbox (21.62851pt too wide) in paragraph at lines 326--327
-[]\OT1/cmr/m/n/10.95 D^^Seveloppement du moteur de r^^Regles m^^Setier (\OT1/cmr/m/it/10.95 RuleEngine\OT1/cmr/m/n/10.95 ) pour la d^^Setection d'anomalies
- []
-
-
-Overfull \hbox (6.00734pt too wide) in paragraph at lines 327--328
-[]\OT1/cmr/m/n/10.95 G^^Sen^^Seration des labels proxy (OK, GR[]ONLY, IR[]ONLY, BOTH[]MISSING) utilis^^Ses
- []
-
-
-Overfull \hbox (7.643pt too wide) in paragraph at lines 334--335
-\OT1/cmr/m/n/10.95 d'un jeu de donn^^Sees historiquement ^^Setiquet^^Se par des experts m^^Setier, o^^Ru chaque transaction
- []
-
-
-Overfull \hbox (10.79343pt too wide) in paragraph at lines 334--335
-\OT1/cmr/m/n/10.95 serait explicitement marqu^^See comme [] anomalie [] ou [] normale [] apr^^Res audit. Cependant,
- []
-
-
-Overfull \hbox (14.97469pt too wide) in paragraph at lines 340--342
-\OT1/cmr/m/n/10.95 milliers de transactions, ce qui repr^^Sesente un effort humain consid^^Serable, incompatible
- []
-
-
-
-[15]
-Overfull \hbox (6.45924pt too wide) in paragraph at lines 356--357
-[]\OT1/cmr/m/n/10.95 Construction d'un pipeline d'ing^^Senierie des features multi-dimensionnelles : features
- []
-
-
-Overfull \hbox (4.35683pt too wide) in paragraph at lines 357--358
-[]\OT1/cmr/m/n/10.95 Entra^^^Pnement et ^^Sevaluation de plusieurs mod^^Reles supervis^^Ses (R^^Segression Logistique,
- []
-
-
-Overfull \hbox (21.36104pt too wide) in paragraph at lines 367--368
-\OT1/cmr/m/n/10.95 722 transactions), table des fournisseurs (~2 293 fournisseurs) et dataset de monitoring. 
- []
-
-
-
-[16]
-<figures/gantt_idp.png, id=766, 673.51625pt x 442.65375pt>
+<figures/gantt_idp.png, id=727, 916.42375pt x 497.86pt>
 File: figures/gantt_idp.png Graphic file (type png)
 <use figures/gantt_idp.png>
-Package pdftex.def Info: figures/gantt_idp.png  used on input line 390.
-(pdftex.def)             Requested size: 391.93544pt x 257.5904pt.
+Package pdftex.def Info: figures/gantt_idp.png  used on input line 313.
+(pdftex.def)             Requested size: 391.93544pt x 212.92091pt.
 
-Overfull \hbox (2.653pt too wide) in paragraph at lines 410--411
-[]|\OT1/cmtt/m/n/10.95 transactions[]risk.csv\OT1/cmr/m/n/10.95 , 
- []
-
-
-Overfull \hbox (55.69084pt too wide) in paragraph at lines 402--415
- [][] 
- []
-
-
-Underfull \vbox (badness 6461) has occurred while \output is active []
+Underfull \vbox (badness 4378) has occurred while \output is active []
 
 
 
-[17 <./figures/gantt_idp.png>]
-Overfull \hbox (5.3152pt too wide) in paragraph at lines 423--424
-[]\OT1/cmr/m/n/10.95 Ce premier chapitre a pos^^Se le cadre g^^Sen^^Seral du projet : l'entreprise d'accueil \OT1/cmr/bx/n/10.95 FORVIA
- []
+[13])
 
-)
-Overfull \hbox (25.55968pt too wide) in paragraph at lines 425--105
-\OT1/cmr/m/n/10.95 utilis^^Sees (classification supervis^^See, d^^Setection d'anomalies, clustering) ainsi que les technologies
- []
-
-
-
-[18]
+[14 <./figures/gantt_idp.png>]
 \openout2 = `Chapitres/Chapitre2.aux'.
 
  (./Chapitres/Chapitre2.tex
 Chapitre 2.
 
-Overfull \hbox (3.8853pt too wide) in paragraph at lines 9--10
-\OT1/cmr/m/n/10.95 appliqu^^Ses ^^Ra la d^^Setection d'anomalies financi^^Reres, les architectures RAG pour les assistants
- []
 
-
-Overfull \hbox (12.8437pt too wide) in paragraph at lines 11--12
-[]\OT1/cmr/m/n/10.95 Ce chapitre est organis^^Se comme suit : la Section []2.2[] pr^^Sesente les concepts et technologies
- []
-
-
-Overfull \hbox (18.87973pt too wide) in paragraph at lines 30--31
-\OT1/cmr/bx/n/10.95 rapproch^^Sees\OT1/cmr/m/n/10.95 , les \OT1/cmr/bx/n/10.95 ^^Secarts de montants \OT1/cmr/m/n/10.95 entre commande et facture, et les \OT1/cmr/bx/n/10.95 comportements
- []
-
-
-Overfull \hbox (25.22382pt too wide) in paragraph at lines 30--31
-\OT1/cmr/m/n/10.95 elles ne sont pas d^^Setect^^Sees rapidement, peuvent g^^Sen^^Serer des pertes financi^^Reres significatives [[]4[]]. 
- []
-
-
-
-[19
+[15
 
 
 
 
 ]
-Overfull \hbox (9.79845pt too wide) in paragraph at lines 38--39
-[]\OT1/cmr/m/n/10.95 Les m^^Sethodes supervis^^Sees s'appuient sur des donn^^Sees labellis^^Sees (transactions normales
+
+[16]
+Underfull \hbox (badness 2119) in paragraph at lines 57--58
+\OT1/cmr/m/n/10.95 fournisseurs agr^^Seg^^Sees, il permet de segmenter les fournisseurs en profils
  []
 
 
-Overfull \hbox (15.39633pt too wide) in paragraph at lines 52--53
-[]\OT1/cmr/m/n/10.95 Lorsque les labels de fraude sont indisponibles, les m^^Sethodes non supervis^^Sees permettent
+
+[17]
+Underfull \hbox (badness 3758) in paragraph at lines 74--75
+\OT1/cmr/m/n/10.95 s^^Semantiquement sont r^^Secup^^Ser^^Ses depuis une base de donn^^Sees vectorielle
+ []
+
+<figures/RAG.png, id=767, 1027.84pt x 1027.84pt>
+File: figures/RAG.png Graphic file (type png)
+<use figures/RAG.png>
+Package pdftex.def Info: figures/RAG.png  used on input line 82.
+(pdftex.def)             Requested size: 226.91197pt x 226.90967pt.
+
+Underfull \hbox (badness 1558) in paragraph at lines 83--83
+[]\OT1/cmr/m/sc/10.95 Figure 2.1 \OT1/cmr/m/n/10.95 { []Principe g^^Sen^^Seral d'une architecture RAG (Retrieval-Augmented
  []
 
 
-Overfull \hbox (25.48932pt too wide) in paragraph at lines 55--56
-\OT1/cmr/m/n/10.95 complexit^^Se est en $\OML/cmm/m/it/10.95 O\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 n [] n\OT1/cmr/m/n/10.95 )$ et il est insensible ^^Ra la mal^^Sediction de la dimensionnalit^^Se [[]7[]]. 
+
+[18 <./figures/RAG.png (PNG copy)>]
+Underfull \hbox (badness 2050) in paragraph at lines 98--99
+[]\OT1/cmr/m/n/10.95 Support natif de la programmation asynchrone (\OT1/cmtt/m/n/10.95 async\OT1/cmr/m/n/10.95 /\OT1/cmtt/m/n/10.95 await\OT1/cmr/m/n/10.95 ) pour des
+ []
+
+<figures/FASTAPI.png, id=778, 375.4025pt x 135.50626pt>
+File: figures/FASTAPI.png Graphic file (type png)
+<use figures/FASTAPI.png>
+Package pdftex.def Info: figures/FASTAPI.png  used on input line 104.
+(pdftex.def)             Requested size: 144.40024pt x 52.12354pt.
+<figures/react.png, id=780, 5018.75pt x 1685.29625pt>
+File: figures/react.png Graphic file (type png)
+<use figures/react.png>
+Package pdftex.def Info: figures/react.png  used on input line 115.
+(pdftex.def)             Requested size: 115.51767pt x 38.77899pt.
+<figures/TYPEscript.png, id=781, 702.625pt x 200.75pt>
+File: figures/TYPEscript.png Graphic file (type png)
+<use figures/TYPEscript.png>
+Package pdftex.def Info: figures/TYPEscript.png  used on input line 117.
+(pdftex.def)             Requested size: 115.51767pt x 33.00285pt.
+
+
+[19 <./figures/FASTAPI.png> <./figures/react.png> <./figures/TYPEscript.png>]
+Underfull \hbox (badness 1337) in paragraph at lines 137--138
+\OT1/cmr/m/n/10.95 de vieillissement GR/IR, analyse des factures en attente) et des tableaux de
+ []
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 149--150
+[]\OT1/cmr/m/n/10.95 Dans la litt^^Serature acad^^Semique, plusieurs travaux traitent de la d^^Setection
  []
 
 
 
 [20]
-Overfull \hbox (32.09807pt too wide) in paragraph at lines 57--58
-\OT1/cmr/m/n/10.95 fournisseurs agr^^Seg^^Sees, il permet de segmenter les fournisseurs en profils comportementaux
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+[]|\OT1/cmr/m/n/10.95 Medius /
  []
 
 
-Overfull \hbox (15.0331pt too wide) in paragraph at lines 59--60
-\OT1/cmr/m/n/10.95 des d^^Setecteurs compl^^Sementaires de valeurs aberrantes sur des distributions univari^^Sees,
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+[]|\OT1/cmr/m/n/10.95 Approches
  []
 
 
-Overfull \hbox (20.29343pt too wide) in paragraph at lines 64--65
-[]\OT1/cmr/m/n/10.95 Dans un contexte de d^^Setection d'anomalies, les transactions anormales sont g^^Sen^^Seralement
+Underfull \hbox (badness 7869) in paragraph at lines 161--162
+[]|\OT1/cmr/m/n/10.95 IDP (Notre
  []
 
 
-Overfull \hbox (18.12746pt too wide) in paragraph at lines 72--73
-\OT1/cmr/m/n/10.95 s^^Semantiquement sont r^^Secup^^Ser^^Ses depuis une base de donn^^Sees vectorielle (\OT1/cmr/bx/n/10.95 ChromaDB\OT1/cmr/m/n/10.95 ). 
- []
-
-
-
-[21]
-Overfull \hbox (16.09705pt too wide) in paragraph at lines 87--88
-[]\OT1/cmr/m/n/10.95 Support natif de la programmation asynchrone (\OT1/cmtt/m/n/10.95 async\OT1/cmr/m/n/10.95 /\OT1/cmtt/m/n/10.95 await\OT1/cmr/m/n/10.95 ) pour des performances
- []
-
-
-Overfull \hbox (12.8199pt too wide) in paragraph at lines 93--94
-\OT1/cmr/m/n/10.95 d^^Seveloppement front-end moderne et maintenable. Les librairies de visualisation (Recharts,
- []
-
-
-Overfull \hbox (8.94676pt too wide) in paragraph at lines 106--107
-[]\OT1/cmr/m/n/10.95 Plusieurs cat^^Segories de solutions traitent la probl^^Sematique de surveillance du processus
- []
-
-
-Overfull \hbox (2.96484pt too wide) in paragraph at lines 110--111
-\OT1/cmr/m/n/10.95 pr^^Seconfigur^^Ses. Ces solutions pr^^Sesentent l'avantage d'^etre nativement int^^Segr^^Sees au syst^^Reme
- []
-
-
-
-[22]
-Overfull \hbox (7.30232pt too wide) in paragraph at lines 114--115
-[]\OT1/cmr/m/n/10.95 Des plateformes de Business Intelligence telles que \OT1/cmr/bx/n/10.95 Power BI \OT1/cmr/m/n/10.95 (Microsoft) ou \OT1/cmr/bx/n/10.95 Tableau
- []
-
-
-Overfull \hbox (9.80133pt too wide) in paragraph at lines 114--115
-\OT1/cmr/m/n/10.95 aux sources de donn^^Sees SAP, ce qui implique des contraintes d'infrastructure significatives. 
- []
-
-
-Overfull \hbox (2.83429pt too wide) in paragraph at lines 122--123
-[]\OT1/cmr/m/n/10.95 Dans la litt^^Serature acad^^Semique, plusieurs travaux traitent de la d^^Setection d'anomalies
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
-[]|\OT1/cmr/bx/n/10.95 Medius /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
-[]|\OT1/cmr/bx/n/10.95 Approches
- []
-
-
-Overfull \hbox (6.3825pt too wide) in paragraph at lines 134--134
-\OT1/cmr/bx/n/10.95 acad^^Semiques| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--135
-[]|\OT1/cmr/bx/n/10.95 IDP
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--135
-\OT1/cmr/bx/n/10.95 (Notre
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 136--136
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
 []|\OT1/cmr/m/n/10.95 Scoring ML
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 140--140
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
 []|\OT1/cmr/m/n/10.95 Explicabilit^^Se
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 142--142
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
 []|\OT1/cmr/m/n/10.95 Assistant IA
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 144--144
+Underfull \hbox (badness 10000) in paragraph at lines 171--171
 []|\OT1/cmr/m/n/10.95 Vue 360\TS1/cmr/m/n/10.95 °
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 146--146
+Underfull \hbox (badness 10000) in paragraph at lines 173--173
 []|\OT1/cmr/m/n/10.95 Adaptabilit^^Se
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 148--148
+Underfull \hbox (badness 10000) in paragraph at lines 175--175
 []|\OT1/cmr/m/n/10.95 Co^ut de
  []
 
 
-Overfull \hbox (66.26353pt too wide) in paragraph at lines 132--151
+Overfull \hbox (66.26353pt too wide) in paragraph at lines 159--178
  [][] 
  []
 
 
-Underfull \vbox (badness 1259) has occurred while \output is active []
 
+[21])
 
-
-[23]
-Overfull \hbox (18.17014pt too wide) in paragraph at lines 158--159
-[]\OT1/cmr/bx/n/10.95 Approche multi-mod^^Reles \OT1/cmr/m/n/10.95 : l'utilisation conjointe de mod^^Reles supervis^^Ses (R^^Segression
- []
-
-
-Overfull \hbox (6.81937pt too wide) in paragraph at lines 160--161
-\OT1/cmr/m/n/10.95 mod^^Reles ML avec des r^^Regles m^^Setier SAP explicites, produisant un score interpr^^Setable
- []
-
-
-Overfull \hbox (17.98349pt too wide) in paragraph at lines 164--165
-\OT1/cmr/m/n/10.95 React, la plateforme IDP est d^^Seployable ^^Ra moindre co^ut et enti^^Rerement personnalisable
- []
-
-
-
-[24]
-Overfull \hbox (7.03465pt too wide) in paragraph at lines 176--177
-\OT1/cmr/m/n/10.95 existantes par son approche multi-mod^^Reles, son score composite explicable et son assistant
- []
-
-
-Overfull \hbox (17.53317pt too wide) in paragraph at lines 176--177
-\OT1/cmr/m/n/10.95 IA ancr^^Se dans les donn^^Sees r^^Seelles. Ces ^^Sel^^Sements justifient pleinement les choix technologiques
- []
-
-)
-
-[25]
+[22]
 \openout2 = `Chapitres/Chapitre3.aux'.
 
  (./Chapitres/Chapitre3.tex
+Chapitre 3.
 
-[26
+Underfull \hbox (badness 1043) in paragraph at lines 11--12
+\OT1/cmr/m/n/10.95 caract^^Seristiques statistiques des donn^^Sees. La Section []3.4[] d^^Setaille le pipeline de
+ []
+
+
+
+[23
 
 
 
 
 ]
-Chapitre 3.
-
-Overfull \hbox (17.99072pt too wide) in paragraph at lines 11--12
-\OT1/cmr/m/n/10.95 structure des donn^^Sees. La Section []3.3[] analyse en profondeur le contenu et les caract^^Seristiques
- []
-
-
-
-[27]
-Overfull \hbox (12.1688pt too wide) in paragraph at lines 30--31
-[]\OT1/cmr/m/n/10.95 Le fichier \OT1/cmtt/m/n/10.95 Documents1.csv \OT1/cmr/m/n/10.95 pr^^Sesente une structure tabulaire au format CSV (s^^Separateur
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 58--58
+Underfull \hbox (badness 10000) in paragraph at lines 60--60
 []|\OT1/cmr/m/n/10.95 Valeurs manquantes (avant
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--60
+Underfull \hbox (badness 10000) in paragraph at lines 62--62
 []|\OT1/cmr/m/n/10.95 D^^Ses^^Sequilibre de classes (labels
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--61
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
 []|\OT1/cmr/m/n/10.95 Classes majoritaires :
  []
 
 
-
-[28]
-<figures/figures/distributions/amount_distribution.png, id=864, 1288.0923pt x 391.4625pt>
-File: figures/figures/distributions/amount_distribution.png Graphic file (type png)
-<use figures/figures/distributions/amount_distribution.png>
-Package pdftex.def Info: figures/figures/distributions/amount_distribution.png  used on input line 101.
-(pdftex.def)             Requested size: 412.56496pt x 125.38405pt.
-
-Underfull \vbox (badness 2401) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[29]
-<figures/figures/dates/date_distributions.png, id=872, 1290.7422pt x 391.4625pt>
-File: figures/figures/dates/date_distributions.png Graphic file (type png)
-<use figures/figures/dates/date_distributions.png>
-Package pdftex.def Info: figures/figures/dates/date_distributions.png  used on input line 120.
-(pdftex.def)             Requested size: 412.56496pt x 125.12122pt.
+[24]
 
-Overfull \hbox (3.63835pt too wide) in paragraph at lines 131--132
-[]\OT1/cmtt/m/n/10.95 purchasing[]doc[]type[]|[] bsart \OT1/cmr/m/n/10.95 : type de document d'achat (commande standard,
+[25]
+Underfull \hbox (badness 3724) in paragraph at lines 118--119
+[]\OT1/cmtt/m/n/10.95 purchasing[]doc[]type[]|[] bsart \OT1/cmr/m/n/10.95 : type de document d'achat (commande
+ []
+
+<figures/figures/correlation/correlation_matrix.png, id=841, 841.7046pt x 734.745pt>
+File: figures/figures/correlation/correlation_matrix.png Graphic file (type png)
+<use figures/figures/correlation/correlation_matrix.png>
+Package pdftex.def Info: figures/figures/correlation/correlation_matrix.png  used on input line 132.
+(pdftex.def)             Requested size: 371.30594pt x 324.11842pt.
+
+Underfull \vbox (badness 1019) has occurred while \output is active []
+
+
+
+[26]
+
+[27 <./figures/figures/correlation/correlation_matrix.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 154--154
+[]|\OT1/cmr/m/n/10.95 GR Amount $\OMS/cmsy/m/n/10.95 $$ \OT1/cmr/m/n/10.95 IR
+ []
+
+
+Underfull \hbox (badness 3260) in paragraph at lines 154--155
+[]|\OT1/cmr/m/n/10.95 Corr^^Selation faible, en de^^Xc^^Ra de l'hypoth^^Rese
+ []
+
+
+Underfull \hbox (badness 3118) in paragraph at lines 154--155
+\OT1/cmr/m/n/10.95 initiale ($\OML/cmm/m/it/10.95 r \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 95$ attendu) | plusieurs
+ []
+
+
+Underfull \hbox (badness 4217) in paragraph at lines 156--156
+[]|\OT1/cmr/m/n/10.95 Aging Days $\OMS/cmsy/m/n/10.95 $$ \OT1/cmr/m/n/10.95 Risk
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 160--160
+[]|\OT1/cmr/m/n/10.95 Total Quantity $\OMS/cmsy/m/n/10.95 $$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 160--161
+[]|\OT1/cmr/m/n/10.95 Features orthogonales, non redondantes :
+ []
+
+
+Overfull \hbox (9.1472pt too wide) in paragraph at lines 144--165
+ [][] 
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 173--174
+\OT1/cmr/m/n/10.95 des taux de valeurs manquantes tr^^Res ^^Selev^^Ses, allant jusqu'^^Ra 100% pour
+ []
+
+
+Underfull \hbox (badness 1783) in paragraph at lines 173--174
+\OT1/cmr/m/n/10.95 r^^Seception (\OT1/cmtt/m/n/10.95 has[]gr = 0\OT1/cmr/m/n/10.95 ) et 4.27% n'ont aucun mouvement de facturation
+ []
+
+<figures/figures/missing_values/missing_values_raw.png, id=857, 574.3056pt x 251.4996pt>
+File: figures/figures/missing_values/missing_values_raw.png Graphic file (type png)
+<use figures/figures/missing_values/missing_values_raw.png>
+Package pdftex.def Info: figures/figures/missing_values/missing_values_raw.png  used on input line 177.
+(pdftex.def)             Requested size: 412.56496pt x 180.67662pt.
+
+
+[28
+
+]
+<figures/figures/missing_values/gr_ir_completeness.png, id=863, 574.3056pt x 251.4996pt>
+File: figures/figures/missing_values/gr_ir_completeness.png Graphic file (type png)
+<use figures/figures/missing_values/gr_ir_completeness.png>
+Package pdftex.def Info: figures/figures/missing_values/gr_ir_completeness.png  used on input line 184.
+(pdftex.def)             Requested size: 288.7942pt x 126.47095pt.
+
+Underfull \hbox (badness 1540) in paragraph at lines 189--190
+\OT1/cmr/m/n/10.95 r^^Sev^^Rele une proportion importante de valeurs aberrantes sur les variables
+ []
+
+<figures/figures/outliers/boxplots_amounts.png, id=866, 999.735pt x 365.6862pt>
+File: figures/figures/outliers/boxplots_amounts.png Graphic file (type png)
+<use figures/figures/outliers/boxplots_amounts.png>
+Package pdftex.def Info: figures/figures/outliers/boxplots_amounts.png  used on input line 193.
+(pdftex.def)             Requested size: 412.56496pt x 150.9088pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[29 <./figures/figures/missing_values/missing_values_raw.png> <./figures/figures/missing_values/gr_ir_completeness.png>]
+<figures/figures/class_distribution/transaction_status_distribution.png, id=876, 848.9316pt x 369.5406pt>
+File: figures/figures/class_distribution/transaction_status_distribution.png Graphic file (type png)
+<use figures/figures/class_distribution/transaction_status_distribution.png>
+Package pdftex.def Info: figures/figures/class_distribution/transaction_status_distribution.png  used on input line 202.
+(pdftex.def)             Requested size: 412.56496pt x 179.59349pt.
+<figures/figures/duplicates/movements_per_item_distribution.png, id=878, 561.297pt x 347.3778pt>
+File: figures/figures/duplicates/movements_per_item_distribution.png Graphic file (type png)
+<use figures/figures/duplicates/movements_per_item_distribution.png>
+Package pdftex.def Info: figures/figures/duplicates/movements_per_item_distribution.png  used on input line 211.
+(pdftex.def)             Requested size: 330.05322pt x 204.26735pt.
+
+
+[30 <./figures/figures/outliers/boxplots_amounts.png> <./figures/figures/class_distribution/transaction_status_distribution.png>]
+
+[31 <./figures/figures/duplicates/movements_per_item_distribution.png>]
+Underfull \hbox (badness 1097) in paragraph at lines 253--254
+\OT1/cmr/m/n/10.95 qui produit initialement plus de 30 features brutes organis^^Sees en 5 cat^^Segories
  []
 
 
 
-[30 <./figures/figures/distributions/amount_distribution.png> <./figures/figures/dates/date_distributions.png>]
-Overfull \hbox (16.09476pt too wide) in paragraph at lines 136--137
-[]\OT1/cmr/m/n/10.95 La Figure []3.3[] illustre la r^^Separtition des deux variables cat^^Segorielles les plus structurantes
- []
-
-<figures/figures/categorical_type_document.png, id=882, 622.9674pt x 336.2964pt>
-File: figures/figures/categorical_type_document.png Graphic file (type png)
-<use figures/figures/categorical_type_document.png>
-Package pdftex.def Info: figures/figures/categorical_type_document.png  used on input line 142.
-(pdftex.def)             Requested size: 198.0294pt x 106.90376pt.
-<figures/figures/categorical_groupe_achat.png, id=883, 625.8582pt x 336.2964pt>
-File: figures/figures/categorical_groupe_achat.png Graphic file (type png)
-<use figures/figures/categorical_groupe_achat.png>
-Package pdftex.def Info: figures/figures/categorical_groupe_achat.png  used on input line 147.
-(pdftex.def)             Requested size: 198.0294pt x 106.40602pt.
-
-Underfull \hbox (badness 2941) in paragraph at lines 149--149
-[]\OT1/cmr/m/sc/10.95 Figure 3.3 \OT1/cmr/m/n/10.95 { []R^^Separtition des principales valeurs des variables cat^^Segorielles
+[32]
+Underfull \hbox (badness 2401) in paragraph at lines 267--268
+[]\OT1/cmtt/m/n/10.95 amount[]per[]qty \OT1/cmr/m/n/10.95 : ratio montant/quantit^^Se, d^^Setecte les variations de prix
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 163--163
-[]|[]\OT1/cmr/bx/n/10.95 Ecart-
+Underfull \hbox (badness 7486) in paragraph at lines 283--284
+[]\OT1/cmtt/m/n/10.95 posting[]month\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 posting[]quarter\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 posting[]day[]of[]week \OT1/cmr/m/n/10.95 : d^^Secomposition
  []
 
 
-Overfull \hbox (60.57353pt too wide) in paragraph at lines 161--174
+Underfull \hbox (badness 2707) in paragraph at lines 297--298
+[]\OT1/cmtt/m/n/10.95 supplier[]std[]amount \OT1/cmr/m/n/10.95 : ^^Secart-type des montants (volatilit^^Se financi^^Rere du
+ []
+
+
+
+[33]
+Underfull \hbox (badness 1173) in paragraph at lines 316--317
+\OT1/cmr/m/n/10.95 num^^Serique unique ^^Ra chaque cat^^Segorie) afin d'^etre exploitables par les mod^^Reles
+ []
+
+
+Underfull \hbox (badness 1454) in paragraph at lines 320--321
+[]\OT1/cmr/m/n/10.95 En l'absence de donn^^Sees de fraude labellis^^Sees, le moteur de r^^Regles m^^Setier
+ []
+
+
+Underfull \hbox (badness 4686) in paragraph at lines 320--321
+\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 src/scripts/rule[]engine.py\OT1/cmr/m/n/10.95 ) g^^Sen^^Rere des labels proxy bas^^Ses sur l'^^Setat de
+ []
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 324--324
+[]\OT1/cmr/m/sc/10.95 Table 3.3 \OT1/cmr/m/n/10.95 { []Labels proxy g^^Sen^^Ser^^Ses par le moteur de r^^Regles m^^Setier (colonne
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+[]|\OT1/cmr/m/n/10.95 GR et IR pr^^Sesents et
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+\OT1/cmr/m/n/10.95 coh^^Serents | transaction
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 332--332
+[]|\OT1/cmr/m/n/10.95 R^^Seception enregistr^^See sans
+ []
+
+
+Underfull \hbox (badness 1194) in paragraph at lines 332--332
+\OT1/cmr/m/n/10.95 facture correspondante (GR
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 334--334
+\OT1/cmr/m/n/10.95 incompl^^Retes ou non
+ []
+
+
+Overfull \hbox (9.44084pt too wide) in paragraph at lines 336--336
+[]|\OT1/cmtt/m/n/10.95 INVOICED[]NOT[]DELIVERED| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 336--336
+[]|\OT1/cmr/m/n/10.95 Facture enregistr^^See sans
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 336--336
+\OT1/cmr/m/n/10.95 r^^Seception correspondante
+ []
+
+
+Overfull \hbox (35.77357pt too wide) in paragraph at lines 326--339
  [][] 
  []
 
 
 
-[31 <./figures/figures/categorical_type_document.png> <./figures/figures/categorical_groupe_achat.png>]
-<figures/figures/correlation/correlation_matrix.png, id=893, 742.2129pt x 649.9482pt>
-File: figures/figures/correlation/correlation_matrix.png Graphic file (type png)
-<use figures/figures/correlation/correlation_matrix.png>
-Package pdftex.def Info: figures/figures/correlation/correlation_matrix.png  used on input line 183.
-(pdftex.def)             Requested size: 350.68272pt x 307.09222pt.
-<figures/figures/benchmarks/correlation_benchmark.png, id=895, 844.5954pt x 295.3434pt>
-File: figures/figures/benchmarks/correlation_benchmark.png Graphic file (type png)
-<use figures/figures/benchmarks/correlation_benchmark.png>
-Package pdftex.def Info: figures/figures/benchmarks/correlation_benchmark.png  used on input line 192.
-(pdftex.def)             Requested size: 412.56496pt x 144.27338pt.
+[34]
+<figures/figures/09_01_target_distribution.png, id=921, 848.9316pt x 369.5406pt>
+File: figures/figures/09_01_target_distribution.png Graphic file (type png)
+<use figures/figures/09_01_target_distribution.png>
+Package pdftex.def Info: figures/figures/09_01_target_distribution.png  used on input line 353.
+(pdftex.def)             Requested size: 288.7942pt x 125.71544pt.
+<figures/figures/09_02_smote_comparison.png, id=923, 927.9468pt x 369.5406pt>
+File: figures/figures/09_02_smote_comparison.png Graphic file (type png)
+<use figures/figures/09_02_smote_comparison.png>
+Package pdftex.def Info: figures/figures/09_02_smote_comparison.png  used on input line 362.
+(pdftex.def)             Requested size: 412.56496pt x 164.29561pt.
+
+
+[35 <./figures/figures/09_01_target_distribution.png>]
+Underfull \hbox (badness 6300) in paragraph at lines 388--389
+[]|\OT1/cmr/m/n/10.95 Datasets nettoy^^Ses, features engineer^^Sees et
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 388--389
+\OT1/cmtt/m/n/10.95 ml[]features[]phase2[]X.csv\OT1/cmr/m/n/10.95 ,
+ []
+
+
+Overfull \hbox (9.73152pt too wide) in paragraph at lines 390--390
+[]|\OT1/cmtt/m/n/10.95 src/data/rule[]based[]labels/| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 390--391
+[]|\OT1/cmr/m/n/10.95 Labels g^^Sen^^Ser^^Ses par le Rule Engine :
+ []
+
+
+Underfull \hbox (badness 1320) in paragraph at lines 392--393
+[]|\OT1/cmr/m/n/10.95 Scores de risque produits par le pipeline :
+ []
+
+
+Underfull \hbox (badness 6047) in paragraph at lines 394--395
+[]|\OT1/cmr/m/n/10.95 Artefacts des mod^^Reles entra^^^Pn^^Ses : \OT1/cmtt/m/n/10.95 *.pkl\OT1/cmr/m/n/10.95 ,
+ []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[32 <./figures/figures/correlation/correlation_matrix.png>]
-Overfull \hbox (4.66101pt too wide) in paragraph at lines 200--201
-\OT1/cmr/m/n/10.95 ^^Sevidence plusieurs bandes de proportionnalit^^Se distinctes sur l'^^Sechelle logarithmique,
- []
-
-<figures/figures/scatterplots/gr_vs_ir.png, id=902, 641.5167pt x 568.2831pt>
-File: figures/figures/scatterplots/gr_vs_ir.png Graphic file (type png)
-<use figures/figures/scatterplots/gr_vs_ir.png>
-Package pdftex.def Info: figures/figures/scatterplots/gr_vs_ir.png  used on input line 204.
-(pdftex.def)             Requested size: 288.7942pt x 255.82909pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[33 <./figures/figures/benchmarks/correlation_benchmark.png>]
-Overfull \hbox (11.01016pt too wide) in paragraph at lines 209--210
-[]\OT1/cmr/bx/n/10.95 Corr^^Selation positive confirm^^See entre vieillissement et risque \OT1/cmr/m/n/10.95 : conform^^Sement
+[36 <./figures/figures/09_02_smote_comparison.png>]
+Underfull \hbox (badness 4543) in paragraph at lines 404--405
+\OT1/cmr/m/n/10.95 scores de risque (\OT1/cmtt/m/n/10.95 risk[]score[]transaction\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 risk[]level[]transaction\OT1/cmr/m/n/10.95 ) et
  []
 
 
-Overfull \hbox (3.65779pt too wide) in paragraph at lines 209--210
-\OT1/cmr/m/n/10.95 ^^Ra l'hypoth^^Rese initiale, le nombre de jours en syst^^Reme (\OT1/cmtt/m/n/10.95 Aging Days\OT1/cmr/m/n/10.95 ) est positivement
+Underfull \hbox (badness 2245) in paragraph at lines 411--412
+\OT1/cmr/m/n/10.95 de fichiers pickle (\OT1/cmtt/m/n/10.95 .pkl\OT1/cmr/m/n/10.95 ) dans le r^^Sepertoire \OT1/cmtt/m/n/10.95 src/models/\OT1/cmr/m/n/10.95 . Un fichier registre
  []
 
 
-Overfull \hbox (9.75554pt too wide) in paragraph at lines 209--210
-\OT1/cmr/m/n/10.95 corr^^Sel^^Se avec le score de risque ($\OML/cmm/m/it/10.95 r \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 322$, Figure []3.7[]), confirmant que les transactions
- []
-
-<figures/figures/scatterplots/aging_vs_risk.png, id=910, 641.2758pt x 496.7358pt>
-File: figures/figures/scatterplots/aging_vs_risk.png Graphic file (type png)
-<use figures/figures/scatterplots/aging_vs_risk.png>
-Package pdftex.def Info: figures/figures/scatterplots/aging_vs_risk.png  used on input line 213.
-(pdftex.def)             Requested size: 268.1647pt x 207.72563pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[34 <./figures/figures/scatterplots/gr_vs_ir.png>]
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 218.
-<figures/figures/scatterplots/quantity_vs_amount_per_qty.png, id=917, 641.2758pt x 495.7722pt>
-File: figures/figures/scatterplots/quantity_vs_amount_per_qty.png Graphic file (type png)
-<use figures/figures/scatterplots/quantity_vs_amount_per_qty.png>
-Package pdftex.def Info: figures/figures/scatterplots/quantity_vs_amount_per_qty.png  used on input line 222.
-(pdftex.def)             Requested size: 226.91197pt x 175.42165pt.
-
-
-[35 <./figures/figures/scatterplots/aging_vs_risk.png> <./figures/figures/scatterplots/quantity_vs_amount_per_qty.png>]
-Overfull \hbox (29.8228pt too wide) in paragraph at lines 236--237
-\OT1/cmr/m/n/10.95 taux de valeurs manquantes tr^^Res ^^Selev^^Ses, allant jusqu'^^Ra 100% pour \OT1/cmtt/m/n/10.95 outline[]agreement[]|[]
+Underfull \hbox (badness 2875) in paragraph at lines 411--412
+\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 model[]registry.json\OT1/cmr/m/n/10.95 ) maintient les m^^Setadonn^^Sees de chaque artefact : date
  []
 
 
-Overfull \hbox (18.51144pt too wide) in paragraph at lines 236--237
-\OT1/cmtt/m/n/10.95 konnr \OT1/cmr/m/n/10.95 et environ 90% pour \OT1/cmtt/m/n/10.95 batch[]|[] charg \OT1/cmr/m/n/10.95 (Figure []3.9[]). Ces colonnes peu renseign^^Sees
- []
-
-
-Overfull \hbox (3.20654pt too wide) in paragraph at lines 236--237
-\OT1/cmr/m/n/10.95 pr^^Secis^^Sement aux anomalies \OT1/cmtt/m/n/10.95 DELIVERED[]NOT[]INVOICED \OT1/cmr/m/n/10.95 et \OT1/cmtt/m/n/10.95 INVOICED[]NOT[]DELIVERED
- []
-
-<figures/figures/missing_values/missing_values_raw.png, id=927, 858.3267pt x 319.9152pt>
-File: figures/figures/missing_values/missing_values_raw.png Graphic file (type png)
-<use figures/figures/missing_values/missing_values_raw.png>
-Package pdftex.def Info: figures/figures/missing_values/missing_values_raw.png  used on input line 240.
-(pdftex.def)             Requested size: 412.56496pt x 153.77232pt.
-<figures/figures/missing_values/gr_ir_completeness.png, id=928, 570.6921pt x 352.4367pt>
-File: figures/figures/missing_values/gr_ir_completeness.png Graphic file (type png)
-<use figures/figures/missing_values/gr_ir_completeness.png>
-Package pdftex.def Info: figures/figures/missing_values/gr_ir_completeness.png  used on input line 247.
-(pdftex.def)             Requested size: 288.7942pt x 178.3475pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[36 <./figures/figures/missing_values/missing_values_raw.png>]
-Overfull \hbox (6.02977pt too wide) in paragraph at lines 252--253
-\OT1/cmr/m/n/10.95 r^^Sev^^Rele une proportion importante de valeurs aberrantes sur les variables financi^^Reres :
- []
-
-<figures/figures/outliers/boxplots_amounts.png, id=936, 1291.9467pt x 428.5611pt>
-File: figures/figures/outliers/boxplots_amounts.png Graphic file (type png)
-<use figures/figures/outliers/boxplots_amounts.png>
-Package pdftex.def Info: figures/figures/outliers/boxplots_amounts.png  used on input line 256.
-(pdftex.def)             Requested size: 412.56496pt x 136.85461pt.
-
-
-[37 <./figures/figures/missing_values/gr_ir_completeness.png> <./figures/figures/outliers/boxplots_amounts.png>]
-<figures/figures/class_distribution/transaction_status_distribution.png, id=945, 930.1149pt x 424.4658pt>
-File: figures/figures/class_distribution/transaction_status_distribution.png Graphic file (type png)
-<use figures/figures/class_distribution/transaction_status_distribution.png>
-Package pdftex.def Info: figures/figures/class_distribution/transaction_status_distribution.png  used on input line 265.
-(pdftex.def)             Requested size: 412.56496pt x 188.2811pt.
-<figures/figures/duplicates/movements_per_item_distribution.png, id=947, 786.2976pt x 424.7067pt>
-File: figures/figures/duplicates/movements_per_item_distribution.png Graphic file (type png)
-<use figures/figures/duplicates/movements_per_item_distribution.png>
-Package pdftex.def Info: figures/figures/duplicates/movements_per_item_distribution.png  used on input line 274.
-(pdftex.def)             Requested size: 330.05322pt x 178.2719pt.
-
-
-[38 <./figures/figures/class_distribution/transaction_status_distribution.png> <./figures/figures/duplicates/movements_per_item_distribution.png>]
-Overfull \hbox (18.68303pt too wide) in paragraph at lines 304--305
-[]\OT1/cmr/m/n/10.95 Les colonnes de dates manquantes sont conserv^^Sees comme manquantes et transform^^Sees
- []
-
-
-Overfull \hbox (2.44754pt too wide) in paragraph at lines 314--315
-\OT1/cmr/m/n/10.95 centralis^^See dans la classe \OT1/cmr/bx/n/10.95 FeatureEngineer \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 src/scripts/feature[]engineering.py\OT1/cmr/m/n/10.95 ),
+Underfull \hbox (badness 3209) in paragraph at lines 411--412
+\OT1/cmr/m/n/10.95 d'entra^^^Pnement, version, m^^Setriques de performance, param^^Retres utilis^^Ses. Cette
  []
 
 
 
-[39]
-Overfull \hbox (11.59502pt too wide) in paragraph at lines 327--328
-[]\OT1/cmr/bx/n/10.95 amount[]per[]qty \OT1/cmr/m/n/10.95 : ratio montant/quantit^^Se, d^^Setecte les variations de prix anormales. 
+[37])
+
+[38]
+\openout2 = `Chapitres/Chapitre4.aux'.
+
+ (./Chapitres/Chapitre4.tex
+Chapitre 4.
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]\OT1/cmr/m/n/10.95 Mod^^Reles supervis^^Ses (R^^Segression Logistique, Random Forest, XGBoost,
  []
 
 
-Overfull \hbox (3.43153pt too wide) in paragraph at lines 335--336
-[]\OT1/cmr/bx/n/10.95 days[]in[]system \OT1/cmr/m/n/10.95 : nombre de jours depuis la premi^^Rere comptabilisation (indicateur
+Underfull \hbox (badness 1281) in paragraph at lines 25--26
+[]\OT1/cmr/m/n/10.95 Mod^^Rele de segmentation (K-Means) : regroupe les fournisseurs en profils
  []
 
 
-Overfull \hbox (31.00117pt too wide) in paragraph at lines 336--337
-[]\OT1/cmr/bx/n/10.95 posting[]month\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 posting[]quarter\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 posting[]day[]of[]week \OT1/cmr/m/n/10.95 : d^^Secomposition temporelle
+
+[39
+
+
+
+
+]
+Underfull \hbox (badness 2698) in paragraph at lines 65--67
+[]\OT1/cmr/m/n/10.95 LightGBM (\OT1/cmr/m/it/10.95 Light Gradient Boosting Machine\OT1/cmr/m/n/10.95 ) est une variante optimis^^See
  []
 
 
-Overfull \hbox (20.28824pt too wide) in paragraph at lines 350--351
-[]\OT1/cmr/bx/n/10.95 supplier[]std[]amount \OT1/cmr/m/n/10.95 : ^^Secart-type des montants (volatilit^^Se financi^^Rere du fournisseur). 
- []
-
-
-Overfull \hbox (7.3117pt too wide) in paragraph at lines 353--354
-[]\OT1/cmr/bx/n/10.95 supplier[]high[]risk \OT1/cmr/m/n/10.95 : indicateur : le fournisseur a-t-il un taux d'anomalies sup^^Serieur
+Underfull \hbox (badness 2293) in paragraph at lines 65--67
+\OT1/cmr/m/n/10.95 de XGBoost utilisant deux techniques innovantes pour r^^Seduire la complexit^^Se
  []
 
 
 
 [40]
-Overfull \hbox (12.59143pt too wide) in paragraph at lines 369--370
-\OT1/cmr/m/n/10.95 type de document) sont encod^^Sees par \OT1/cmr/bx/n/10.95 Label Encoding \OT1/cmr/m/n/10.95 (attribution d'un indice num^^Serique
+Underfull \hbox (badness 4316) in paragraph at lines 71--72
+[]\OT1/cmr/m/n/10.95 LightGBM est particuli^^Rerement adapt^^Se aux jeux de donn^^Sees de grande
  []
 
 
-Overfull \hbox (114.83736pt too wide) in paragraph at lines 373--374
-[]\OT1/cmr/m/n/10.95 En l'absence de donn^^Sees de fraude labellis^^Sees, le \OT1/cmr/bx/n/10.95 moteur de r^^Regles m^^Setier \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 src/scripts/rule[]engine.py\OT1/cmr/m/n/10.95 )
- []
-
-
-Underfull \hbox (badness 4765) in paragraph at lines 383--384
-[]|\OT1/cmr/m/n/10.95 GR et IR pr^^Sesents, ^^Secart dans les
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 385--385
-[]|\OT1/cmtt/m/n/10.95 GR[]ONLY
- []
-
-
-Overfull \hbox (21.20164pt too wide) in paragraph at lines 385--385
-\OT1/cmr/m/n/10.95 (DELIVERED[]NOT[]INVOICED)| 
- []
-
-
-Underfull \hbox (badness 4647) in paragraph at lines 385--386
-[]|\OT1/cmr/m/n/10.95 R^^Seception enregistr^^See, aucune facture
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 387--387
-[]|\OT1/cmtt/m/n/10.95 IR[]ONLY
- []
-
-
-Overfull \hbox (21.20164pt too wide) in paragraph at lines 387--387
-\OT1/cmr/m/n/10.95 (INVOICED[]NOT[]DELIVERED)| 
- []
-
-
-Underfull \hbox (badness 5302) in paragraph at lines 387--388
-[]|\OT1/cmr/m/n/10.95 Facture enregistr^^See, aucune r^^Seception
- []
-
-
-Overfull \hbox (129.31708pt too wide) in paragraph at lines 396--397
-\OT1/cmr/m/n/10.95 Les scores de risque associ^^Ses ^^Ra chaque label (OK $\OMS/cmsy/m/n/10.95 !$ \OT1/cmr/m/n/10.95 0, INCOMPLETE $\OMS/cmsy/m/n/10.95 !$ \OT1/cmr/m/n/10.95 20, DELIVERED[]NOT[]INVOICED $\OMS/cmsy/m/n/10.95 !$ \OT1/cmr/m/n/10.95 50,
- []
-
-
-Overfull \hbox (58.50583pt too wide) in paragraph at lines 396--397
-\OT1/cmr/m/n/10.95 INVOICED[]NOT[]DELIVERED $\OMS/cmsy/m/n/10.95 !$ \OT1/cmr/m/n/10.95 100) alimentent directement la composante \OT1/cmtt/m/n/10.95 ruleengine[]signal
+Underfull \hbox (badness 1253) in paragraph at lines 86--87
+\OT1/cmr/m/n/10.95 normalis^^Sees et produit un flag binaire (\OT1/cmtt/m/n/10.95 anomaly[]if[]flag\OT1/cmr/m/n/10.95 ) et un score continu
  []
 
 
 
 [41]
-Overfull \hbox (7.33983pt too wide) in paragraph at lines 404--405
-[]\OT1/cmr/m/n/10.95 La variable cible binaire \OT1/cmtt/m/n/10.95 is[]anomaly \OT1/cmr/m/n/10.95 (regroupant les classes \OT1/cmtt/m/n/10.95 DELIVERED[]NOT[]INVOICED
- []
-
-<figures/figures/09_01_target_distribution.png, id=978, 714.5094pt x 352.6776pt>
-File: figures/figures/09_01_target_distribution.png Graphic file (type png)
-<use figures/figures/09_01_target_distribution.png>
-Package pdftex.def Info: figures/figures/09_01_target_distribution.png  used on input line 408.
-(pdftex.def)             Requested size: 288.7942pt x 142.54842pt.
-
-Overfull \hbox (14.54422pt too wide) in paragraph at lines 413--414
-[]\OT1/cmr/m/n/10.95 Pour compenser ce d^^Ses^^Sequilibre dans les donn^^Sees d'entra^^^Pnement, la technique \OT1/cmr/bx/n/10.95 SMOTE
+Underfull \hbox (badness 1009) in paragraph at lines 111--112
+[]\OT1/cmr/m/n/10.95 Normalisation : ajustement du \OT1/cmtt/m/n/10.95 StandardScaler \OT1/cmr/m/n/10.95 sur le jeu d'entra^^^Pnement
  []
 
 
-Overfull \hbox (12.58727pt too wide) in paragraph at lines 413--414
-\OT1/cmr/m/n/10.95 (\OT1/cmr/m/it/10.95 Synthetic Minority Over-sampling Technique\OT1/cmr/m/n/10.95 ) est appliqu^^See. SMOTE g^^Sen^^Rere des exemples
- []
-
-
-Overfull \hbox (18.74707pt too wide) in paragraph at lines 413--414
-\OT1/cmr/m/n/10.95 l'effet de SMOTE sur l'ensemble d'entra^^^Pnement : la classe minoritaire \OT1/cmtt/m/n/10.95 Anomaly\OT1/cmr/m/n/10.95 , initialement
- []
-
-<figures/figures/09_02_smote_comparison.png, id=980, 1003.5894pt x 352.1958pt>
-File: figures/figures/09_02_smote_comparison.png Graphic file (type png)
-<use figures/figures/09_02_smote_comparison.png>
-Package pdftex.def Info: figures/figures/09_02_smote_comparison.png  used on input line 417.
-(pdftex.def)             Requested size: 412.56496pt x 144.78278pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[42 <./figures/figures/09_01_target_distribution.png>]
-Underfull \hbox (badness 6110) in paragraph at lines 441--442
-[]|\OT1/cmr/m/n/10.95 Datasets nettoy^^Ses, features engineer^^Sees et
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 441--442
-\OT1/cmtt/m/n/10.95 ml[]features[]phase2[]X.csv\OT1/cmr/m/n/10.95 ,
- []
-
-
-Overfull \hbox (9.73152pt too wide) in paragraph at lines 443--443
-[]|\OT1/cmtt/m/n/10.95 src/data/rule[]based[]labels/| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 443--444
-[]|\OT1/cmr/m/n/10.95 Labels g^^Sen^^Ser^^Ses par le Rule Engine :
- []
-
-
-Underfull \hbox (badness 1132) in paragraph at lines 445--446
-[]|\OT1/cmr/m/n/10.95 Scores de risque produits par le pipeline :
- []
-
-
-Underfull \hbox (badness 5302) in paragraph at lines 447--448
-[]|\OT1/cmr/m/n/10.95 Artefacts des mod^^Reles entra^^^Pn^^Ses : \OT1/cmtt/m/n/10.95 *.pkl\OT1/cmr/m/n/10.95 ,
- []
-
-
-
-[43 <./figures/figures/09_02_smote_comparison.png>]
-Overfull \hbox (51.89124pt too wide) in paragraph at lines 464--465
-\OT1/cmr/m/n/10.95 fichiers \OT1/cmr/bx/n/10.95 pickle \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 .pkl\OT1/cmr/m/n/10.95 ) dans le r^^Sepertoire \OT1/cmtt/m/n/10.95 src/models/\OT1/cmr/m/n/10.95 . Un fichier \OT1/cmr/bx/n/10.95 registre \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 model[]registry.json\OT1/cmr/m/n/10.95 )
- []
-
-
-Overfull \hbox (32.59203pt too wide) in paragraph at lines 464--465
-\OT1/cmr/m/n/10.95 de performance, param^^Retres utilis^^Ses. Cette approche garantit la tra^^Xcabilit^^Se et la reproductibilit^^Se
- []
-
-<figures/pipeline_global_ch3.png, id=992, 779.7933pt x 542.025pt>
-File: figures/pipeline_global_ch3.png Graphic file (type png)
-<use figures/pipeline_global_ch3.png>
-Package pdftex.def Info: figures/pipeline_global_ch3.png  used on input line 479.
-(pdftex.def)             Requested size: 412.56496pt x 286.76736pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[44])
-
-[45 <./figures/pipeline_global_ch3.png>]
-\openout2 = `Chapitres/Chapitre4.aux'.
-
- (./Chapitres/Chapitre4.tex
-
-[46
-
-
-
-
-]
-Chapitre 4.
-
-Overfull \hbox (4.53369pt too wide) in paragraph at lines 20--21
-\OT1/cmr/bx/n/10.95 compl^^Sementaires\OT1/cmr/m/n/10.95 , o^^Ru chaque mod^^Rele apporte un signal diff^^Serent qui est ensuite combin^^Se
- []
-
-
-Overfull \hbox (22.64505pt too wide) in paragraph at lines 23--24
-[]\OT1/cmr/bx/n/10.95 Mod^^Reles supervis^^Ses \OT1/cmr/m/n/10.95 (R^^Segression Logistique, Random Forest, XGBoost, LightGBM) :
- []
-
-
-Overfull \hbox (22.18227pt too wide) in paragraph at lines 25--26
-\OT1/cmr/m/n/10.95 comportementaux homog^^Renes, permettant de contextualiser le risque d'une transaction
- []
-
-
-
-[47]
-Overfull \hbox (19.00247pt too wide) in paragraph at lines 65--67
-\OT1/cmr/m/n/10.95 XGBoost utilisant deux techniques innovantes pour r^^Seduire la complexit^^Se computationnelle : 
- []
-
-
-
-[48]
-Overfull \hbox (11.62766pt too wide) in paragraph at lines 71--72
-\OT1/cmr/m/n/10.95 (294 722 transactions, 30+ features) et produit des temps d'entra^^^Pnement significativement
- []
-
-
-Overfull \hbox (48.16454pt too wide) in paragraph at lines 86--87
-\OT1/cmr/m/n/10.95 normalis^^Sees et produit un flag binaire (\OT1/cmtt/m/n/10.95 anomaly[]if[]flag\OT1/cmr/m/n/10.95 ) et un score continu (\OT1/cmtt/m/n/10.95 anomaly[]if[]score\OT1/cmr/m/n/10.95 ).
- []
-
-
-
-[49]
-Overfull \hbox (27.78885pt too wide) in paragraph at lines 111--112
-[]\OT1/cmr/bx/n/10.95 Normalisation \OT1/cmr/m/n/10.95 : ajustement du \OT1/cmtt/m/n/10.95 StandardScaler \OT1/cmr/m/n/10.95 sur le jeu d'entra^^^Pnement uniquement
- []
-
-
-Overfull \hbox (9.06815pt too wide) in paragraph at lines 112--113
-[][]\OT1/cmr/bx/n/10.95 Equilibrage SMOTE \OT1/cmr/m/n/10.95 : application de SMOTE sur le jeu d'entra^^^Pnement normalis^^Se
- []
-
-
-Overfull \hbox (23.74692pt too wide) in paragraph at lines 115--116
-[]\OT1/cmr/bx/n/10.95 Persistance \OT1/cmr/m/n/10.95 : sauvegarde des artefacts (\OT1/cmtt/m/n/10.95 *.pkl\OT1/cmr/m/n/10.95 ) et du registre (\OT1/cmtt/m/n/10.95 model[]registry.json\OT1/cmr/m/n/10.95 ). 
+Overfull \hbox (13.12614pt too wide) in paragraph at lines 115--116
+[]\OT1/cmr/m/n/10.95 Persistance : sauvegarde des artefacts (\OT1/cmtt/m/n/10.95 *.pkl\OT1/cmr/m/n/10.95 ) et du registre (\OT1/cmtt/m/n/10.95 model[]registry.json\OT1/cmr/m/n/10.95 ). 
  []
 
 
@@ -2495,7 +2104,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 139--140
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 141--142
-[]|\OT1/cmtt/m/n/10.95 n[]estimators=100\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 random[]state=42\OT1/cmr/m/n/10.95 ,
+[]|\OT1/cmtt/m/n/10.95 n[]estimators=100\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 max[]depth=6\OT1/cmr/m/n/10.95 ,
  []
 
 
@@ -2510,240 +2119,230 @@ Underfull \hbox (badness 10000) in paragraph at lines 145--146
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 147--148
-[]|\OT1/cmtt/m/n/10.95 contamination=0.1\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 n[]estimators=100\OT1/cmr/m/n/10.95 ,
+[]|\OT1/cmtt/m/n/10.95 contamination=0.05\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 n[]estimators=100\OT1/cmr/m/n/10.95 ,
  []
 
 
 
-[50]
-Overfull \hbox (15.01968pt too wide) in paragraph at lines 168--169
-[]\OT1/cmr/bx/n/10.95 F1-score \OT1/cmr/m/n/10.95 : $[]$. Moyenne harmonique entre pr^^Secision et rappel, m^^Setrique
- []
-
-
-Overfull \hbox (2.1043pt too wide) in paragraph at lines 170--171
-[]\OT1/cmr/bx/n/10.95 ROC-AUC \OT1/cmr/m/n/10.95 : aire sous la courbe ROC, mesure globale de la capacit^^Se discriminante
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 185--186
-[]|\OT1/cmr/bx/n/10.95 AUC-
- []
-
-
-Overfull \hbox (83.33537pt too wide) in paragraph at lines 183--196
+[42]
+Overfull \hbox (48.17355pt too wide) in paragraph at lines 183--196
  [][] 
  []
 
 
 
-[51]
-<figures/figures/05_roc_curves.png, id=1061, 858.5676pt x 569.4876pt>
+[43]
+<figures/figures/05_roc_curves.png, id=998, 1144.7568pt x 366.168pt>
 File: figures/figures/05_roc_curves.png Graphic file (type png)
 <use figures/figures/05_roc_curves.png>
 Package pdftex.def Info: figures/figures/05_roc_curves.png  used on input line 202.
-(pdftex.def)             Requested size: 330.05322pt x 218.91884pt.
-
-Overfull \hbox (2.16705pt too wide) in paragraph at lines 207--208
-\OT1/cmtt/m/n/10.95 INCOMPLETE \OT1/cmr/m/n/10.95 et les 4 572 transactions \OT1/cmtt/m/n/10.95 DELIVERED[]NOT[]INVOICED \OT1/cmr/m/n/10.95 sont toutes correctement
- []
-
-<figures/figures/05_confusion_matrix_best.png, id=1063, 570.933pt x 426.1521pt>
+(pdftex.def)             Requested size: 330.05322pt x 105.5714pt.
+<figures/figures/05_confusion_matrix_best.png, id=1000, 973.236pt x 365.6862pt>
 File: figures/figures/05_confusion_matrix_best.png Graphic file (type png)
 <use figures/figures/05_confusion_matrix_best.png>
 Package pdftex.def Info: figures/figures/05_confusion_matrix_best.png  used on input line 211.
-(pdftex.def)             Requested size: 288.7942pt x 215.566pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+(pdftex.def)             Requested size: 288.7942pt x 108.5126pt.
 
 
-
-[52 <./figures/figures/05_roc_curves.png>]
-<figures/figures/05_cross_validation.png, id=1070, 860.013pt x 569.7285pt>
+[44 <./figures/figures/05_roc_curves.png> <./figures/figures/05_confusion_matrix_best.png>]
+<figures/figures/05_cross_validation.png, id=1008, 783.4068pt x 418.2024pt>
 File: figures/figures/05_cross_validation.png Graphic file (type png)
 <use figures/figures/05_cross_validation.png>
 Package pdftex.def Info: figures/figures/05_cross_validation.png  used on input line 220.
-(pdftex.def)             Requested size: 412.56496pt x 273.31009pt.
+(pdftex.def)             Requested size: 412.56496pt x 220.24234pt.
+
+Underfull \hbox (badness 2318) in paragraph at lines 225--226
+[]\OT1/cmr/m/n/10.95 Analyse et interpr^^Setation : LightGBM obtient les meilleures performances
+ []
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 225--226
+\OT1/cmr/m/n/10.95 (Test F1 $= 0[]9890$), suivi de XGBoost ($0[]9826$), Random Forest ($0[]9433$) et
+ []
+
+
+Underfull \hbox (badness 1092) in paragraph at lines 225--226
+\OT1/cmr/m/n/10.95 R^^Segression Logistique ($0[]8655$). Ces r^^Sesultats sont obtenus apr^^Res une ^^Setape de
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 225--226
+\OT1/cmr/bx/n/10.95 d^^Setection et suppression explicite du \OT1/cmr/bx/it/10.95 label leakage \OT1/cmr/m/n/10.95 impl^^Sement^^See dans
+ []
+
+
+Underfull \hbox (badness 3158) in paragraph at lines 225--226
+\OT1/cmtt/m/n/10.95 ml[]validation[]clean.py \OT1/cmr/m/n/10.95 : les features financi^^Reres directement corr^^Sel^^Sees ^^Ra la
+ []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[53 <./figures/figures/05_confusion_matrix_best.png>]
-Overfull \hbox (6.42757pt too wide) in paragraph at lines 225--226
-\OT1/cmr/m/n/10.95 mod^^Reles supervis^^Ses disposent donc, parmi leurs features d'entr^^See, de variables directement
+[45 <./figures/figures/05_cross_validation.png>]
+Underfull \hbox (badness 1092) in paragraph at lines 232--233
+[]\OT1/cmr/m/n/10.95 Taux d'anomalies d^^Setect^^Sees (avec \OT1/cmtt/m/n/10.95 contamination=0.1\OT1/cmr/m/n/10.95 ) : environ 10% des
  []
 
 
-Overfull \hbox (21.61324pt too wide) in paragraph at lines 225--226
-\OT1/cmr/m/n/10.95 avant tout la capacit^^Se des mod^^Reles ^^Ra \OT1/cmr/bx/n/10.95 r^^Seapprendre les r^^Regles du moteur de labellisation\OT1/cmr/m/n/10.95 ,
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[54 <./figures/figures/05_cross_validation.png>]
-Overfull \hbox (43.53955pt too wide) in paragraph at lines 234--235
+Overfull \hbox (42.0175pt too wide) in paragraph at lines 234--235
 \OT1/cmr/m/n/10.95 l'Isolation Forest et les classes anormales du Rule Engine (INVOICED[]NOT[]DELIVERED,
  []
 
-<figures/figures/10_01_elbow_silhouette_analysis.png, id=1084, 1148.1294pt x 351.714pt>
+<figures/figures/10_01_elbow_silhouette_analysis.png, id=1018, 1214.136pt x 365.6862pt>
 File: figures/figures/10_01_elbow_silhouette_analysis.png Graphic file (type png)
 <use figures/figures/10_01_elbow_silhouette_analysis.png>
-Package pdftex.def Info: figures/figures/10_01_elbow_silhouette_analysis.png  used on input line 251.
-(pdftex.def)             Requested size: 412.56496pt x 126.3808pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Package pdftex.def Info: figures/figures/10_01_elbow_silhouette_analysis.png  used on input line 274.
+(pdftex.def)             Requested size: 412.56496pt x 124.25912pt.
 
 
-
-[55]
-<figures/figures/10_02_cluster_visualization_pca.png, id=1090, 803.1606pt x 569.4876pt>
+[46]
+<figures/figures/10_02_cluster_visualization_pca.png, id=1025, 1000.2168pt x 421.0932pt>
 File: figures/figures/10_02_cluster_visualization_pca.png Graphic file (type png)
 <use figures/figures/10_02_cluster_visualization_pca.png>
-Package pdftex.def Info: figures/figures/10_02_cluster_visualization_pca.png  used on input line 260.
-(pdftex.def)             Requested size: 350.68272pt x 248.65489pt.
-
-Underfull \vbox (badness 5431) has occurred while \output is active []
+Package pdftex.def Info: figures/figures/10_02_cluster_visualization_pca.png  used on input line 283.
+(pdftex.def)             Requested size: 350.68272pt x 147.64183pt.
 
 
-
-[56 <./figures/figures/10_01_elbow_silhouette_analysis.png> <./figures/figures/10_02_cluster_visualization_pca.png>]
-<figures/figures/10_03_tier_distribution.png, id=1098, 879.285pt x 352.1958pt>
+[47 <./figures/figures/10_01_elbow_silhouette_analysis.png> <./figures/figures/10_02_cluster_visualization_pca.png>]
+<figures/figures/10_03_tier_distribution.png, id=1033, 847.968pt x 365.6862pt>
 File: figures/figures/10_03_tier_distribution.png Graphic file (type png)
 <use figures/figures/10_03_tier_distribution.png>
-Package pdftex.def Info: figures/figures/10_03_tier_distribution.png  used on input line 269.
-(pdftex.def)             Requested size: 412.56496pt x 165.24722pt.
+Package pdftex.def Info: figures/figures/10_03_tier_distribution.png  used on input line 292.
+(pdftex.def)             Requested size: 412.56496pt x 177.92116pt.
 
-Overfull \hbox (8.76715pt too wide) in paragraph at lines 276--277
-\OT1/cmr/m/n/10.95 d'anomalies P2P. La Figure []4.7[] pr^^Sesente le classement des 15 features les plus importantes.
+Underfull \hbox (badness 10000) in paragraph at lines 301--302
+\OT1/cmr/m/n/10.95 GR/IR (\OT1/cmtt/m/n/10.95 total[]ir[]amount\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 invoice[]ratio\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 gr[]ir[]gap[]pct\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 gr[]ir[]difference\OT1/cmr/m/n/10.95 ,
  []
 
 
-Overfull \hbox (11.06808pt too wide) in paragraph at lines 280--281
-[]\OT1/cmr/bx/n/10.95 invoice[]ratio \OT1/cmr/m/n/10.95 : rapport IR/GR (d^^Setection des sur- et sous-facturations), importance
+Underfull \hbox (badness 1043) in paragraph at lines 301--302
+\OT1/cmtt/m/n/10.95 blocked[]amount\OT1/cmr/m/n/10.95 , etc.) ont ^^Set^^Se \OT1/cmr/bx/n/10.95 exclues de l'entra^^^Pnement \OT1/cmr/m/n/10.95 car elles encodent
  []
 
 
-Overfull \hbox (27.66895pt too wide) in paragraph at lines 284--285
-[]\OT1/cmr/bx/n/10.95 days[]in[]system\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 amount[]per[]qty\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 abs[]gr[]ir[]diff\OT1/cmr/m/n/10.95 , \OT1/cmr/bx/n/10.95 blocked[]amount \OT1/cmr/m/n/10.95 : contributions
+Underfull \hbox (badness 1776) in paragraph at lines 304--305
+\OT1/cmtt/m/n/10.95 posting[]month\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 posting[]quarter\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 posting[]day[]of[]week\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 gr[]ir[]delay[]flag\OT1/cmr/m/n/10.95 ,
  []
 
 
+Underfull \hbox (badness 3769) in paragraph at lines 306--307
+[]\OT1/cmr/bx/n/10.95 Features op^^Serationnelles \OT1/cmr/m/n/10.95 : \OT1/cmtt/m/n/10.95 delivery[]completed\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 document[]date[]known\OT1/cmr/m/n/10.95 ,
+ []
 
-[57 <./figures/figures/10_03_tier_distribution.png>]
-<figures/figures/05_feature_importance.png, id=1111, 714.9912pt x 569.4876pt>
+<figures/figures/05_feature_importance.png, id=1035, 783.4068pt x 418.6842pt>
 File: figures/figures/05_feature_importance.png Graphic file (type png)
 <use figures/figures/05_feature_importance.png>
-Package pdftex.def Info: figures/figures/05_feature_importance.png  used on input line 289.
-(pdftex.def)             Requested size: 350.68272pt x 279.32074pt.
+Package pdftex.def Info: figures/figures/05_feature_importance.png  used on input line 312.
+(pdftex.def)             Requested size: 350.68272pt x 187.4223pt.
 
-Overfull \hbox (11.58101pt too wide) in paragraph at lines 294--295
-\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 supplier[]anomaly[]rate\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 supplier[]std[]amount\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 gr[]ir[]critical[]delay\OT1/cmr/m/n/10.95 ) n'apparaissent
+
+[48 <./figures/figures/10_03_tier_distribution.png>]
+Underfull \hbox (badness 1092) in paragraph at lines 317--318
+\OT1/cmr/m/n/10.95 les mod^^Reles s'appuient sur des signaux \OT1/cmr/m/it/10.95 indirects \OT1/cmr/m/n/10.95 pour d^^Setecter les anomalies :
  []
 
 
-Overfull \hbox (79.12187pt too wide) in paragraph at lines 303--304
-[]\OT1/cmr/m/n/10.95 Le moteur de scoring de risque composite, impl^^Sement^^Se dans \OT1/cmtt/m/n/10.95 src/scripts/risk[]scoring[]engine.py\OT1/cmr/m/n/10.95 ,
+Underfull \hbox (badness 1253) in paragraph at lines 317--318
+\OT1/cmr/m/n/10.95 le vieillissement de la transaction (\OT1/cmtt/m/n/10.95 days[]in[]system\OT1/cmr/m/n/10.95 ), la volatilit^^Se financi^^Rere du
  []
 
 
-Overfull \hbox (33.82156pt too wide) in paragraph at lines 306--307
-[]\OT1/cmr/bx/n/10.95 Scoring transactionnel \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 TransactionRiskScorer\OT1/cmr/m/n/10.95 ) : calcule \OT1/cmtt/m/n/10.95 risk[]score[]transaction
+Overfull \hbox (91.4292pt too wide) in paragraph at lines 326--327
+[]\OT1/cmr/m/n/10.95 Le moteur de scoring de risque composite, impl^^Sement^^Se dans \OT1/cmtt/m/n/10.95 src/scripts/risk[]scoring[]engine[]v2.py
+ []
+
+
+Overfull \hbox (52.17706pt too wide) in paragraph at lines 329--330
+[]\OT1/cmr/m/n/10.95 Scoring transactionnel (\OT1/cmtt/m/n/10.95 Phase2TransactionRiskScorer\OT1/cmr/m/n/10.95 ) : calcule \OT1/cmtt/m/n/10.95 risk[]score[]transaction
  []
 
 
 
-[58 <./figures/figures/05_feature_importance.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 334--334
+[49 <./figures/figures/05_feature_importance.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 360--360
 []|\OT1/cmr/m/n/10.95 Signal r^^Regles m^^Setier
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 334--335
-[]|\OT1/cmr/m/n/10.95 OK$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 0, INCOMPLETE$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 20,
+Underfull \hbox (badness 10000) in paragraph at lines 360--361
+\OT1/cmr/m/n/10.95 INVOICED[]NOT[]DELIVERED$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 80.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 334--335
-\OT1/cmr/m/n/10.95 GR[]ONLY$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 50, IR[]ONLY$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 100.
+Underfull \hbox (badness 1824) in paragraph at lines 360--361
+\OT1/cmr/m/n/10.95 R^^Seduit (v1 : 40%) car la majorit^^Se des
  []
 
 
-Underfull \hbox (badness 2111) in paragraph at lines 338--338
+Underfull \hbox (badness 10000) in paragraph at lines 362--362
+[]|\OT1/cmr/m/n/10.95 Classification anomalie
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 362--363
+[]|\OT1/cmr/m/n/10.95 NONE$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 20, DATA$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 35,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 362--363
+\OT1/cmr/m/n/10.95 ACCOUNTING$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 60, FRAUD$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 100.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 366--366
 []|\OT1/cmr/m/n/10.95 Anomalie de montant
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 338--339
+Underfull \hbox (badness 10000) in paragraph at lines 366--367
 []|\OT1/cmr/m/n/10.95 Composite de \OT1/cmtt/m/n/10.95 gr[]ir[]gap[]pct\OT1/cmr/m/n/10.95 ,
  []
 
 
-Underfull \hbox (badness 1163) in paragraph at lines 338--339
-\OT1/cmr/m/n/10.95 seuill^^Se par des paliers d^^Sefinis dans la
+Underfull \hbox (badness 10000) in paragraph at lines 366--367
+\OT1/cmtt/m/n/10.95 invoice[]ratio \OT1/cmr/m/n/10.95 et \OT1/cmtt/m/n/10.95 blocked[]amount[]pct
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 340--340
+Underfull \hbox (badness 10000) in paragraph at lines 368--368
 []|\OT1/cmr/m/n/10.95 Signal temporel
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 342--342
-[]|\OT1/cmr/m/n/10.95 Comportement
+Underfull \hbox (badness 1735) in paragraph at lines 368--369
+[]|\OT1/cmr/m/n/10.95 Paliers recalibr^^Ses selon \OT1/cmtt/m/n/10.95 days[]in[]system \OT1/cmr/m/n/10.95 :
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 355--356
-[]|\OT1/cmr/bx/n/10.95 Signification
+Underfull \hbox (badness 7486) in paragraph at lines 368--369
+\OMS/cmsy/m/n/10.95 ^^T$\OT1/cmr/m/n/10.95 30j$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 5, 30--90j$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 15, 90--180j$\OMS/cmsy/m/n/10.95 !$\OT1/cmr/m/n/10.95 35, 180--
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--360
+Underfull \hbox (badness 10000) in paragraph at lines 370--370
+[]|\OT1/cmr/m/n/10.95 Fr^^Sequence fournisseur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 372--372
+[]|\OT1/cmr/m/n/10.95 Volatilit^^Se fournisseur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 389--390
 []|\OT1/cmr/m/n/10.95 M^^Serite une revue, faible
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 363--364
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
 []|\OT1/cmr/m/n/10.95 Action imm^^Sediate
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 363--364
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
 \OT1/cmr/m/n/10.95 recommand^^See, blocage
- []
-
-
-Underfull \vbox (badness 5533) has occurred while \output is active []
-
-
-
-[59]
-Underfull \hbox (badness 10000) in paragraph at lines 380--380
-[]|\OT1/cmr/m/n/10.95 R^^Segression
- []
-
-
-Underfull \hbox (badness 4608) in paragraph at lines 380--381
-\OT1/cmr/m/n/10.95 mod^^Reles supervis^^Ses (Tableau []4.2[]) ; ne contribue pas
- []
-
-
-Underfull \hbox (badness 4120) in paragraph at lines 382--383
-[]|\OT1/cmr/m/n/10.95 S^^Selectionn^^Se par d^^Sefaut dans \OT1/cmtt/m/n/10.95 execute[]ml[]pipeline.py
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 388--389
-[]|\OT1/cmr/m/n/10.95 D^^Setection d'anomalies non supervis^^See ind^^Sependante,
- []
-
-
-Underfull \hbox (badness 2564) in paragraph at lines 388--389
-\OT1/cmr/m/n/10.95 exploit^^See en analyse exploratoire (Chapitre 3) et en
  []
 
 
@@ -2751,64 +2350,95 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[60]
-Overfull \hbox (3.14133pt too wide) in paragraph at lines 395--396
-\OT1/cmr/m/n/10.95 l'approche multi-mod^^Reles (Section []4.4[]), tandis qu'Isolation Forest et K-Means alimentent
+[50]
+Underfull \hbox (badness 10000) in paragraph at lines 410--410
+[]|\OT1/cmr/m/n/10.95 R^^Segression
  []
 
 
-Overfull \hbox (15.97601pt too wide) in paragraph at lines 395--396
-\OT1/cmr/m/n/10.95 respectivement l'analyse exploratoire des anomalies et la segmentation fournisseur exploit^^See
+Underfull \hbox (badness 4608) in paragraph at lines 410--411
+\OT1/cmr/m/n/10.95 mod^^Reles supervis^^Ses (Tableau []4.2[]) ; ne contribue pas
  []
 
 
+Underfull \hbox (badness 1867) in paragraph at lines 412--413
+\OT1/cmr/m/n/10.95 servent de r^^Sef^^Serence interm^^Sediaire entre la R^^Segression
+ []
 
-[61]
-Overfull \hbox (17.34834pt too wide) in paragraph at lines 406--407
-\OT1/cmr/m/n/10.95 combinant six mod^^Reles compl^^Sementaires : quatre mod^^Reles supervis^^Ses (R^^Segression Logistique,
+LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 416.
+(c:/Program Files/R/R-4.4.1/share/texmf/tex/latex/omscmtt.fd
+File: omscmtt.fd 
+)
+LaTeX Font Info:    Font shape `OMS/cmtt/m/n' in size <10.95> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 416.
+
+Underfull \hbox (badness 10000) in paragraph at lines 416--417
+\OT1/cmr/m/n/10.95 pour produire la confiance de pr^^Sediction $\OML/cmm/m/it/10.95 s[]$
+ []
+
+
+Underfull \hbox (badness 7777) in paragraph at lines 416--417
+\OT1/cmr/m/n/10.95 utilis^^See dans la composante \OT1/cmr/m/it/10.95 Probabilit^^Se ML \OT1/cmr/m/n/10.95 (15%)
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 416--417
+\OT1/cmr/m/n/10.95 du score composite. Expos^^Se via l'endpoint \OT1/cmtt/m/n/10.95 GET
+ []
+
+
+Underfull \hbox (badness 5147) in paragraph at lines 420--421
+[]|\OT1/cmr/m/n/10.95 Segmentation des fournisseurs en $\OML/cmm/m/it/10.95 k \OT1/cmr/m/n/10.95 = 2$ clusters
+ []
+
+
+Underfull \hbox (badness 4699) in paragraph at lines 420--421
+\OT1/cmr/m/n/10.95 est expos^^Se via l'API et exploit^^Se pour le profilage
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[51]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[52]
+Underfull \hbox (badness 2057) in paragraph at lines 436--437
+\OT1/cmr/m/n/10.95 Logistique, Random Forest, XGBoost, LightGBM) entra^^^Pn^^Ses sur \OT1/cmr/bx/n/10.95 20 features
  []
 
 )
 
-[62]
+[53]
 \openout2 = `Chapitres/Chapitre5.aux'.
 
  (./Chapitres/Chapitre5.tex
-Chapitre 5.
 
-Overfull \hbox (17.85767pt too wide) in paragraph at lines 9--10
-[]\OT1/cmr/m/n/10.95 La phase de d^^Seploiement constitue l'aboutissement du cycle CRISP-DM : elle transforme
- []
-
-
-Overfull \hbox (6.85707pt too wide) in paragraph at lines 9--10
-\OT1/cmr/m/n/10.95 pour d^^Sevelopper la plateforme \OT1/cmr/bx/n/10.95 IDP (Intelligent Data Platform) \OT1/cmr/m/n/10.95 --- mat^^Seriel, langages,
- []
-
-
-Overfull \hbox (17.46637pt too wide) in paragraph at lines 47--48
-\OT1/cmr/m/n/10.95 l'API, ainsi que les outils de communication et de reporting mobilis^^Ses pour le d^^Seveloppement
- []
-
-
-
-[63
+[54
 
 
 
 
 ]
-Overfull \hbox (7.48665pt too wide) in paragraph at lines 56--57
-[]\OT1/cmr/bx/n/10.95 SQL \OT1/cmr/m/n/10.95 : utilis^^Se via l'ORM \OT1/cmr/bx/n/10.95 SQLAlchemy \OT1/cmr/m/n/10.95 pour la gestion de la base d'authentification
+Chapitre 5.
+
+Underfull \hbox (badness 1721) in paragraph at lines 9--10
+\OT1/cmr/m/n/10.95 le d^^Seploiement pr^^Sevu de la plateforme sur Microsoft Azure, qui constituerait
  []
 
 
+
+[55]
 Underfull \hbox (badness 10000) in paragraph at lines 73--74
 []|\OT1/cmr/m/n/10.95 Exploration des donn^^Sees, analyse exploratoire
  []
 
 
-Underfull \hbox (badness 2913) in paragraph at lines 73--74
+Underfull \hbox (badness 3333) in paragraph at lines 73--74
 \OT1/cmr/m/n/10.95 (EDA), feature engineering et entra^^^Pnement des
  []
 
@@ -2822,12 +2452,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[64]
-Overfull \hbox (28.62927pt too wide) in paragraph at lines 90--91
-\OT1/cmr/m/n/10.95 traitement des donn^^Sees et Machine Learning, backend de l'API, et assistant IA conversationnel
- []
-
-
+[56]
 Underfull \hbox (badness 10000) in paragraph at lines 100--101
 []|\OT1/cmr/m/n/10.95 Manipulation des DataFrames
  []
@@ -2897,29 +2522,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[65]
+[57]
 
-[66]
-Overfull \hbox (2.57463pt too wide) in paragraph at lines 143--144
-[]\OT1/cmr/bx/n/10.95 Couche \OT1/cmr/bx/it/10.95 routers \OT1/cmr/m/n/10.95 : handlers HTTP group^^Ses par domaine fonctionnel (transactions,
- []
-
-
-Overfull \hbox (4.1775pt too wide) in paragraph at lines 144--145
-[]\OT1/cmr/bx/n/10.95 Couche \OT1/cmr/bx/it/10.95 services \OT1/cmr/m/n/10.95 : logique m^^Setier encapsul^^See --- \OT1/cmtt/m/n/10.95 DataLoaderService \OT1/cmr/m/n/10.95 (chargement
- []
-
-
-Overfull \hbox (17.04762pt too wide) in paragraph at lines 144--145
-\OT1/cmr/m/n/10.95 des donn^^Sees), \OT1/cmtt/m/n/10.95 risk[]service \OT1/cmr/m/n/10.95 (scoring), \OT1/cmtt/m/n/10.95 enterprise[]service \OT1/cmr/m/n/10.95 et \OT1/cmtt/m/n/10.95 rag[]engine \OT1/cmr/m/n/10.95 (assistant
- []
-
-
-Overfull \hbox (6.35223pt too wide) in paragraph at lines 157--157
-[]|\OT1/cmr/bx/n/10.95 M^^Sethode| 
- []
-
-
+[58]
 Underfull \hbox (badness 10000) in paragraph at lines 159--160
 []|\OT1/cmr/m/n/10.95 Authentification : g^^Sen^^Seration
  []
@@ -2939,19 +2544,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 163--164
 \OT1/cmr/m/n/10.95 transactions avec scores de
  []
 
-LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 165.
-(c:/Program Files/R/R-4.4.1/share/texmf/tex/latex/omscmtt.fd
-File: omscmtt.fd 
-)
-LaTeX Font Info:    Font shape `OMS/cmtt/m/n' in size <10.95> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 165.
 
-Underfull \hbox (badness 2293) in paragraph at lines 165--166
+Underfull \hbox (badness 2837) in paragraph at lines 165--166
 []|\OT1/cmr/m/n/10.95 Vue 360\TS1/cmr/m/n/10.95 ° \OT1/cmr/m/n/10.95 d'une transaction :
  []
 
 
-Underfull \hbox (badness 3635) in paragraph at lines 165--166
+Underfull \hbox (badness 4634) in paragraph at lines 165--166
 \OT1/cmr/m/n/10.95 profil, composantes du score,
  []
 
@@ -2990,135 +2589,108 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[67]
-Overfull \hbox (59.80823pt too wide) in paragraph at lines 186--187
-[]\OT1/cmr/bx/n/10.95 Authentification JWT. \OT1/cmr/m/n/10.95 La s^^Securisation de l'API repose sur un m^^Secanisme d'\OT1/cmr/bx/n/10.95 authentification
- []
-
-
-Overfull \hbox (41.00795pt too wide) in paragraph at lines 189--190
-[]\OT1/cmr/m/n/10.95 L'utilisateur envoie ses identifiants (\OT1/cmtt/m/n/10.95 username\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 password\OT1/cmr/m/n/10.95 ) ^^Ra l'endpoint \OT1/cmtt/m/n/10.95 POST /auth/token\OT1/cmr/m/n/10.95 . 
- []
-
-
-Overfull \hbox (64.49005pt too wide) in paragraph at lines 195--196
-\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 api/services/data[]loader.py\OT1/cmr/m/n/10.95 ) charge les datasets de production (r^^Sepertoire \OT1/cmtt/m/n/10.95 src/data/products\OT1/cmr/m/n/10.95 )
- []
-
-
-Overfull \hbox (5.39218pt too wide) in paragraph at lines 195--196
-\OT1/cmr/m/n/10.95 en m^^Semoire sous forme de DataFrames Pandas au d^^Semarrage de l'application, et construit
- []
-
-
-Overfull \hbox (7.89865pt too wide) in paragraph at lines 195--196
-\OT1/cmr/m/n/10.95 rapides. Un thread de fond ([]\OT1/cmtt/m/n/10.95 rag[]build[]thread\OT1/cmr/m/n/10.95 ) construit en parall^^Rele l'index ChromaDB
+[59]
+Underfull \hbox (badness 1803) in paragraph at lines 186--187
+[]\OT1/cmr/m/n/10.95 Authentification JWT. La s^^Securisation de l'API repose sur un m^^Secanisme
  []
 
 
 
-[68]
-Overfull \hbox (3.13785pt too wide) in paragraph at lines 203--204
-[]\OT1/cmr/m/n/10.95 L'API int^^Regre par ailleurs une configuration \OT1/cmr/bx/n/10.95 CORS \OT1/cmr/m/n/10.95 (\OT1/cmr/m/it/10.95 Cross-Origin Resource Sharing\OT1/cmr/m/n/10.95 )
+[60]
+Underfull \hbox (badness 1412) in paragraph at lines 195--196
+[]\OT1/cmr/m/n/10.95 Chargement et mise en cache des donn^^Sees. Le service \OT1/cmtt/m/n/10.95 DataLoaderService
  []
 
 
-Overfull \hbox (89.22046pt too wide) in paragraph at lines 210--211
-\OT1/cmr/m/n/10.95 contrats, alertes) ^^Ra partir des datasets de production issus du pipeline IDP (\OT1/cmtt/m/n/10.95 transactions[]risk.csv\OT1/cmr/m/n/10.95 ,
+Underfull \hbox (badness 2961) in paragraph at lines 195--196
+\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 api/services/data[]loader.py\OT1/cmr/m/n/10.95 ) charge les datasets de production (r^^Sepertoire
  []
 
 
-Overfull \hbox (7.87929pt too wide) in paragraph at lines 211--212
-[]\OT1/cmr/bx/n/10.95 Power Automate \OT1/cmr/m/n/10.95 : mobilis^^Se en appui du reporting Power BI pour l'automatisation
+Underfull \hbox (badness 1168) in paragraph at lines 195--196
+\OT1/cmtt/m/n/10.95 supplier[]id\OT1/cmr/m/n/10.95 ) pour des acc^^Res rapides. Un thread de fond ([]\OT1/cmtt/m/n/10.95 rag[]build[]thread\OT1/cmr/m/n/10.95 )
  []
 
-
-Overfull \hbox (5.66173pt too wide) in paragraph at lines 219--220
-[]\OT1/cmr/m/n/10.95 La Figure []5.1[] rappelle l'architecture g^^Sen^^Serale de la plateforme IDP, dont les diff^^Serentes
- []
-
+<figures/architecture_idp.png, id=1117, 1205.50375pt x 645.41125pt>
 File: figures/architecture_idp.png Graphic file (type png)
 <use figures/architecture_idp.png>
 Package pdftex.def Info: figures/architecture_idp.png  used on input line 223.
 (pdftex.def)             Requested size: 350.68272pt x 187.74551pt.
 
-Underfull \vbox (badness 5726) has occurred while \output is active []
 
-
-
-[69]
-Overfull \hbox (6.17795pt too wide) in paragraph at lines 233--234
-[]\OT1/cmr/m/n/10.95 La page de connexion (\OT1/cmtt/m/n/10.95 LoginPage.tsx\OT1/cmr/m/n/10.95 ) contr^ole l'acc^^Res ^^Ra l'ensemble de la plateforme :
+[61]
+Underfull \hbox (badness 1082) in paragraph at lines 233--234
+[]\OT1/cmr/m/n/10.95 La page de connexion (\OT1/cmtt/m/n/10.95 LoginPage.tsx\OT1/cmr/m/n/10.95 ) contr^ole l'acc^^Res ^^Ra l'ensemble de la
  []
 
 
-Overfull \hbox (19.50563pt too wide) in paragraph at lines 233--234
-\OT1/cmr/m/n/10.95 fournisseur et transactionnel, condition pr^^Sealable ^^Ra toute exploitation fiable des informations
- []
-
-
-Overfull \hbox (60.55681pt too wide) in paragraph at lines 241--242
-[]\OT1/cmr/m/n/10.95 un graphique de \OT1/cmr/bx/n/10.95 distribution des risques \OT1/cmr/m/n/10.95 par niveau (LOW/MEDIUM/HIGH/CRITICAL) ; 
+Overfull \hbox (41.8442pt too wide) in paragraph at lines 241--242
+[]\OT1/cmr/m/n/10.95 un graphique de distribution des risques par niveau (LOW/MEDIUM/HIGH/CRITICAL) ; 
  []
 
 
 
-[70]
-Overfull \hbox (54.9353pt too wide) in paragraph at lines 248--249
-[]\OT1/cmr/m/n/10.95 Chaque section est rafra^^^Pchie au chargement de la page via les requ^etes \OT1/cmtt/m/n/10.95 @tanstack/react-query
+[62 <./figures/architecture_idp.png>]
+Underfull \hbox (badness 2035) in paragraph at lines 248--249
+[]\OT1/cmr/m/n/10.95 Chaque section est rafra^^^Pchie au chargement de la page via les requ^etes
  []
 
 
-Overfull \hbox (110.3753pt too wide) in paragraph at lines 252--253
-[]\OT1/cmr/m/n/10.95 La page \OT1/cmr/m/it/10.95 Transactions \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 TransactionsPage.tsx\OT1/cmr/m/n/10.95 ) et la vue de d^^Setail associ^^See (\OT1/cmtt/m/n/10.95 TransactionDetailPage.tsx\OT1/cmr/m/n/10.95 )
+Underfull \hbox (badness 1205) in paragraph at lines 248--249
+\OT1/cmtt/m/n/10.95 @tanstack/react-query \OT1/cmr/m/n/10.95 vers les endpoints d'analytique et d'ex^^Secutif de l'API.
  []
 
 
-Overfull \hbox (58.2538pt too wide) in paragraph at lines 258--259
+Overfull \hbox (56.97264pt too wide) in paragraph at lines 258--259
 []\OT1/cmr/m/n/10.95 La page \OT1/cmr/m/it/10.95 Suppliers \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 SuppliersPage.tsx\OT1/cmr/m/n/10.95 ) et la vue de d^^Setail associ^^See (\OT1/cmtt/m/n/10.95 SupplierDetailPage.tsx\OT1/cmr/m/n/10.95 )
  []
 
 
-Overfull \hbox (13.83586pt too wide) in paragraph at lines 258--259
-\OT1/cmtt/m/n/10.95 STANDARD[]SUPPLIERS\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 MONITORED[]SUPPLIERS \OT1/cmr/m/n/10.95 ou \OT1/cmtt/m/n/10.95 HIGH[]RISK[]SUPPLIERS\OT1/cmr/m/n/10.95 ), une \OT1/cmr/bx/n/10.95 explication
+Underfull \hbox (badness 1430) in paragraph at lines 258--259
+\OT1/cmr/m/n/10.95 pagin^^See, les fournisseurs avec les colonnes : identifiant, nom, score de risque,
+ []
+
+
+Underfull \hbox (badness 1776) in paragraph at lines 258--259
+\OT1/cmr/m/n/10.95 pr^^Sesente son profil, ses m^^Setriques comportementales (fr^^Sequence de transaction,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 258--259
+\OT1/cmr/m/n/10.95 cluster (\OT1/cmtt/m/n/10.95 TRUSTED[]SUPPLIERS\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 STANDARD[]SUPPLIERS\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 MONITORED[]SUPPLIERS \OT1/cmr/m/n/10.95 ou
  []
 
 
 
-[71]
-Overfull \hbox (15.23683pt too wide) in paragraph at lines 260--261
-\OT1/cmr/m/n/10.95 de risque (LOW/MEDIUM/HIGH/CRITICAL) et score minimal/maximal. Cette interface
+[63]
+Underfull \hbox (badness 1292) in paragraph at lines 264--265
+\OT1/cmr/m/n/10.95 Copilot, impl^^Sement^^Se selon l'architecture RAG (\OT1/cmr/m/it/10.95 Retrieval-Augmented Generation\OT1/cmr/m/n/10.95 )
  []
 
 
-Overfull \hbox (8.70523pt too wide) in paragraph at lines 264--265
-\OT1/cmr/bx/n/10.95 Copilot\OT1/cmr/m/n/10.95 , impl^^Sement^^Se selon l'architecture RAG (\OT1/cmr/m/it/10.95 Retrieval-Augmented Generation\OT1/cmr/m/n/10.95 ) d^^Secrite
+Underfull \hbox (badness 1789) in paragraph at lines 269--270
+[]\OT1/cmr/m/n/10.95 R^^Secup^^Seration contextuelle : ChromaDB recherche les documents les plus
  []
 
 
-Overfull \hbox (14.7645pt too wide) in paragraph at lines 269--270
-\OT1/cmr/m/n/10.95 similaires dans la collection persistante \OT1/cmtt/m/n/10.95 p2p[]copilot[]v2 \OT1/cmr/m/n/10.95 (similarit^^Se cosinus), indexant
+Underfull \hbox (badness 3260) in paragraph at lines 275--276
+\OT1/cmr/m/n/10.95 it^^Serations, le moteur de g^^Sen^^Seration retenu ^^Setait Ollama, ex^^Secut^^Se localement
  []
 
 
-Overfull \hbox (14.18639pt too wide) in paragraph at lines 275--276
-\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 http://127.0.0.1:11434\OT1/cmr/m/n/10.95 ) avec le mod^^Rele l^^Seger \OT1/cmtt/m/n/10.95 llama3.2:1b\OT1/cmr/m/n/10.95 . Cette solution fonctionnait
- []
-
-
-Overfull \hbox (2.89798pt too wide) in paragraph at lines 275--276
-\OT1/cmr/m/n/10.95 hors-ligne mais pr^^Sesentait des limites en conditions r^^Seelles, ce qui a conduit ^^Ra la remplacer
+Underfull \hbox (badness 2726) in paragraph at lines 275--276
+\OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 http://127.0.0.1:11434\OT1/cmr/m/n/10.95 ) avec le mod^^Rele l^^Seger \OT1/cmtt/m/n/10.95 llama3.2:1b\OT1/cmr/m/n/10.95 . Cette solution
  []
 
 
 
-[72]
+[64]
 Underfull \hbox (badness 10000) in paragraph at lines 283--284
-[]|\OT1/cmr/bx/n/10.95 API Groq
+[]|\OT1/cmr/m/n/10.95 API Groq
  []
 
 
-Underfull \hbox (badness 7344) in paragraph at lines 285--285
+Underfull \hbox (badness 7558) in paragraph at lines 285--285
 []|\OT1/cmr/m/n/10.95 Local, n^^Secessite un serveur
  []
 
@@ -3183,7 +2755,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 291--292
  []
 
 
-Underfull \hbox (badness 5431) in paragraph at lines 291--292
+Underfull \hbox (badness 5667) in paragraph at lines 291--292
 \OT1/cmr/m/n/10.95 consomm^^See : l'inf^^Serence est
  []
 
@@ -3200,11 +2772,6 @@ Underfull \hbox (badness 4492) in paragraph at lines 293--294
 
 Underfull \hbox (badness 1527) in paragraph at lines 293--294
 \OT1/cmr/m/n/10.95 l'architecture LPU (\OT1/cmr/m/it/10.95 Language
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 293--294
-\OT1/cmr/m/it/10.95 Processing Unit\OT1/cmr/m/n/10.95 ) optimis^^See
  []
 
 
@@ -3233,122 +2800,54 @@ Overfull \hbox (11.99265pt too wide) in paragraph at lines 281--300
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-
-[73]
-Overfull \hbox (26.08224pt too wide) in paragraph at lines 310--311
-[]\OT1/cmr/m/n/10.95 La page \OT1/cmr/m/it/10.95 Power BI \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 PowerBIPage.tsx\OT1/cmr/m/n/10.95 ), intitul^^See \OT1/cmr/bx/n/10.95 ``Contract Monitoring Dashboard''\OT1/cmr/m/n/10.95 ,
- []
-
-
-Overfull \hbox (42.98506pt too wide) in paragraph at lines 310--311
-\OT1/cmtt/m/n/10.95 reportEmbed\OT1/cmr/m/n/10.95 ) s'appuie sur les datasets de production du pipeline IDP (\OT1/cmtt/m/n/10.95 transactions[]risk.csv\OT1/cmr/m/n/10.95 ,
- []
-
-
-Overfull \hbox (9.13815pt too wide) in paragraph at lines 318--319
-\OT1/cmr/m/it/10.95 Report loaded\OT1/cmr/m/n/10.95 , \OT1/cmr/m/it/10.95 Load error\OT1/cmr/m/n/10.95 ) et un bouton \OT1/cmr/m/it/10.95 Open in Power BI \OT1/cmr/m/n/10.95 ouvrant le rapport directement
- []
-
-
-Overfull \hbox (19.01756pt too wide) in paragraph at lines 318--319
-\OT1/cmr/m/n/10.95 alors que les pages pr^^Sec^^Sedentes offrent une exploration interactive orient^^See profils techniques,
+[65]
+Underfull \hbox (badness 1205) in paragraph at lines 318--319
+\OT1/cmr/m/n/10.95 directement dans Power BI en cas d'indisponibilit^^Se de l'\OT1/cmr/m/it/10.95 iframe\OT1/cmr/m/n/10.95 , permettant la
  []
 
 
 
-[74]
-Overfull \hbox (10.74551pt too wide) in paragraph at lines 336--337
-\OT1/cmr/m/n/10.95 red^^Semarrage et la mise ^^Ra jour des conteneurs, sans n^^Secessiter la gestion d'une infrastructure
- []
+[66]
 
-
-Overfull \hbox (20.55983pt too wide) in paragraph at lines 336--337
-\OT1/cmr/m/n/10.95 serveur d^^Sedi^^See. Un pipeline CI/CD (par exemple GitHub Actions) permettrait d'automatiser
- []
-
-
-Overfull \hbox (15.32297pt too wide) in paragraph at lines 349--350
-[]\OT1/cmr/m/n/10.95 La configuration \OT1/cmr/bx/n/10.95 CORS\OT1/cmr/m/n/10.95 , actuellement ouverte (\OT1/cmtt/m/n/10.95 allow[]origins=["*"]\OT1/cmr/m/n/10.95 ) pour faciliter
- []
-
-
-Overfull \hbox (3.84096pt too wide) in paragraph at lines 349--350
-\OT1/cmr/m/n/10.95 le d^^Seveloppement local, serait restreinte aux domaines de confiance de la plateforme
- []
-
-
-
-[75]
-Overfull \hbox (20.50938pt too wide) in paragraph at lines 350--351
-[]\OT1/cmr/m/n/10.95 L'authentification JWT existante pourrait, ^^Ra terme, ^etre compl^^Set^^See par une int^^Segration
- []
-
-
-Overfull \hbox (4.42618pt too wide) in paragraph at lines 355--356
-\OT1/cmr/m/n/10.95 base SQLite pour l'authentification, adapt^^See au contexte de prototypage. Un d^^Seploiement
- []
-
-
-Overfull \hbox (2.24461pt too wide) in paragraph at lines 358--359
-[]\OT1/cmr/m/n/10.95 Migration de SQLite vers \OT1/cmr/bx/n/10.95 Azure Database for PostgreSQL\OT1/cmr/m/n/10.95 , pour la persistance
- []
-
-
-Overfull \hbox (11.05002pt too wide) in paragraph at lines 360--361
-[]\OT1/cmr/bx/n/10.95 Autoscaling \OT1/cmr/m/n/10.95 d'Azure App Service (ou migration vers \OT1/cmr/bx/n/10.95 Azure Kubernetes Service
- []
-
-
-Overfull \hbox (7.03474pt too wide) in paragraph at lines 360--361
-\OT1/cmr/m/n/10.95 pour des besoins plus importants), permettant d'adapter dynamiquement le nombre
- []
-
-
-Overfull \hbox (2.99518pt too wide) in paragraph at lines 366--367
-[]\OT1/cmr/m/n/10.95 Le mod^^Rele de facturation \OT1/cmr/bx/n/10.95 ^^Ra la consommation \OT1/cmr/m/n/10.95 (\OT1/cmr/m/it/10.95 pay-as-you-go\OT1/cmr/m/n/10.95 ) d'Azure constituerait
- []
-
-
-Underfull \hbox (badness 1577) in paragraph at lines 374--374
+[67]
+Underfull \hbox (badness 1629) in paragraph at lines 374--374
 []\OT1/cmr/m/sc/10.95 Table 5.6 \OT1/cmr/m/n/10.95 { []Comparaison des solutions d'h^^Sebergement envisageables pour la
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--378
-[]|\OT1/cmr/bx/n/10.95 Poste local
+[]|\OT1/cmr/m/n/10.95 Poste local
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--378
-[]|\OT1/cmr/bx/n/10.95 Serveur
+[]|\OT1/cmr/m/n/10.95 Serveur on-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--378
-\OT1/cmr/bx/n/10.95 on-premise
+\OT1/cmr/m/n/10.95 premise
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--378
-[]|\OT1/cmr/bx/n/10.95 Microsoft
+[]|\OT1/cmr/m/n/10.95 Microsoft
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--379
-[]|\OT1/cmr/bx/n/10.95 Fournisseurs
+[]|\OT1/cmr/m/n/10.95 Fournisseurs
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--379
-\OT1/cmr/bx/n/10.95 cloud
+\OT1/cmr/m/n/10.95 cloud
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 378--379
-\OT1/cmr/bx/n/10.95 alternatifs
+\OT1/cmr/m/n/10.95 alternatifs
  []
 
 
@@ -3482,16 +2981,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 386--386
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 386--387
-[]|\OT1/cmr/m/n/10.95 SLA
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 386--387
-\OT1/cmr/m/n/10.95 ^^Sequivalent,
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 388--388
 []|\OT1/cmr/m/n/10.95 Adaptabilit^^Se
  []
@@ -3502,7 +2991,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 388--388
  []
 
 
-Overfull \hbox (9.12111pt too wide) in paragraph at lines 388--388
+Overfull \hbox (8.82545pt too wide) in paragraph at lines 388--388
 \OT1/cmr/m/n/10.95 dimensionnement
  []
 
@@ -3528,96 +3017,55 @@ Overfull \hbox (36.79303pt too wide) in paragraph at lines 376--391
 
 
 
-[76]
-Overfull \hbox (5.11725pt too wide) in paragraph at lines 393--394
-\OT1/cmr/m/n/10.95 environnement de production --- quel qu'il soit --- rel^^Reve d'une d^^Secision d'industrialisation
- []
+[68]
 
+[69])
 
-Overfull \hbox (17.22011pt too wide) in paragraph at lines 400--401
-[]\OT1/cmr/m/n/10.95 Ce chapitre a pr^^Sesent^^Se l'environnement de travail mobilis^^Se pour d^^Sevelopper la plateforme
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[77])
-
-[78]
+[70]
 \openout2 = `Chapitres/Conclusion.aux'.
 
  (./Chapitres/Conclusion.tex
-Overfull \hbox (11.41168pt too wide) in paragraph at lines 17--18
-[]\OT1/cmr/bx/n/10.95 Ing^^Senierie des features \OT1/cmr/m/n/10.95 : construction de plus de 30 features pertinentes organis^^Sees
+Underfull \hbox (badness 1424) in paragraph at lines 17--18
+[]\OT1/cmr/m/n/10.95 Ing^^Senierie des features : construction de plus de 30 features pertinentes
  []
 
 
-Overfull \hbox (4.78755pt too wide) in paragraph at lines 17--18
-\OT1/cmr/m/n/10.95 en 5 cat^^Segories (financi^^Reres, temporelles, fournisseur, op^^Serationnelles, cat^^Segorielles),
+Underfull \hbox (badness 2376) in paragraph at lines 21--22
+\OT1/cmr/m/n/10.95 financi^^Reres et temporelles, et le comportement fournisseur---le tout avec
  []
 
 
-Overfull \hbox (8.19058pt too wide) in paragraph at lines 21--22
-\OT1/cmr/m/n/10.95 financi^^Reres et temporelles, et le comportement fournisseur---le tout avec explicabilit^^Se
+Underfull \hbox (badness 3058) in paragraph at lines 23--24
+[]\OT1/cmr/m/n/10.95 API REST FastAPI : 14 endpoints fonctionnels, authentification JWT,
  []
 
 
-Overfull \hbox (17.58598pt too wide) in paragraph at lines 23--24
-[]\OT1/cmr/bx/n/10.95 API REST FastAPI \OT1/cmr/m/n/10.95 : 14 endpoints fonctionnels, authentification JWT, chargement
+Underfull \hbox (badness 2126) in paragraph at lines 23--24
+\OT1/cmr/m/n/10.95 chargement optimis^^Se en m^^Semoire, couverture des cas d'usage analytique
  []
 
 
-Overfull \hbox (40.12962pt too wide) in paragraph at lines 27--28
-\OT1/cmr/m/n/10.95 du projet (ChromaDB + \OT1/cmr/m/it/10.95 sentence-transformers \OT1/cmr/m/n/10.95 + API Groq \OT1/cmtt/m/n/10.95 llama-3.3-70b-versatile\OT1/cmr/m/n/10.95 ),
- []
-
-
-Overfull \hbox (30.91058pt too wide) in paragraph at lines 27--28
-\OT1/cmr/m/n/10.95 permettant des requ^etes en langage naturel sur les risques fournisseurs et transactionnels. 
+Overfull \hbox (24.00755pt too wide) in paragraph at lines 27--28
+\OT1/cmr/m/n/10.95 projet (ChromaDB + \OT1/cmr/m/it/10.95 sentence-transformers \OT1/cmr/m/n/10.95 + API Groq \OT1/cmtt/m/n/10.95 llama-3.3-70b-versatile\OT1/cmr/m/n/10.95 ),
  []
 
 
 
-[79
+[71
 
 
 
 
 ]
-Overfull \hbox (5.73857pt too wide) in paragraph at lines 36--37
-[]\OT1/cmr/m/n/10.95 Sur le plan \OT1/cmr/bx/n/10.95 acad^^Semique\OT1/cmr/m/n/10.95 , ce projet illustre l'application rigoureuse de la m^^Sethodologie
- []
 
-
-Overfull \hbox (10.95721pt too wide) in paragraph at lines 36--37
-\OT1/cmr/m/n/10.95 CRISP-DM ^^Ra un probl^^Reme r^^Seel, depuis la compr^^Sehension du domaine jusqu'au d^^Seploiement
- []
-
-
-Overfull \hbox (6.24266pt too wide) in paragraph at lines 43--44
-\OT1/cmr/m/n/10.95 m^^Secanisme de feedback utilisateur permettrait d'enrichir progressivement les labels. 
- []
-
-
-Overfull \hbox (21.18427pt too wide) in paragraph at lines 47--48
-[]\OT1/cmr/bx/n/10.95 Risque de d^^Serive des mod^^Reles \OT1/cmr/m/n/10.95 : sans m^^Secanisme de monitoring et de r^^Seentra^^^Pnement
- []
-
-
-Underfull \vbox (badness 1057) has occurred while \output is active []
-
-
-
-[80]
-Overfull \hbox (4.5101pt too wide) in paragraph at lines 61--62
-\OT1/cmr/m/n/10.95 Networks pour les relations fournisseurs-transactions, mod^^Reles de s^^Series temporelles
+[72]
+Underfull \hbox (badness 1852) in paragraph at lines 61--62
+[]\OT1/cmr/m/n/10.95 Am^^Selioration des mod^^Reles : exploration de mod^^Reles plus r^^Secents (Graph
  []
 
 )
 
-[81]
+[73]
 
 Package biblatex Warning: Split bibliography detected.
 (biblatex)                Many simple split bibliography setups with
@@ -3629,13 +3077,13 @@ Package biblatex Warning: Split bibliography detected.
 
 
 
-[82
+[74
 
 
 
 ]
-Overfull \hbox (15.41928pt too wide) in paragraph at lines 111--111
-[]\OT1/cmr/m/n/10.95 Nitesh V. []\OT1/cmr/m/sc/10.95 Chawla []\OT1/cmr/m/n/10.95 et al. []   SMOTE : Synthetic Minority Over-sampling Technique [].
+Underfull \hbox (badness 1028) in paragraph at lines 113--113
+[]\OT1/cmr/m/n/10.95 Nitesh V. []\OT1/cmr/m/sc/10.95 Chawla []\OT1/cmr/m/n/10.95 et al. []   SMOTE : Synthetic Minority Over-sampling
  []
 
 
@@ -3649,15 +3097,15 @@ Package biblatex Warning: Split bibliography detected.
 
 
 
-[83]
+[75]
 
-[84
+[76
 
 ]
 Package minitoc Info: I0009
 (minitoc)             Listing minitoc auxiliary files. 
 (minitoc)             Creating the Thesis-report.maf file.
-\openout4 = `Thesis-report.maf'.
+\openout3 = `Thesis-report.maf'.
 
 
 
@@ -3677,7 +3125,7 @@ Package minitoc(hints) Warning: W0024
 
 
 
-[85] (./Thesis-report.aux (./Chapitres/dedication.aux) (./Chapitres/Acknowledgements.aux) (./Chapitres/Abstract.aux) (./Chapitres/Notations.aux) (./Chapitres/Introduction.aux) (./Chapitres/Chapitre1.aux
+[77] (./Thesis-report.aux (./Chapitres/dedication.aux) (./Chapitres/Acknowledgements.aux) (./Chapitres/Abstract.aux) (./Chapitres/Notations.aux) (./Chapitres/Introduction.aux) (./Chapitres/Chapitre1.aux
 \renewcommand {\insertminitoc }{}
 ) (./Chapitres/Chapitre2.aux) (./Chapitres/Chapitre3.aux) (./Chapitres/Chapitre4.aux) (./Chapitres/Chapitre5.aux) (./Chapitres/Conclusion.aux))
  ***********
@@ -3685,24 +3133,24 @@ LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-25>
  ***********
 Package rerunfilecheck Info: File `Thesis-report.out' has not changed.
-(rerunfilecheck)             Checksum: 951938B4BD6C46E0A712E43B3185373F;17392.
+(rerunfilecheck)             Checksum: 9FB8B3924558A14D3B5A50AC35BC4B66;16862.
 Package logreq Info: Writing requests to 'Thesis-report.run.xml'.
 \openout1 = `Thesis-report.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 39320 strings out of 475178
- 779068 string characters out of 5764492
- 1636637 words of memory out of 5000000
- 61293 multiletter control sequences out of 15000+600000
- 570007 words of font info for 77 fonts, out of 8000000 for 9000
+ 41182 strings out of 475178
+ 809890 string characters out of 5764492
+ 1704144 words of memory out of 5000000
+ 63160 multiletter control sequences out of 15000+600000
+ 569699 words of font info for 76 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 98i,17n,101p,1638b,2275s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,17n,101p,1699b,2282s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/bough/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss17.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb><c:/Users/bough/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on Thesis-report.pdf (101 pages, 5414817 bytes).
+Output written on Thesis-report.pdf (92 pages, 2837593 bytes).
 PDF statistics:
- 1467 PDF objects out of 1728 (max. 8388607)
- 1235 compressed objects within 13 object streams
- 332 named destinations out of 1000 (max. 500000)
- 856 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1398 PDF objects out of 1440 (max. 8388607)
+ 1179 compressed objects within 12 object streams
+ 314 named destinations out of 1000 (max. 500000)
+ 11075 words of extra memory for PDF output out of 12000 (max. 10000000)
 

@@ -1,30 +1,29 @@
 \babel@toc {french}{}\relax 
 \addvspace {10\p@ }
-\contentsline {xchapter}{Cadre du projet}{5}{chapter.1}%
-\contentsline {table}{\numberline {1.1}{\ignorespaces Composition du score de risque composite}}{11}{table.1.1}%
-\contentsline {table}{\numberline {1.2}{\ignorespaces Comparaison des méthodologies envisagées}}{14}{table.1.2}%
-\contentsline {table}{\numberline {1.3}{\ignorespaces Résumé des phases du projet et leurs livrables}}{18}{table.1.3}%
+\contentsline {xchapter}{Cadre du projet}{3}{chapter.1}%
+\contentsline {table}{\numberline {1.1}{\ignorespaces Comparaison des méthodologies de travail}}{11}{table.1.1}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{État de l'art}{19}{chapter.2}%
-\contentsline {table}{\numberline {2.1}{\ignorespaces Comparaison des solutions de surveillance P2P}}{24}{table.2.1}%
+\contentsline {xchapter}{État de l'art}{15}{chapter.2}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Comparaison des solutions de surveillance P2P}}{21}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Compréhension et préparation des données}{27}{chapter.3}%
-\contentsline {table}{\numberline {3.1}{\ignorespaces Caractéristiques du jeu de données brut (Documents1.csv)}}{28}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Statistiques descriptives des principales variables numériques}}{31}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Labels proxy générés par le moteur de règles métier}}{41}{table.3.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Organisation des répertoires de données du projet}}{43}{table.3.4}%
+\contentsline {xchapter}{Compréhension et préparation des données}{23}{chapter.3}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Caractéristiques du jeu de données brut (Documents1.csv)}}{25}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Synthèse des principales corrélations entre variables SAP P2P}}{28}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Labels proxy générés par le moteur de règles métier (colonne \texttt {anomaly\_type})}}{34}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Organisation des répertoires de données du projet}}{37}{table.3.4}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Modélisation et entraînement}{47}{chapter.4}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Paramètres des modèles de Machine Learning}}{51}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Performances comparatives des modèles supervisés sur le jeu de test (résultats obtenus)}}{52}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Composantes du score de risque composite et leurs pondérations}}{59}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Correspondance score de risque / niveau de risque}}{60}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Rôle de chaque modèle dans le pipeline IDP}}{61}{table.4.5}%
+\contentsline {xchapter}{Modélisation et évaluation}{39}{chapter.4}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Paramètres des modèles de Machine Learning}}{43}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Performances comparatives des modèles supervisés sur le jeu de test (20 features, sans leakage)}}{44}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Scores K-Means pour $k \in [2, 6]$ sur le jeu d'entraînement}}{46}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Composantes du score de risque composite v2 et leurs pondérations recalibrées}}{50}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Correspondance score de risque / niveau de risque}}{51}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Rôle de chaque modèle dans le pipeline IDP}}{52}{table.4.6}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Déploiement et application web}{63}{chapter.5}%
-\contentsline {table}{\numberline {5.1}{\ignorespaces Caractéristiques de l'environnement matériel de développement}}{63}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Logiciels et éditeurs utilisés}}{65}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Bibliothèques Python utilisées, par domaine}}{66}{table.5.3}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Principaux endpoints de l'API REST FastAPI}}{68}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Comparaison entre Ollama (local) et l'API Groq}}{73}{table.5.5}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Comparaison des solutions d'hébergement envisageables pour la plateforme IDP}}{77}{table.5.6}%
+\contentsline {xchapter}{Déploiement et application web}{55}{chapter.5}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Caractéristiques de l'environnement matériel de développement}}{55}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Logiciels et éditeurs utilisés}}{57}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Bibliothèques Python utilisées, par domaine}}{58}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Principaux endpoints de l'API REST FastAPI}}{60}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Comparaison entre Ollama (local) et l'API Groq}}{65}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Comparaison des solutions d'hébergement envisageables pour la plateforme IDP}}{69}{table.5.6}%

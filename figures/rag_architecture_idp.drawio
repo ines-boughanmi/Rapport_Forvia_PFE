@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" agent="claude-code" version="24.0.0">
+  <diagram name="RAG IDP ChatBot" id="rag-idp-chatbot-page1">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Architecture du Chatbot IDP (RAG) — Indexation et traitement des requêtes" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="20" y="-20" width="1060" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Section containers -->
+        <mxCell id="sec1" value="Indexation des données (hors ligne — au démarrage du serveur)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontStyle=1;fontSize=14;fontColor=#1F4E79;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1060" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sec2" value="Traitement d'une requête utilisateur (en ligne)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#b85450;verticalAlign=top;align=left;fontStyle=1;fontSize=14;fontColor=#990000;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="340" width="1060" height="400" as="geometry" />
+        </mxCell>
+
+        <!-- Section 1: Indexation -->
+        <mxCell id="idx1" value="Sources de données&#10;(transactions_risk.csv, supplier_risk.csv,&#10;Contracts.csv, products/*.csv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="idx2" value="Construction des documents&#10;(1 ligne = 1 document texte&#10;+ métadonnées : ID, score, risque, fournisseur...)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="90" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="idx3" value="Embeddings&#10;sentence-transformers&#10;(all-MiniLM-L6-v2, 384 dim.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="770" y="60" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="idx4" value="ChromaDB&#10;Index vectoriel persistant&#10;(collection p2p_copilot_v2, similarité cosinus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="180" width="270" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Section 2: Traitement d'une requête -->
+        <mxCell id="q1" value="Question utilisateur&#10;(IDP ChatBot — interface React)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="410" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" value="Extraction d'un ID ?&#10;(regex transaction_id /&#10;supplier_id dans la question)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="400" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" value="Embedding de la requête&#10;(sentence-transformers)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="590" y="410" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="q6" value="Génération de la réponse&#10;Groq LLM (cloud)&#10;ou Ollama (local)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="410" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q3" value="Lookup exact&#10;(pandas — transactions_risk_table /&#10;supplier_risk_table)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="580" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="q5" value="Fusion du contexte&#10;(résultats exacts + sémantiques,&#10;≤ 12 documents, sources)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="590" y="580" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="q7" value="Réponse + sources&#10;affichées dans IDP ChatBot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="580" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Section 1 (Indexation) -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="idx1" target="idx2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="idx2" target="idx3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="idx3" target="idx4"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Section 2 (Requête) -->
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="q1" target="q2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="ID détecté" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;" edge="1" parent="1" source="q2" target="q3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="requête (texte complet)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;" edge="1" parent="1" source="q2" target="q4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="recherche top-k (cosinus)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;dashed=1;exitX=0.3;exitY=0;entryX=0.3;entryY=1;fontSize=10;" edge="1" parent="1" source="q4" target="idx4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="documents les plus proches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;dashed=1;exitX=0.7;exitY=1;entryX=0.5;entryY=0;fontSize=10;" edge="1" parent="1" source="idx4" target="q5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="q3" target="q5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="contexte + question" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;fontSize=10;" edge="1" parent="1" source="q5" target="q6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="q6" target="q7"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Annotations -->
+        <mxCell id="lbl1" value="Récupération (Retrieval)" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;fontSize=11;fontColor=#990000;" vertex="1" parent="1">
+          <mxGeometry x="320" y="700" width="490" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl2" value="Génération (Generation)" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;fontSize=11;fontColor=#990000;" vertex="1" parent="1">
+          <mxGeometry x="860" y="700" width="180" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

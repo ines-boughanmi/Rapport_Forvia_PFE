@@ -15,25 +15,27 @@ Ce chapitre est structuré comme suit~: la Section~\ref{sec:acquisition_ch3} pr�
 \label{sec:acquisition_ch3}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+Cette section décrit les données exploitées dans le projet~: leur origine dans le système SAP ERP de FORVIA, leur format et leur structure, ainsi que le volume et les dimensions du jeu de données brut utilisé tout au long du pipeline IDP.
+
 \subsection{Source des données}
 
-Les données exploitées dans ce projet trouvent leur origine dans le système \textbf{SAP ERP} de FORVIA, et plus précisément dans la table \textbf{EKBE} (\textit{History per Purchasing Document}), qui enregistre l'historique complet de tous les mouvements associés aux documents d'achat (commandes, réceptions de marchandises, factures, régularisations).
+Les données exploitées dans ce projet trouvent leur origine dans le système SAP ERP de FORVIA, et plus précisément dans la table EKBE (\textit{History per Purchasing Document}), qui enregistre l'historique complet de tous les mouvements associés aux documents d'achat (commandes, réceptions de marchandises, factures, régularisations).
 
-Il est toutefois important de préciser que ces données ne sont \textbf{pas interrogées directement depuis SAP}. Comme indiqué au chapitre précédent, les données issues des systèmes sources de FORVIA (dont SAP) transitent d'abord par la plateforme \textbf{Palantir}, qui assure leur centralisation, leur nettoyage et leur transformation avant leur mise à disposition sous forme de jeux de données structurés. Le flux suivi est donc~: \textbf{SAP $\rightarrow$ Palantir $\rightarrow$ extraction $\rightarrow$ fichiers CSV $\rightarrow$ projet IDP}.
+Il est toutefois important de préciser que ces données ne sont pas interrogées directement depuis SAP. Comme indiqué au chapitre précédent, les données issues des systèmes sources de FORVIA (dont SAP) transitent d'abord par la plateforme Palantir, qui assure leur centralisation, leur nettoyage et leur transformation avant leur mise à disposition sous forme de jeux de données structurés. Le flux suivi est donc~: SAP $\rightarrow$ Palantir $\rightarrow$ extraction $\rightarrow$ fichiers CSV $\rightarrow$ projet IDP.
 
-Ces extraits ont été obtenus depuis Palantir sous forme d'un fichier \textbf{CSV} dénommé \texttt{Documents1.csv}, déjà extrait, structuré et consolidé en amont par la chaîne Palantir. Ce fichier est placé dans le répertoire \texttt{src/data/raw/} du projet et constitue la source de vérité unique du pipeline. Le projet IDP travaille ainsi exclusivement sur des \textbf{données déjà extraites et structurées}, et non sur des requêtes en direct vers les systèmes SAP de production.
+Ces extraits ont été obtenus depuis Palantir sous forme d'un fichier CSV dénommé \texttt{Documents1.csv}, déjà extrait, structuré et consolidé en amont par la chaîne Palantir. Ce fichier est placé dans le répertoire \texttt{src/data/raw/} du projet et constitue la source de vérité unique du pipeline. Le projet IDP travaille ainsi exclusivement sur des données déjà extraites et structurées, et non sur des requêtes en direct vers les systèmes SAP de production.
 
-Il est important de noter que ces données sont des \textbf{données internes d'entreprise}~: elles ne sont disponibles sur aucun dépôt public et leur usage est strictement encadré par les politiques de sécurité informatique de FORVIA. Ce choix de source de données est justifié par la nécessité de travailler sur des données réelles du contexte industriel cible, garantissant ainsi la pertinence et l'applicabilité des résultats.
+Il est important de noter que ces données sont des données internes d'entreprise~: elles ne sont disponibles sur aucun dépôt public et leur usage est strictement encadré par les politiques de sécurité informatique de FORVIA. Ce choix de source de données est justifié par la nécessité de travailler sur des données réelles du contexte industriel cible, garantissant ainsi la pertinence et l'applicabilité des résultats.
 
 \subsection{Format et structure des données}
 
-Le fichier \texttt{Documents1.csv} présente une structure tabulaire au format CSV (séparateur point-virgule), avec des colonnes reflétant les champs SAP de la table EKBE enrichis d'informations issues des tables de référence SAP (EKKO, EKPO, LFA1). Chaque ligne représente un \textbf{événement dans le cycle de vie d'une ligne de commande d'achat}.
+Le fichier \texttt{Documents1.csv} présente une structure tabulaire au format CSV (séparateur point-virgule), avec des colonnes reflétant les champs SAP de la table EKBE enrichis d'informations issues des tables de référence SAP (EKKO, EKPO, LFA1). Chaque ligne représente un événement dans le cycle de vie d'une ligne de commande d'achat.
 
 La nomenclature des colonnes suit une convention mixte alliant un nom fonctionnel et le code champ SAP, par exemple~: \texttt{amount\_|\_ wrbtr\_sum} (montant en devise locale), \texttt{posting\_date\_|\_ budat\_min} (date de comptabilisation), \texttt{supplier\_|\_ lifnr} (numéro fournisseur SAP).
 
 \subsection{Volume et dimensions des données}
 
-Le jeu de données brut présente les caractéristiques suivantes~:
+Le Tableau~\ref{tab:dataset_stats} représente les caractéristiques du jeu de données brut~:
 
 \begin{table}[H]
 \centering
@@ -41,7 +43,7 @@ Le jeu de données brut présente les caractéristiques suivantes~:
 \label{tab:dataset_stats}
 \begin{tabular}{|p{6cm}|p{6cm}|}
 \hline
-\textbf{Caractéristique} & \textbf{Valeur} \\
+Caractéristique & Valeur \\
 \hline
 Nombre total de transactions (après agrégation PO/item) & 294~722 \\
 \hline
@@ -66,6 +68,8 @@ Déséquilibre de classes (labels proxy) & Classes majoritaires : OK/GR\_ONLY \\
 \section{Compréhension des données}
 \label{sec:comprehension_ch3}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Cette section présente une analyse approfondie du jeu de données SAP P2P afin d'en comprendre la structure, la distribution et la qualité. Elle s'articule autour de deux axes~: l'exploration des variables pour caractériser leur nature et leur comportement statistique, puis l'analyse des corrélations pour identifier les relations entre les features et orienter la phase d'ingénierie qui suit.
 
 \subsection{Exploration des variables}
 \label{sec:exploration_vars}
@@ -94,14 +98,6 @@ Ces variables décrivent les montants associés aux mouvements GR et IR~:
     \item \texttt{blocked\_amount}~: montant bloqué en attente de régularisation.
 \end{itemize}
 
-La distribution des montants (\texttt{amount}) est fortement asymétrique~: la majorité des transactions portent sur des montants modestes, tandis qu'une minorité de transactions de très grande valeur étire la queue de distribution sur plusieurs ordres de grandeur (Figure~\ref{fig:amount_distribution}). Cette asymétrie justifie l'application d'une transformation logarithmique ($\log(1 + \text{amount})$) pour les analyses statistiques et la visualisation, ainsi que le recours à une normalisation robuste lors de l'ingénierie des features.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/figures/distributions/amount_distribution.png}
-    \caption{Distribution des montants (\texttt{amount}) : échelle brute, échelle logarithmique et estimation de densité (KDE)}
-    \label{fig:amount_distribution}
-\end{figure}
 
 \subsubsection{Variables temporelles}
 
@@ -112,15 +108,6 @@ Ces variables capturent les dates des différents événements du cycle P2P~:
     \item \texttt{posting\_date\_|\_ budat\_max}~: date du dernier mouvement.
     \item \texttt{days\_in\_system}~: durée en jours depuis la première comptabilisation (indicateur de vieillissement).
 \end{itemize}
-
-La Figure~\ref{fig:date_distributions} présente la répartition temporelle des documents et des mouvements GR/IR. Les trois distributions couvrent une période homogène et ne présentent aucun format de date invalide, ce qui confirme la cohérence temporelle du jeu de données après son passage par la chaîne Palantir.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/figures/dates/date_distributions.png}
-    \caption{Distribution temporelle des dates de document, des mouvements GR (réception) et IR (facturation)}
-    \label{fig:date_distributions}
-\end{figure}
 
 \subsubsection{Variables catégorielles}
 
@@ -133,45 +120,7 @@ Ces variables décrivent les caractéristiques organisationnelles et contractuel
     \item \texttt{has\_outline\_agreement}~: indicateur de présence d'un accord-cadre.
 \end{itemize}
 
-La Figure~\ref{fig:categorical_vars} illustre la répartition des deux variables catégorielles les plus structurantes du jeu de données. Le type de document d'achat (\texttt{purchasing\_doc\_type}) se répartit principalement entre commandes standards (\texttt{ECPO}) et contrats-cadres (\texttt{ECPC}), tandis que le groupe d'achat (\texttt{purchasing\_group}) est dominé par deux groupes (\texttt{TN1} et \texttt{999}), qui concentrent l'essentiel du volume de transactions.
 
-\begin{figure}[H]
-    \centering
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/figures/categorical_type_document.png}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/figures/categorical_groupe_achat.png}
-    \end{minipage}
-    \caption{Répartition des principales valeurs des variables catégorielles \texttt{purchasing\_doc\_type} et \texttt{purchasing\_group}}
-    \label{fig:categorical_vars}
-\end{figure}
-
-\subsubsection{Statistiques descriptives clés}
-
-L'analyse des statistiques descriptives révèle des informations importantes sur la distribution des données~:
-
-\begin{table}[H]
-\centering
-\caption{Statistiques descriptives des principales variables numériques}
-\label{tab:stats_desc}
-\begin{tabular}{|p{4cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
-\hline
-\textbf{Variable} & \textbf{Moyenne} & \textbf{Médiane} & \textbf{Écart-type} & \textbf{Min} & \textbf{Max} \\
-\hline
-Montant GR & Variable & Variable & Élevé & 0 & Très élevé \\
-\hline
-Écart GR/IR & $\approx 0$ & $\approx 0$ & Élevé & Négatif & Positif \\
-\hline
-Jours en système & Moyen & Moyen & Élevé & 0 & $>$1000 \\
-\hline
-Quantité reçue & Variable & Variable & Élevé & 0 & Très élevé \\
-\hline
-\end{tabular}
-\end{table}
 
 \subsection{Analyse des relations entre variables}
 \label{sec:relations_vars}
@@ -180,52 +129,40 @@ Avant l'ingénierie des features, une étape de \textit{benchmarking} a consist�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/figures/correlation/correlation_matrix.png}
+    \includegraphics[width=0.90\textwidth]{figures/figures/correlation/correlation_matrix.png}
     \caption{Matrice de corrélation de Pearson entre les principales variables SAP P2P}
     \label{fig:correlation_matrix}
 \end{figure}
 
-La Figure~\ref{fig:correlation_benchmark} synthétise la comparaison entre les corrélations attendues a priori et les corrélations effectivement observées pour cinq relations clés.
+\clearpage
+Le Tableau~\ref{tab:correlation_synthese} synthétise les principales relations observées dans la matrice de corrélation (Figure~\ref{fig:correlation_matrix}) et leur interprétation pour la suite du pipeline.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/figures/benchmarks/correlation_benchmark.png}
-    \caption{Benchmark des corrélations clés~: valeurs attendues vs. valeurs observées}
-    \label{fig:correlation_benchmark}
-\end{figure}
-
-Cette confrontation entre hypothèses et observations met en évidence plusieurs résultats importants pour la modélisation~:
-
-\begin{itemize}
-    \item \textbf{Corrélation entre montant GR et montant IR plus faible qu'attendu} : l'hypothèse initiale d'une forte corrélation ($r \approx 0.95$) entre les montants GR et IR pour les transactions rapprochées n'est pas confirmée~: la corrélation réellement mesurée est faible et positive ($r \approx 0.163$, Figure~\ref{fig:gr_vs_ir}). Le nuage de points met en évidence plusieurs bandes de proportionnalité distinctes sur l'échelle logarithmique, suggérant l'existence de plusieurs populations de transactions (devises, unités ou modes de facturation différents) qui diluent la corrélation globale malgré une cohérence GR/IR forte \textit{au sein} de chaque population.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.7\textwidth]{figures/figures/scatterplots/gr_vs_ir.png}
-        \caption{Relation entre montant GR et montant IR (échelle logarithmique, $r \approx 0.163$)}
-        \label{fig:gr_vs_ir}
-    \end{figure}
-
-    \item \textbf{Corrélation positive confirmée entre vieillissement et risque} : conformément à l'hypothèse initiale, le nombre de jours en système (\texttt{Aging Days}) est positivement corrélé avec le score de risque ($r \approx 0.322$, Figure~\ref{fig:aging_vs_risk}), confirmant que les transactions vieillissantes sont associées à un risque plus élevé.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.65\textwidth]{figures/figures/scatterplots/aging_vs_risk.png}
-        \caption{Relation entre le vieillissement (\texttt{Aging Days}) et le score de risque ($r \approx 0.322$, $R^2 = 0.104$)}
-        \label{fig:aging_vs_risk}
-    \end{figure}
-
-    \item \textbf{Absence de multicolinéarité entre \texttt{total\_quantity} et \texttt{amount\_per\_qty}} : contrairement à l'hypothèse d'une corrélation négative ($r \approx -0.45$) liée à un effet de volume, la corrélation observée est quasi nulle ($r \approx -0.002$, Figure~\ref{fig:quantity_vs_amount_per_qty}). Cette absence de multicolinéarité est favorable aux modèles linéaires~: les deux variables peuvent être conservées simultanément sans risque d'instabilité des coefficients.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.55\textwidth]{figures/figures/scatterplots/quantity_vs_amount_per_qty.png}
-        \caption{Relation entre la quantité totale (\texttt{total\_quantity}) et le montant par unité (\texttt{amount\_per\_qty}), $r \approx -0.002$}
-        \label{fig:quantity_vs_amount_per_qty}
-    \end{figure}
-
-    \item \textbf{Corrélation négative inattendue entre écart de facturation et score de risque} : le \texttt{Invoice Gap} présente une corrélation négative avec le score de risque ($r \approx -0.384$), à l'inverse de l'intuition métier selon laquelle un écart GR/IR plus important devrait s'accompagner d'un risque plus élevé. Ce résultat contre-intuitif suggère que le score de risque actuel, construit principalement à partir des règles du moteur de labellisation (Section~\ref{sec:scoring_ch4}), ne reflète pas pleinement l'amplitude de l'écart de facturation et mériterait d'être affiné lors de travaux futurs.
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Synthèse des principales corrélations entre variables SAP P2P}
+\label{tab:correlation_synthese}
+\begin{tabular}{|p{4cm}|p{1.5cm}|p{8cm}|}
+\hline
+Relation & r & Interprétation \\
+\hline
+Amount $\leftrightarrow$ GR Amount & +1.00 & Colinéarité parfaite $\rightarrow$ variable redondante (une des deux peut être écartée des modèles). \\
+\hline
+GR Amount $\leftrightarrow$ Delivery Gap & -0.82 & Forte corrélation négative~: un montant GR élevé est associé à un écart de montant IR/GR plus faible. \\
+\hline
+IR Amount $\leftrightarrow$ Delivery Gap & +0.43 & Corrélation modérée positive~: un montant IR élevé tend à accroître l'écart de montant IR/GR. \\
+\hline
+GR Amount $\leftrightarrow$ IR Amount & +0.16 & Corrélation faible, en deçà de l'hypothèse initiale ($r \approx 0.95$ attendu) — plusieurs populations de transactions diluent la relation globale. \\
+\hline
+Aging Days $\leftrightarrow$ Risk Score & +0.32 & Vieillissement = signal de risque, conforme à l'hypothèse de départ. \\
+\hline
+Risk Score $\leftrightarrow$ Invoice Gap & -0.38 & Risque élevé associé à un écart relatif GR/IR plus faible — résultat contre-intuitif à affiner. \\
+\hline
+Total Quantity $\leftrightarrow$ Amount Per Qty & $\approx 0.00$ & Features orthogonales, non redondantes~: absence de multicolinéarité, conservation des deux variables. \\
+\hline
+Delivery Gap $\leftrightarrow$ Invoice Gap & +0.12 & Corrélation faible positive, conforme à l'attente~: les deux mesures d'écart GR/IR évoluent dans le même sens. \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{Détection des problèmes potentiels}
 \label{sec:problemes_data}
@@ -233,7 +170,7 @@ Cette confrontation entre hypothèses et observations met en évidence plusieurs
 L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité des données~:
 
 \begin{itemize}
-    \item \textbf{Valeurs manquantes} : plusieurs colonnes du jeu de données brut présentent des taux de valeurs manquantes très élevés, allant jusqu'à 100\% pour \texttt{outline\_agreement\_|\_ konnr} et environ 90\% pour \texttt{batch\_|\_ charg} (Figure~\ref{fig:missing_values_raw}). Ces colonnes peu renseignées sont écartées de l'ingénierie des features. Au niveau agrégé (PO, item), 1.72\% des couples n'ont aucun mouvement de réception (\texttt{has\_gr = 0}) et 4.27\% n'ont aucun mouvement de facturation (\texttt{has\_ir = 0}) (Figure~\ref{fig:gr_ir_completeness}). Ces cas correspondent précisément aux anomalies \texttt{DELIVERED\_NOT\_INVOICED} et \texttt{INVOICED\_NOT\_DELIVERED} que le projet cherche à détecter.
+    \item Valeurs manquantes : plusieurs colonnes du jeu de données brut présentent des taux de valeurs manquantes très élevés, allant jusqu'à 100\% pour \texttt{outline\_agreement\_|\_ konnr} et environ 90\% pour \texttt{batch\_|\_ charg} (Figure~\ref{fig:missing_values_raw}). Ces colonnes peu renseignées sont écartées de l'ingénierie des features. Au niveau agrégé (PO, item), 1.72\% des couples n'ont aucun mouvement de réception (\texttt{has\_gr = 0}) et 4.27\% n'ont aucun mouvement de facturation (\texttt{has\_ir = 0}) (Figure~\ref{fig:gr_ir_completeness}). Ces cas correspondent précisément aux anomalies \texttt{DELIVERED\_NOT\_INVOICED} et \texttt{INVOICED\_NOT\_DELIVERED} que le projet cherche à détecter.
 
     \begin{figure}[H]
         \centering
@@ -249,7 +186,7 @@ L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité 
         \label{fig:gr_ir_completeness}
     \end{figure}
 
-    \item \textbf{Valeurs aberrantes} : l'analyse par la méthode IQR (sur échelle logarithmique) révèle une proportion importante de valeurs aberrantes sur les variables financières~: 13.5\% pour \texttt{Amount} et \texttt{GR Amount}, 15.1\% pour \texttt{IR Amount} et 15.2\% pour \texttt{Amount Per Qty} (Figure~\ref{fig:boxplots_amounts}). Ces valeurs correspondent à des transactions de très grande valeur (plusieurs millions d'euros sur une seule ligne de commande), qui peuvent être des transactions légitimes (commandes de grande valeur) ou des erreurs de saisie. Plutôt qu'une suppression, une winsorisation au 99\textsuperscript{e} percentile est appliquée (Section~\ref{sec:pretraitement_ch3}) afin de limiter leur influence sans perdre d'information.
+    \item Valeurs aberrantes : l'analyse par la méthode IQR (sur échelle logarithmique) révèle une proportion importante de valeurs aberrantes sur les variables financières~: 13.5\% pour \texttt{Amount} et \texttt{GR Amount}, 15.1\% pour \texttt{IR Amount} et 15.2\% pour \texttt{Amount Per Qty} (Figure~\ref{fig:boxplots_amounts}). Ces valeurs correspondent à des transactions de très grande valeur (plusieurs millions d'euros sur une seule ligne de commande), qui peuvent être des transactions légitimes (commandes de grande valeur) ou des erreurs de saisie. Plutôt qu'une suppression, une winsorisation au 99\textsuperscript{e} percentile est appliquée (Section~\ref{sec:pretraitement_ch3}) afin de limiter leur influence sans perdre d'information.
 
     \begin{figure}[H]
         \centering
@@ -258,7 +195,7 @@ L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité 
         \label{fig:boxplots_amounts}
     \end{figure}
 
-    \item \textbf{Déséquilibre de classes} : après génération des labels proxy par le moteur de règles métier, les classes se répartissent de manière fortement déséquilibrée (Figure~\ref{fig:transaction_status_distribution})~: la classe \texttt{OK} (transactions correctement rapprochées) représente 95.73\% des transactions (282~146), tandis que les classes \texttt{DELIVERED\_NOT\_INVOICED} (2.55\%, soit 7~501 transactions) et \texttt{INCOMPLETE} (1.72\%, soit 5~075 transactions) sont fortement minoritaires. Ce déséquilibre justifie le recours à la technique SMOTE lors de la préparation des jeux d'entraînement (Section~\ref{sec:pretraitement_ch3}).
+    \item Déséquilibre de classes : après génération des labels proxy par le moteur de règles métier, les classes se répartissent de manière fortement déséquilibrée (Figure~\ref{fig:transaction_status_distribution})~: la classe \texttt{OK} (transactions correctement rapprochées) représente 95.73\% des transactions (282~146), tandis que les classes \texttt{DELIVERED\_NOT\_INVOICED} (2.55\%, soit 7~501 transactions) et \texttt{INCOMPLETE} (1.72\%, soit 5~075 transactions) sont fortement minoritaires. Ce déséquilibre justifie le recours à la technique SMOTE lors de la préparation des jeux d'entraînement (Section~\ref{sec:pretraitement_ch3}).
 
     \begin{figure}[H]
         \centering
@@ -267,7 +204,7 @@ L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité 
         \label{fig:transaction_status_distribution}
     \end{figure}
 
-    \item \textbf{Doublons et agrégation} : les données brutes de la table EKBE contiennent plusieurs lignes par poste de commande (un enregistrement par mouvement), avec une moyenne de 2.09 mouvements par couple (PO, item) (Figure~\ref{fig:movements_per_item}). Il est donc nécessaire d'agréger les données par la clé composite (PO, item) avant toute analyse.
+    \item Doublons et agrégation : les données brutes de la table EKBE contiennent plusieurs lignes par poste de commande (un enregistrement par mouvement), avec une moyenne de 2.09 mouvements par couple (PO, item) (Figure~\ref{fig:movements_per_item}). Il est donc nécessaire d'agréger les données par la clé composite (PO, item) avant toute analyse.
 
     \begin{figure}[H]
         \centering
@@ -276,7 +213,7 @@ L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité 
         \label{fig:movements_per_item}
     \end{figure}
 
-    \item \textbf{Hétérogénéité des formats} : les dates sont stockées dans divers formats SAP nécessitant une normalisation systématique. Les codes fournisseurs numériques nécessitent un encodage avant utilisation dans les modèles ML.
+    \item Hétérogénéité des formats : les dates sont stockées dans divers formats SAP nécessitant une normalisation systématique. Les codes fournisseurs numériques nécessitent un encodage avant utilisation dans les modèles ML.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -284,13 +221,15 @@ L'exploration préliminaire a mis en évidence plusieurs problèmes de qualité 
 \label{sec:pretraitement_ch3}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+Cette section présente le pipeline de transformation appliqué aux données brutes SAP afin de les rendre exploitables par les modèles de Machine Learning. Elle couvre successivement le nettoyage des données, l'ingénierie des features, la génération des labels proxy, la normalisation des variables et la gestion du déséquilibre de classes.
+
 \subsection{Nettoyage des données}
 
 Le pipeline de nettoyage implémenté dans \texttt{src/scripts/sap\_p2p\_pipeline.py} et les notebooks \texttt{03\_data\_preparation.ipynb} effectue les opérations suivantes~:
 
 \subsubsection{Agrégation par poste de commande}
 
-Les enregistrements bruts de la table EKBE sont agrégés par la clé composite \textbf{(numéro de PO, numéro de poste)} selon les règles suivantes~:
+Les enregistrements bruts de la table EKBE sont agrégés par la clé composite (numéro de PO, numéro de poste) selon les règles suivantes~:
 \begin{itemize}
     \item Les montants GR et IR sont sommés (\texttt{sum}).
     \item Les dates de comptabilisation sont agrégées en min/max pour capturer la durée d'activité.
@@ -300,31 +239,39 @@ Les enregistrements bruts de la table EKBE sont agrégés par la clé composite 
 \subsubsection{Gestion des valeurs manquantes}
 
 \begin{itemize}
-    \item Les colonnes de montants manquantes sont imputées à \textbf{0} (interprétation métier~: aucun mouvement dans cette direction).
+    \item Les colonnes de montants manquantes sont imputées à 0 (interprétation métier~: aucun mouvement dans cette direction).
     \item Les colonnes de dates manquantes sont conservées comme manquantes et transformées en indicateurs binaires (\texttt{has\_gr}, \texttt{has\_ir}).
     \item Les colonnes catégorielles manquantes sont imputées par la valeur la plus fréquente ou une catégorie dédiée \texttt{UNKNOWN}.
 \end{itemize}
 
 \subsubsection{Traitement des valeurs aberrantes}
 
-Les valeurs aberrantes sur les variables financières sont traitées par la méthode \textbf{IQR} (winsorisation au 99\textsuperscript{e} percentile), afin de limiter l'influence des transactions de très grande valeur sans les supprimer.
+Les valeurs aberrantes sur les variables financières sont traitées par la méthode IQR (winsorisation au 99\textsuperscript{e} percentile), afin de limiter l'influence des transactions de très grande valeur sans les supprimer.
 
 \subsection{Ingénierie des features}
 
-L'ingénierie des features constitue l'étape la plus critique du pipeline. Elle est centralisée dans la classe \textbf{FeatureEngineer} (\texttt{src/scripts/feature\_engineering.py}), qui produit plus de \textbf{30 features} organisées en \textbf{5 catégories} distinctes.
+L'ingénierie des features constitue l'étape la plus critique du pipeline. Elle est centralisée dans la classe FeatureEngineer (\texttt{src/scripts/feature\_engineering.py}), qui produit initialement plus de 30 features brutes organisées en 5 catégories distinctes. Après suppression des features constantes et des features à fort risque de \textit{label leakage} (corrélation $> 0{,}7$ avec la variable cible, détectées par le script \texttt{ml\_validation\_clean.py}), le jeu de features retenu pour l'entraînement des modèles supervisés comprend \textbf{20 features propres}. Les features financières directement liées au cycle GR/IR (montants, écarts, ratios) sont exclues de l'entraînement ML mais conservées pour le calcul du score de risque composite (Section~\ref{sec:scoring_ch4}).
 
 \subsubsection{Features financières}
 
-Ces features capturent les caractéristiques monétaires de chaque transaction~:
+Ces features capturent les caractéristiques monétaires de chaque transaction. Elles sont divisées en deux sous-groupes selon leur utilisation dans le pipeline~:
 
+\paragraph{Features financières utilisées dans le score de risque composite uniquement.}
+Ces features présentent une corrélation très élevée avec la variable cible (elles encodent partiellement ou totalement la règle métier du moteur de labels). Elles sont donc \textbf{exclues de l'entraînement des modèles supervisés} afin d'éviter le \textit{label leakage}, mais elles demeurent exploitées dans la composante \texttt{amount\_anomaly} du score de risque~:
 \begin{itemize}
-    \item \textbf{gr\_ir\_difference}~: différence brute entre montant GR et montant IR ($\Delta = GR - IR$).
-    \item \textbf{abs\_gr\_ir\_diff}~: valeur absolue de l'écart GR/IR.
-    \item \textbf{invoice\_ratio}~: rapport IR/GR, indicateur de sur- ou sous-facturation.
-    \item \textbf{gr\_ir\_gap\_pct}~: écart en pourcentage : $\frac{|GR - IR|}{GR} \times 100$.
-    \item \textbf{unit\_price}~: prix unitaire calculé comme $\frac{\text{montant total}}{\text{quantité totale}}$.
-    \item \textbf{blocked\_amount}~: montant en attente de validation comptable.
-    \item \textbf{amount\_per\_qty}~: ratio montant/quantité, détecte les variations de prix anormales.
+    \item \texttt{gr\_ir\_difference}~: différence brute entre montant GR et montant IR ($\Delta = GR - IR$).
+    \item \texttt{abs\_gr\_ir\_diff}~: valeur absolue de l'écart GR/IR.
+    \item \texttt{invoice\_ratio}~: rapport IR/GR, indicateur de sur- ou sous-facturation.
+    \item \texttt{gr\_ir\_gap\_pct}~: écart en pourcentage~: $\frac{|GR - IR|}{GR} \times 100$.
+    \item \texttt{blocked\_amount}~: montant en attente de validation comptable.
+    \item \texttt{amount\_per\_qty}~: ratio montant/quantité, détecte les variations de prix anormales.
+\end{itemize}
+
+\paragraph{Features financières retenues pour l'entraînement ML.}
+Ces features capturent les montants à un niveau d'agrégation moins directement corrélé au label~:
+\begin{itemize}
+    \item \texttt{unit\_price}~: prix unitaire calculé comme $\frac{\text{montant total}}{\text{quantité totale}}$.
+    \item \texttt{total\_quantity}~: quantité totale cumulée sur le poste de commande.
 \end{itemize}
 
 \subsubsection{Features temporelles}
@@ -332,11 +279,11 @@ Ces features capturent les caractéristiques monétaires de chaque transaction~:
 Ces features capturent la dynamique temporelle du cycle P2P~:
 
 \begin{itemize}
-    \item \textbf{days\_in\_system}~: nombre de jours depuis la première comptabilisation (indicateur de vieillissement).
-    \item \textbf{posting\_month}, \textbf{posting\_quarter}, \textbf{posting\_day\_of\_week}~: décomposition temporelle pour capter la saisonnalité.
-    \item \textbf{gr\_ir\_delay\_flag}~: indicateur binaire~: la transaction dépasse-t-elle le seuil de délai normal (30 jours) ?
-    \item \textbf{gr\_ir\_critical\_delay}~: délai critique (au-delà de 90 jours).
-    \item \textbf{planned\_delay\_days}~: écart entre la date réelle et la date de paiement prévue selon les conditions de paiement.
+    \item \texttt{days\_in\_system}~: nombre de jours depuis la première comptabilisation (indicateur de vieillissement).
+    \item \texttt{posting\_month}, \texttt{posting\_quarter}, \texttt{posting\_day\_of\_week}~: décomposition temporelle pour capter la saisonnalité.
+    \item \texttt{gr\_ir\_delay\_flag}~: indicateur binaire~: la transaction dépasse-t-elle le seuil de délai normal (30 jours) ?
+    \item \texttt{gr\_ir\_critical\_delay}~: délai critique (au-delà de 90 jours).
+    \item \texttt{planned\_delay\_days}~: écart entre la date réelle et la date de paiement prévue selon les conditions de paiement.
 \end{itemize}
 
 \subsubsection{Features fournisseur}
@@ -344,13 +291,13 @@ Ces features capturent la dynamique temporelle du cycle P2P~:
 Ces features agrègent le comportement historique du fournisseur sur l'ensemble de ses transactions~:
 
 \begin{itemize}
-    \item \textbf{supplier\_transaction\_count}~: nombre total de transactions avec le fournisseur.
-    \item \textbf{supplier\_total\_spend}~: dépenses totales agrégées sur le fournisseur.
-    \item \textbf{supplier\_avg\_amount}~: montant moyen par transaction fournisseur.
-    \item \textbf{supplier\_std\_amount}~: écart-type des montants (volatilité financière du fournisseur).
-    \item \textbf{supplier\_anomaly\_rate}~: proportion de transactions anormales détectées sur le fournisseur.
-    \item \textbf{supplier\_avg\_aging}~: vieillissement moyen des transactions du fournisseur.
-    \item \textbf{supplier\_high\_risk}~: indicateur~: le fournisseur a-t-il un taux d'anomalies supérieur au seuil critique (20\%) ?
+    \item \texttt{supplier\_transaction\_count}~: nombre total de transactions avec le fournisseur.
+    \item \texttt{supplier\_total\_spend}~: dépenses totales agrégées sur le fournisseur.
+    \item \texttt{supplier\_avg\_amount}~: montant moyen par transaction fournisseur.
+    \item \texttt{supplier\_std\_amount}~: écart-type des montants (volatilité financière du fournisseur).
+    \item \texttt{supplier\_anomaly\_rate}~: proportion de transactions anormales détectées sur le fournisseur.
+    \item \texttt{supplier\_avg\_aging}~: vieillissement moyen des transactions du fournisseur.
+    \item \texttt{supplier\_high\_risk}~: indicateur~: le fournisseur a-t-il un taux d'anomalies supérieur au seuil critique (20\%) ?
 \end{itemize}
 
 \subsubsection{Features opérationnelles}
@@ -358,50 +305,48 @@ Ces features agrègent le comportement historique du fournisseur sur l'ensemble 
 Ces features capturent la complétude et la conformité du processus documentaire~:
 
 \begin{itemize}
-    \item \textbf{delivery\_completed}~: indicateur de clôture de livraison.
-    \item \textbf{document\_date\_known}~: indicateur de présence de la date du document.
-    \item \textbf{has\_outline\_agreement}~: présence d'un accord-cadre avec le fournisseur.
-    \item \textbf{has\_payment\_terms}~: présence de conditions de paiement négociées.
+    \item \texttt{delivery\_completed}~: indicateur de clôture de livraison.
+    \item \texttt{document\_date\_known}~: indicateur de présence de la date du document.
+    \item \texttt{has\_outline\_agreement}~: présence d'un accord-cadre avec le fournisseur.
+    \item \texttt{has\_payment\_terms}~: présence de conditions de paiement négociées.
 \end{itemize}
 
 \subsubsection{Encodage des variables catégorielles}
 
-Les variables catégorielles (code usine, groupe de matières, organisation d'achat, type de document) sont encodées par \textbf{Label Encoding} (attribution d'un indice numérique unique à chaque catégorie) afin d'être exploitables par les modèles arborescents et les modèles à base de distances.
+Les variables catégorielles (code usine, groupe de matières, organisation d'achat, type de document) sont encodées par Label Encoding (attribution d'un indice numérique unique à chaque catégorie) afin d'être exploitables par les modèles arborescents et les modèles à base de distances.
 
 \subsection{Génération des labels proxy}
 
-En l'absence de données de fraude labellisées, le \textbf{moteur de règles métier} (\texttt{src/scripts/rule\_engine.py}) génère des labels proxy basés sur l'état de rapprochement GR/IR de chaque transaction~:
+En l'absence de données de fraude labellisées, le moteur de règles métier (\texttt{src/scripts/rule\_engine.py}) génère des labels proxy basés sur l'état de rapprochement GR/IR de chaque transaction. Ces labels sont ensuite consolidés en trois classes dans la colonne \texttt{anomaly\_type}, tels que définis dans le Tableau~\ref{tab:labels_proxy}~:
 
 \begin{table}[H]
 \centering
-\caption{Labels proxy générés par le moteur de règles métier}
+\caption{Labels proxy générés par le moteur de règles métier (colonne \texttt{anomaly\_type})}
 \label{tab:labels_proxy}
-\begin{tabular}{|p{5cm}|p{7cm}|}
+\begin{tabular}{|p{4cm}|p{5cm}|p{2.5cm}|p{2.5cm}|}
 \hline
-\textbf{Label} & \textbf{Condition de déclenchement} \\
+Label & Condition de déclenchement & Effectif & Proportion \\
 \hline
-\texttt{OK} & GR et IR présents, écart dans les tolérances définies \\
+\texttt{NONE} & GR et IR présents et cohérents — transaction normale & 282~146 & 95{,}73\% \\
 \hline
-\texttt{GR\_ONLY} (DELIVERED\_NOT\_INVOICED) & Réception enregistrée, aucune facture correspondante \\
+\texttt{ACCOUNTING} & Réception enregistrée sans facture correspondante (GR only) & 7~501 & 2{,}55\% \\
 \hline
-\texttt{IR\_ONLY} (INVOICED\_NOT\_DELIVERED) & Facture enregistrée, aucune réception correspondante \\
+\texttt{DATA} & Documents partiels, données incomplètes ou non réconciliables & 5~075 & 1{,}72\% \\
 \hline
-\texttt{BOTH\_MISSING} & Poste de commande sans réception ni facture \\
-\hline
-\texttt{INCOMPLETE} & Documents partiels ou non réconciliables \\
+\texttt{INVOICED\_NOT\_DELIVERED} & Facture enregistrée sans réception correspondante (fraude potentielle) & \textbf{0} & \textbf{0{,}00\%} \\
 \hline
 \end{tabular}
 \end{table}
 
-Ces labels constituent la variable cible $y$ pour l'entraînement des modèles supervisés. Les scores de risque associés à chaque label (OK~$\rightarrow$~0, INCOMPLETE~$\rightarrow$~20, DELIVERED\_NOT\_INVOICED~$\rightarrow$~50, INVOICED\_NOT\_DELIVERED~$\rightarrow$~100) alimentent directement la composante \texttt{ruleengine\_signal} (poids 40\%) du score de risque composite.
+Ces labels constituent la variable cible $y$ pour l'entraînement des modèles supervisés. Il est important de noter que la classe \texttt{INVOICED\_NOT\_DELIVERED}, correspondant à l'objectif principal de détection de fraude (facture sans livraison), est \textbf{absente du jeu de données disponible} (0 occurrence sur 294~722 transactions). Cette absence constitue une limite du jeu de données historiques FORVIA et est discutée en détail dans la Section~\ref{sec:evaluation_ch4}. Les scores de risque associés à chaque label (NONE~$\rightarrow$~0, DATA~$\rightarrow$~30, ACCOUNTING~$\rightarrow$~60, INVOICED\_NOT\_DELIVERED~$\rightarrow$~80) alimentent la composante \texttt{ruleengine\_signal} (poids 20\%) du score de risque composite version~2 (Section~\ref{sec:scoring_ch4}).
 
 \subsection{Normalisation et mise à l'échelle}
 
-Avant l'entraînement des modèles sensibles à l'échelle des features (Régression Logistique, Isolation Forest), l'ensemble des features numériques est normalisé par \textbf{StandardScaler} (centrage à moyenne nulle, réduction à écart-type unitaire~: $z = \frac{x - \mu}{\sigma}$). L'objet \texttt{scaler.pkl} est persisté pour être réutilisé de manière identique lors de l'inférence.
+Avant l'entraînement des modèles sensibles à l'échelle des features (Régression Logistique, Isolation Forest), l'ensemble des features numériques est normalisé par StandardScaler (centrage à moyenne nulle, réduction à écart-type unitaire~: $z = \frac{x - \mu}{\sigma}$). L'objet \texttt{scaler.pkl} est persisté pour être réutilisé de manière identique lors de l'inférence.
 
 \subsection{Gestion du déséquilibre de classes}
 
-La variable cible binaire \texttt{is\_anomaly} (regroupant les classes \texttt{DELIVERED\_NOT\_INVOICED} et \texttt{INCOMPLETE} face à la classe \texttt{OK}) présente un déséquilibre marqué~: 552~593 transactions normales contre 64~207 transactions anormales, soit un ratio d'environ 8.6 pour 1 (Figure~\ref{fig:target_distribution}).
+La variable cible \texttt{anomaly\_type} présente un déséquilibre de classes marqué~: la classe majoritaire \texttt{NONE} (transactions normales) représente 282~146 transactions (95{,}73\%), tandis que les classes minoritaires \texttt{ACCOUNTING} (7~501 transactions, 2{,}55\%) et \texttt{DATA} (5~075 transactions, 1{,}72\%) sont très peu représentées, soit un ratio d'environ 23 pour 1 entre la classe normale et les classes anormales (Figure~\ref{fig:target_distribution}).
 
 \begin{figure}[H]
     \centering
@@ -410,7 +355,7 @@ La variable cible binaire \texttt{is\_anomaly} (regroupant les classes \texttt{D
     \label{fig:target_distribution}
 \end{figure}
 
-Pour compenser ce déséquilibre dans les données d'entraînement, la technique \textbf{SMOTE} (\textit{Synthetic Minority Over-sampling Technique}) est appliquée. SMOTE génère des exemples synthétiques de la classe minoritaire par interpolation dans l'espace des features entre des exemples existants et leurs $k$ plus proches voisins ($k=5$ dans notre configuration), permettant d'équilibrer les classes sans supprimer d'informations. La Figure~\ref{fig:smote_comparison} illustre l'effet de SMOTE sur l'ensemble d'entraînement~: la classe minoritaire \texttt{Anomaly}, initialement sous-représentée, est ré-équilibrée pour atteindre un volume comparable à celui de la classe \texttt{Normal}.
+Pour compenser ce déséquilibre dans les données d'entraînement, la technique SMOTE (\textit{Synthetic Minority Over-sampling Technique}) est appliquée. SMOTE génère des exemples synthétiques de la classe minoritaire par interpolation dans l'espace des features entre des exemples existants et leurs $k$ plus proches voisins ($k=5$ dans notre configuration), permettant d'équilibrer les classes sans supprimer d'informations. La Figure~\ref{fig:smote_comparison} illustre l'effet de SMOTE sur l'ensemble d'entraînement~: la classe minoritaire \texttt{Anomaly}, initialement sous-représentée, est ré-équilibrée pour atteindre un volume comparable à celui de la classe \texttt{Normal}.
 
 \begin{figure}[H]
     \centering
@@ -424,9 +369,11 @@ Pour compenser ce déséquilibre dans les données d'entraînement, la technique
 \label{sec:stockage_ch3}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+Cette section décrit l'organisation des données tout au long du pipeline IDP~: la structure des répertoires de données, les datasets de production générés à l'issue du prétraitement et la persistance des artefacts ML pour garantir la reproductibilité des expériences.
+
 \subsection{Organisation des fichiers de données}
 
-Le pipeline de données est organisé selon une structure de répertoires claire reflétant les étapes de transformation~:
+Le pipeline de données est organisé selon une structure de répertoires claire reflétant les étapes de transformation, comme l'illustre le Tableau~\ref{tab:data_dirs}~:
 
 \begin{table}[H]
 \centering
@@ -434,7 +381,7 @@ Le pipeline de données est organisé selon une structure de répertoires claire
 \label{tab:data_dirs}
 \begin{tabular}{|p{5cm}|p{8cm}|}
 \hline
-\textbf{Répertoire} & \textbf{Contenu} \\
+Répertoire & Contenu \\
 \hline
 \texttt{src/data/raw/} & Données brutes SAP~: \texttt{Documents1.csv} (source de vérité, non modifiée) \\
 \hline
@@ -454,16 +401,16 @@ Le pipeline de données est organisé selon une structure de répertoires claire
 À l'issue du pipeline de préparation, trois datasets de production sont générés pour alimenter l'API et le tableau de bord~:
 
 \begin{itemize}
-    \item \textbf{transactions\_risk.csv}~: table des 294~722 transactions avec leurs features, scores de risque (\texttt{risk\_score\_transaction}, \texttt{risk\_level\_transaction}) et explications textuelles.
-    \item \textbf{supplier\_risk.csv}~: profils de risque agrégés pour les 2~293 fournisseurs, incluant le score de risque fournisseur, le label de cluster K-Means, le taux d'anomalies et les indicateurs comportementaux.
-    \item \textbf{monitoring\_dataset.csv}~: vue consolidée pour le tableau de bord de monitoring, avec les KPI temporels et les distributions de risque.
+    \item \texttt{transactions\_risk.csv}~: table des 294~722 transactions avec leurs features, scores de risque (\texttt{risk\_score\_transaction}, \texttt{risk\_level\_transaction}) et explications textuelles.
+    \item \texttt{supplier\_risk.csv}~: profils de risque agrégés pour les 2~293 fournisseurs, incluant le score de risque fournisseur, le label de cluster K-Means, le taux d'anomalies et les indicateurs comportementaux.
+    \item \texttt{monitoring\_dataset.csv}~: vue consolidée pour le tableau de bord de monitoring, avec les KPI temporels et les distributions de risque.
 \end{itemize}
 
 \subsection{Persistance des artefacts ML}
 
-Les modèles entraînés et les objets de prétraitement sont persistés sous forme de fichiers \textbf{pickle} (\texttt{.pkl}) dans le répertoire \texttt{src/models/}. Un fichier \textbf{registre} (\texttt{model\_registry.json}) maintient les métadonnées de chaque artefact~: date d'entraînement, version, métriques de performance, paramètres utilisés. Cette approche garantit la traçabilité et la reproductibilité des expériences.
+Les modèles entraînés et les objets de prétraitement sont persistés sous forme de fichiers pickle (\texttt{.pkl}) dans le répertoire \texttt{src/models/}. Un fichier registre (\texttt{model\_registry.json}) maintient les métadonnées de chaque artefact~: date d'entraînement, version, métriques de performance, paramètres utilisés. Cette approche garantit la traçabilité et la reproductibilité des expériences.
 
-Pour un environnement de production à l'échelle industrielle, cette organisation filebasée serait avantageusement remplacée par une solution de \textbf{versioning de modèles} dédiée (MLflow, DVC) et un stockage distribué (Amazon S3, Azure Blob Storage), permettant une gestion collaborative des artefacts et une auditabilité complète des cycles d'entraînement.
+Pour un environnement de production à l'échelle industrielle, cette organisation filebasée serait avantageusement remplacée par une solution de versioning de modèles dédiée (MLflow, DVC) et un stockage distribué (Amazon S3, Azure Blob Storage), permettant une gestion collaborative des artefacts et une auditabilité complète des cycles d'entraînement.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
@@ -472,13 +419,5 @@ Pour un environnement de production à l'échelle industrielle, cette organisati
 
 Ce chapitre a présenté en détail le pipeline de compréhension et de préparation des données SAP P2P, qui constitue le fondement du projet IDP. Nous avons décrit la source unique de données (table EKBE exportée en CSV), analysé la structure et les caractéristiques statistiques du jeu de données (294~722 transactions, 2~293 fournisseurs), identifié les problèmes de qualité (valeurs manquantes, déséquilibre de classes, agrégation nécessaire) et présenté le pipeline complet de traitement~: nettoyage, agrégation, ingénierie de plus de 30 features en 5 catégories, génération de labels proxy, normalisation StandardScaler et équilibrage SMOTE.
 
-La Figure~\ref{fig:pipeline_global_ch3} synthétise l'ensemble de ce flux, depuis l'acquisition des données SAP via Palantir jusqu'aux datasets de production exploités par l'API et le tableau de bord de monitoring.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/pipeline_global_ch3.png}
-    \caption{Vue d'ensemble du pipeline de compréhension et de préparation des données (Chapitre 3)}
-    \label{fig:pipeline_global_ch3}
-\end{figure}
 
 Ces préparations constituent le socle indispensable à la phase de modélisation. Le chapitre suivant présente les six modèles de Machine Learning mis en \oe{}uvre, leur justification, les techniques d'entraînement utilisées et les résultats d'évaluation obtenus.

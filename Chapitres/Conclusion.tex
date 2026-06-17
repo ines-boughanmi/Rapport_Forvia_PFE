@@ -5,50 +5,50 @@
 
 \section*{Synthèse des réalisations}
 
-Ce projet de fin d'études, mené au sein du centre \textbf{FIT (Faurecia Informatique Tunisie)} de FORVIA, a abouti au développement complet de la plateforme \textbf{IDP (Intelligent Data Platform)}, un système de surveillance intelligente des risques dans le processus SAP Procure-to-Pay. L'ensemble du cycle CRISP-DM a été parcouru~: de la compréhension du contexte métier FORVIA jusqu'au déploiement d'une plateforme web opérationnelle.
+Ce projet de fin d'études, mené au sein du centre FIT (Faurecia Informatique Tunisie) de FORVIA, a abouti au développement complet de la plateforme IDP (Intelligent Data Platform), un système de surveillance intelligente des risques dans le processus SAP Procure-to-Pay. L'ensemble du cycle CRISP-DM a été parcouru~: de la compréhension du contexte métier FORVIA jusqu'au déploiement d'une plateforme web opérationnelle.
 
 \vspace{4mm}
 
 Les principales réalisations du projet peuvent être résumées comme suit~:
 
 \begin{itemize}
-    \item \textbf{Pipeline de données SAP P2P}~: traitement et transformation de 294~722 transactions impliquant 2~293 fournisseurs, depuis les extraits bruts SAP (table EKBE) jusqu'aux datasets de production scorés.
+    \item Pipeline de données SAP P2P~: traitement et transformation de 294~722 transactions impliquant 2~293 fournisseurs, depuis les extraits bruts SAP (table EKBE) jusqu'aux datasets de production scorés.
 
-    \item \textbf{Ingénierie des features}~: construction de plus de 30 features pertinentes organisées en 5 catégories (financières, temporelles, fournisseur, opérationnelles, catégorielles), constituant la matière première des modèles ML.
+    \item Ingénierie des features~: construction de plus de 30 features pertinentes organisées en 5 catégories (financières, temporelles, fournisseur, opérationnelles, catégorielles), constituant la matière première des modèles ML.
 
-    \item \textbf{Architecture multi-modèles}~: mise en \oe{}uvre de six modèles complémentaires (Régression Logistique, Random Forest, XGBoost, LightGBM, Isolation Forest, K-Means), couvrant les approches supervisées, non supervisées et de segmentation.
+    \item Architecture multi-modèles~: mise en \oe{}uvre de six modèles complémentaires (Régression Logistique, Random Forest, XGBoost, LightGBM, Isolation Forest, K-Means), couvrant les approches supervisées, non supervisées et de segmentation.
 
-    \item \textbf{Moteur de scoring de risque composite}~: calcul d'un score 0--100 pour chaque transaction, combinant les signaux ML, les règles métier SAP, les anomalies financières et temporelles, et le comportement fournisseur---le tout avec explicabilité textuelle.
+    \item Moteur de scoring de risque composite~: calcul d'un score 0--100 pour chaque transaction, combinant les signaux ML, les règles métier SAP, les anomalies financières et temporelles, et le comportement fournisseur---le tout avec explicabilité textuelle.
 
-    \item \textbf{API REST FastAPI}~: 14 endpoints fonctionnels, authentification JWT, chargement optimisé en mémoire, couverture des cas d'usage analytique (dashboard, supplier 360°, drill-down transactionnel, alertes).
+    \item API REST FastAPI~: 14 endpoints fonctionnels, authentification JWT, chargement optimisé en mémoire, couverture des cas d'usage analytique (dashboard, supplier 360°, drill-down transactionnel, alertes).
 
-    \item \textbf{Tableau de bord React}~: interface web à 5 pages (Dashboard, Supplier 360°, Transactions, Alertes, Executive) offrant aux analystes P2P une vue unifiée, interactive et explorable des risques.
+    \item Tableau de bord React~: interface web à 5 pages (Dashboard, Supplier 360°, Transactions, Alertes, Executive) offrant aux analystes P2P une vue unifiée, interactive et explorable des risques.
 
-    \item \textbf{Assistant IA conversationnel (RAG)}~: chatbot ancré dans les données réelles du projet (ChromaDB + \textit{sentence-transformers} + API Groq \texttt{llama-3.3-70b-versatile}), permettant des requêtes en langage naturel sur les risques fournisseurs et transactionnels.
+    \item Assistant IA conversationnel (RAG)~: chatbot ancré dans les données réelles du projet (ChromaDB + \textit{sentence-transformers} + API Groq \texttt{llama-3.3-70b-versatile}), permettant des requêtes en langage naturel sur les risques fournisseurs et transactionnels.
 \end{itemize}
 
 \section*{Valeur ajoutée et apports du projet}
 
-Sur le plan \textbf{opérationnel}, la plateforme IDP apporte une réduction significative de la charge de revue manuelle en priorisant automatiquement les transactions à risque élevé ou critique. Les équipes achats et finance peuvent concentrer leur attention sur les cas les plus susceptibles d'impacter la trésorerie ou la conformité de FORVIA.
+Sur le plan opérationnel, la plateforme IDP apporte une réduction significative de la charge de revue manuelle en priorisant automatiquement les transactions à risque élevé ou critique. Les équipes achats et finance peuvent concentrer leur attention sur les cas les plus susceptibles d'impacter la trésorerie ou la conformité de FORVIA.
 
-Sur le plan \textbf{scientifique et technique}, ce projet démontre la faisabilité d'une approche hybride (règles métier + ML supervisé + ML non supervisé + RAG) pour la surveillance des processus ERP industriels. L'utilisation de labels proxy générés par les règles métier en l'absence de données de fraude labellisées constitue une contribution méthodologique pragmatique, reproductible dans d'autres contextes P2P industriels.
+Sur le plan scientifique et technique, ce projet démontre la faisabilité d'une approche hybride (règles métier + ML supervisé + ML non supervisé + RAG) pour la surveillance des processus ERP industriels. L'utilisation de labels proxy générés par les règles métier en l'absence de données de fraude labellisées constitue une contribution méthodologique pragmatique, reproductible dans d'autres contextes P2P industriels.
 
-Sur le plan \textbf{académique}, ce projet illustre l'application rigoureuse de la méthodologie CRISP-DM à un problème réel, depuis la compréhension du domaine jusqu'au déploiement d'une solution complète, en passant par la modélisation multi-modèles et l'évaluation quantitative.
+Sur le plan académique, ce projet illustre l'application rigoureuse de la méthodologie CRISP-DM à un problème réel, depuis la compréhension du domaine jusqu'au déploiement d'une solution complète, en passant par la modélisation multi-modèles et l'évaluation quantitative.
 
 \section*{Limites et axes d'amélioration}
 
 Malgré ses réalisations, le projet présente plusieurs limites honnêtement reconnues~:
 
 \begin{itemize}
-    \item \textbf{Absence de labels de fraude vérifiés}~: les modèles supervisés sont entraînés sur des labels proxy générés par des règles métier, ce qui limite leur capacité à détecter des fraudes sophistiquées qui ne déclencheraient pas ces règles. Un mécanisme de feedback utilisateur permettrait d'enrichir progressivement les labels.
+    \item Absence de labels de fraude vérifiés~: les modèles supervisés sont entraînés sur des labels proxy générés par des règles métier, ce qui limite leur capacité à détecter des fraudes sophistiquées qui ne déclencheraient pas ces règles. Un mécanisme de feedback utilisateur permettrait d'enrichir progressivement les labels.
 
-    \item \textbf{Architecture batch}~: le pipeline actuel est orienté batch (CSV, traitement périodique). Une détection en temps réel nécessiterait l'intégration d'un pipeline de streaming (Kafka, Spark Streaming) et d'un modèle de serving à faible latence.
+    \item Architecture batch~: le pipeline actuel est orienté batch (CSV, traitement périodique). Une détection en temps réel nécessiterait l'intégration d'un pipeline de streaming (Kafka, Spark Streaming) et d'un modèle de serving à faible latence.
 
-    \item \textbf{Risque de dérive des modèles}~: sans mécanisme de monitoring et de réentraînement automatique, les performances des modèles se dégraderont à mesure que les comportements fournisseurs et les pratiques SAP évoluent.
+    \item Risque de dérive des modèles~: sans mécanisme de monitoring et de réentraînement automatique, les performances des modèles se dégraderont à mesure que les comportements fournisseurs et les pratiques SAP évoluent.
 
-    \item \textbf{Stockage non persistant du RAG}~: la collection ChromaDB est reconstruite en mémoire à chaque démarrage. En production, une persistance sur disque ou une base vectorielle externe (Pinecone, Weaviate) serait nécessaire.
+    \item Stockage non persistant du RAG~: la collection ChromaDB est reconstruite en mémoire à chaque démarrage. En production, une persistance sur disque ou une base vectorielle externe (Pinecone, Weaviate) serait nécessaire.
 
-    \item \textbf{Risque de leakage}~: si les mêmes signaux de règles métier sont présents à la fois dans les features ($X$) et dans les labels ($y$), les modèles supervisés risquent de mémoriser la logique de labellisation plutôt que d'apprendre de vrais patterns. Une validation soigneuse de la séparation feature/label est indispensable.
+    \item Risque de leakage~: si les mêmes signaux de règles métier sont présents à la fois dans les features ($X$) et dans les labels ($y$), les modèles supervisés risquent de mémoriser la logique de labellisation plutôt que d'apprendre de vrais patterns. Une validation soigneuse de la séparation feature/label est indispensable.
 \end{itemize}
 
 \section*{Perspectives futures}
@@ -56,17 +56,17 @@ Malgré ses réalisations, le projet présente plusieurs limites honnêtement re
 Les axes d'évolution naturels du projet IDP sont~:
 
 \begin{itemize}
-    \item \textbf{Industrialisation MLOps}~: conteneurisation Docker, pipeline CI/CD (GitHub Actions), déploiement Kubernetes, monitoring Prometheus/Grafana et détection automatique du Data Drift.
+    \item Industrialisation MLOps~: conteneurisation Docker, pipeline CI/CD (GitHub Actions), déploiement Kubernetes, monitoring Prometheus/Grafana et détection automatique du Data Drift.
 
-    \item \textbf{Amélioration des modèles}~: exploration de modèles plus récents (Graph Neural Networks pour les relations fournisseurs-transactions, modèles de séries temporelles LSTM/Transformer pour la prévision du risque), et intégration de techniques d'explicabilité avancées (SHAP, LIME).
+    \item Amélioration des modèles~: exploration de modèles plus récents (Graph Neural Networks pour les relations fournisseurs-transactions, modèles de séries temporelles LSTM/Transformer pour la prévision du risque), et intégration de techniques d'explicabilité avancées (SHAP, LIME).
 
-    \item \textbf{Enrichissement des données}~: intégration de sources externes (données de marché, historique de paiement externe des fournisseurs, actualités économiques) pour enrichir le profil de risque fournisseur.
+    \item Enrichissement des données~: intégration de sources externes (données de marché, historique de paiement externe des fournisseurs, actualités économiques) pour enrichir le profil de risque fournisseur.
 
-    \item \textbf{Feedback loop analytique}~: mécanisme permettant aux analystes de valider ou invalider les alertes générées, créant un jeu de données labellisé par des experts pour affiner les modèles.
+    \item Feedback loop analytique~: mécanisme permettant aux analystes de valider ou invalider les alertes générées, créant un jeu de données labellisé par des experts pour affiner les modèles.
 
-    \item \textbf{Extension multi-processus}~: application de la même architecture à d'autres processus financiers de FORVIA (Order-to-Cash, Treasury, Intercompany) pour une surveillance de risque financier globale.
+    \item Extension multi-processus~: application de la même architecture à d'autres processus financiers de FORVIA (Order-to-Cash, Treasury, Intercompany) pour une surveillance de risque financier globale.
 
-    \item \textbf{Amélioration du chatbot RAG}~: intégration de modèles d'embedding plus performants, de chaînes RAG multi-étapes (chain-of-thought), et de mécanismes de filtrage sémantique plus précis pour des réponses plus contextualisées.
+    \item Amélioration du chatbot RAG~: intégration de modèles d'embedding plus performants, de chaînes RAG multi-étapes (chain-of-thought), et de mécanismes de filtrage sémantique plus précis pour des réponses plus contextualisées.
 \end{itemize}
 
 \section*{Conclusion finale}

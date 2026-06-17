@@ -6,7 +6,7 @@
 \section{Introduction}
 \label{Introduction_Ch5}
 
-La phase de déploiement constitue l'aboutissement du cycle CRISP-DM~: elle transforme les résultats du pipeline ML en une plateforme opérationnelle utilisable par les équipes métier. Ce chapitre présente, dans un premier temps, l'environnement de travail mobilisé pour développer la plateforme \textbf{IDP (Intelligent Data Platform)}~--- matériel, langages, logiciels, bibliothèques Python et outils de communication. Il décrit ensuite, interface par interface, la plateforme telle qu'elle a été développée~: authentification, dashboard, exploration des transactions et des fournisseurs, assistant IA conversationnel, module analytique et restitution Power BI. Enfin, il présente le \textbf{déploiement prévu de la plateforme sur Microsoft Azure}, qui constituerait l'environnement de production envisagé pour l'industrialisation du projet, et discute les axes ayant motivé ce choix.
+La phase de déploiement constitue l'aboutissement du cycle CRISP-DM~: elle transforme les résultats du pipeline ML en une plateforme opérationnelle utilisable par les équipes métier. Ce chapitre présente, dans un premier temps, l'environnement de travail mobilisé pour développer la plateforme IDP (Intelligent Data Platform)~--- matériel, langages, logiciels, bibliothèques Python et outils de communication. Il décrit ensuite, interface par interface, la plateforme telle qu'elle a été développée~: authentification, dashboard, exploration des transactions et des fournisseurs, assistant IA conversationnel, module analytique et restitution Power BI. Enfin, il présente le déploiement prévu de la plateforme sur Microsoft Azure, qui constituerait l'environnement de production envisagé pour l'industrialisation du projet, et discute les axes ayant motivé ce choix.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Environnement de travail}
@@ -26,7 +26,7 @@ Le développement de la plateforme IDP a été réalisé sur le poste de travail
 \label{tab:env_materiel}
 \begin{tabular}{|p{4.5cm}|p{8cm}|}
 \hline
-\textbf{Composant} & \textbf{Caractéristique} \\
+Composant & Caractéristique \\
 \hline
 Processeur (CPU) & \\
 \hline
@@ -51,9 +51,9 @@ Les paragraphes suivants présentent successivement les langages de programmatio
 Trois langages ont été utilisés pour le développement de la plateforme IDP~:
 
 \begin{itemize}
-    \item \textbf{Python 3.11}~: langage principal du pipeline de Machine Learning (acquisition, préparation, feature engineering, entraînement des modèles, moteur de scoring) ainsi que du backend de l'API REST (FastAPI).
-    \item \textbf{TypeScript}~: langage du tableau de bord web, développé avec React et Vite, apportant un typage statique aux composants d'interface et aux appels API.
-    \item \textbf{SQL}~: utilisé via l'ORM \textbf{SQLAlchemy} pour la gestion de la base d'authentification \texttt{auth.db} (SQLite) côté backend.
+    \item Python 3.11~: langage principal du pipeline de Machine Learning (acquisition, préparation, feature engineering, entraînement des modèles, moteur de scoring) ainsi que du backend de l'API REST (FastAPI).
+    \item TypeScript~: langage du tableau de bord web, développé avec React et Vite, apportant un typage statique aux composants d'interface et aux appels API.
+    \item SQL~: utilisé via l'ORM SQLAlchemy pour la gestion de la base d'authentification \texttt{auth.db} (SQLite) côté backend.
 \end{itemize}
 
 \subsubsection{Logiciels et éditeurs}
@@ -66,7 +66,7 @@ Le Tableau~\ref{tab:logiciels} présente les principaux logiciels et éditeurs m
 \label{tab:logiciels}
 \begin{tabular}{|p{3.5cm}|p{9cm}|}
 \hline
-\textbf{Logiciel} & \textbf{Usage dans le projet} \\
+Logiciel & Usage dans le projet \\
 \hline
 Visual Studio Code & Environnement de développement principal pour le backend FastAPI, le frontend React/TypeScript et les scripts du pipeline ML. \\
 \hline
@@ -95,7 +95,7 @@ Les bibliothèques Python utilisées dans le projet sont organisées en quatre d
 \label{tab:bib_python}
 \begin{tabular}{|p{2.8cm}|p{3cm}|p{6.2cm}|}
 \hline
-\textbf{Domaine} & \textbf{Bibliothèque} & \textbf{Usage} \\
+Domaine & Bibliothèque & Usage \\
 \hline
 \multirow{6}{2.8cm}{Données \& Machine Learning} & pandas & Manipulation des DataFrames (extraits SAP, datasets de production) \\
 \cline{2-3}
@@ -135,15 +135,15 @@ Machine Learning & scikit-learn & Modèles supervisés/non supervisés (Régress
 \subsubsection{Interfaces et API}
 \label{subsubsec:interfaces_api}
 
-La plateforme IDP repose sur trois composantes interfacées~: un \textbf{backend REST FastAPI}, un \textbf{tableau de bord React/TypeScript} et une \textbf{restitution Power BI}.
+La plateforme IDP repose sur trois composantes interfacées~: un backend REST FastAPI, un tableau de bord React/TypeScript et une restitution Power BI.
 
-\textbf{Architecture du backend FastAPI.} L'application (\texttt{api/main.py}, intitulée \textit{``SAP P2P Risk Monitoring API''}, version 2.0.0) est structurée en couches~:
+Architecture du backend FastAPI. L'application (\texttt{api/main.py}, intitulée \textit{``SAP P2P Risk Monitoring API''}, version 2.0.0) est structurée en couches~:
 
 \begin{itemize}
-    \item \textbf{Couche \textit{routers}}~: handlers HTTP groupés par domaine fonctionnel (transactions, suppliers, risk, analytics, search, executive, alerts, supplier360, transaction360, analytics\_v2, chatbot), responsables de la validation des entrées et du formatage des réponses.
-    \item \textbf{Couche \textit{services}}~: logique métier encapsulée~--- \texttt{DataLoaderService} (chargement des données), \texttt{risk\_service} (scoring), \texttt{enterprise\_service} et \texttt{rag\_engine} (assistant IA).
-    \item \textbf{Couche \textit{auth}}~: authentification par token JWT (\texttt{jwt\_handler.py}, \texttt{password.py}, \texttt{dependencies.py}).
-    \item \textbf{Couche \textit{db}}~: connexion à la base SQLite (\texttt{auth.db}) via SQLAlchemy.
+    \item Couche \textit{routers}~: handlers HTTP groupés par domaine fonctionnel (transactions, suppliers, risk, analytics, search, executive, alerts, supplier360, transaction360, analytics\_v2, chatbot), responsables de la validation des entrées et du formatage des réponses.
+    \item Couche \textit{services}~: logique métier encapsulée~--- \texttt{DataLoaderService} (chargement des données), \texttt{risk\_service} (scoring), \texttt{enterprise\_service} et \texttt{rag\_engine} (assistant IA).
+    \item Couche \textit{auth}~: authentification par token JWT (\texttt{jwt\_handler.py}, \texttt{password.py}, \texttt{dependencies.py}).
+    \item Couche \textit{db}~: connexion à la base SQLite (\texttt{auth.db}) via SQLAlchemy.
 \end{itemize}
 
 Le Tableau~\ref{tab:api_endpoints} présente les principaux endpoints exposés par l'API, préfixés par \texttt{/api} (à l'exception du routeur d'authentification).
@@ -154,7 +154,7 @@ Le Tableau~\ref{tab:api_endpoints} présente les principaux endpoints exposés p
 \label{tab:api_endpoints}
 \begin{tabular}{|p{1.5cm}|p{5.5cm}|p{5.5cm}|}
 \hline
-\textbf{Méthode} & \textbf{Endpoint} & \textbf{Fonctionnalité} \\
+Méthode & Endpoint & Fonctionnalité \\
 \hline
 POST & \texttt{/auth/token} & Authentification~: génération d'un token JWT \\
 \hline
@@ -183,7 +183,7 @@ GET & \texttt{/healthz} & Vérification de l'état de santé de l'API (disponibi
 \end{tabular}
 \end{table}
 
-\textbf{Authentification JWT.} La sécurisation de l'API repose sur un mécanisme d'\textbf{authentification par token JWT} (\textit{JSON Web Token})~\cite{jwt_rfc7519}~:
+Authentification JWT. La sécurisation de l'API repose sur un mécanisme d'authentification par token JWT (\textit{JSON Web Token})~\cite{jwt_rfc7519}~:
 
 \begin{enumerate}
     \item L'utilisateur envoie ses identifiants (\texttt{username}, \texttt{password}) à l'endpoint \texttt{POST /auth/token}.
@@ -192,23 +192,23 @@ GET & \texttt{/healthz} & Vérification de l'état de santé de l'API (disponibi
     \item Les endpoints protégés utilisent une dépendance (\texttt{api/auth/dependencies.py}) pour vérifier la signature du token et extraire l'identité de l'utilisateur.
 \end{enumerate}
 
-\textbf{Chargement et mise en cache des données.} Le service \texttt{DataLoaderService} (\texttt{api/services/data\_loader.py}) charge les datasets de production (répertoire \texttt{src/data/products}) en mémoire sous forme de DataFrames Pandas au démarrage de l'application, et construit des index de recherche par identifiant (\texttt{transaction\_id}, \texttt{supplier\_id}) pour des accès rapides. Un thread de fond (\texttt{\_rag\_build\_thread}) construit en parallèle l'index ChromaDB de l'assistant IA.
+Chargement et mise en cache des données. Le service \texttt{DataLoaderService} (\texttt{api/services/data\_loader.py}) charge les datasets de production (répertoire \texttt{src/data/products}) en mémoire sous forme de DataFrames Pandas au démarrage de l'application, et construit des index de recherche par identifiant (\texttt{transaction\_id}, \texttt{supplier\_id}) pour des accès rapides. Un thread de fond (\texttt{\_rag\_build\_thread}) construit en parallèle l'index ChromaDB de l'assistant IA.
 
-\textbf{Frontend React.} Le tableau de bord (\texttt{frontend}, projet \textit{p2p-enterprise-frontend}) est développé avec \textbf{React 18}, \textbf{TypeScript} et \textbf{Vite}. La navigation entre pages est gérée par \texttt{react-router-dom}, les appels à l'API par \texttt{@tanstack/react-query} (mise en cache et gestion des états de chargement/erreur), et les graphiques par \texttt{recharts}. Une couche \texttt{apiClient}/\texttt{backendApi} centralise les requêtes vers le backend FastAPI.
+Frontend React. Le tableau de bord (\texttt{frontend}, projet \textit{p2p-enterprise-frontend}) est développé avec React 18, TypeScript et Vite. La navigation entre pages est gérée par \texttt{react-router-dom}, les appels à l'API par \texttt{@tanstack/react-query} (mise en cache et gestion des états de chargement/erreur), et les graphiques par \texttt{recharts}. Une couche \texttt{apiClient}/\texttt{backendApi} centralise les requêtes vers le backend FastAPI.
 
-\textbf{Restitution Power BI.} En complément du tableau de bord React, un rapport \textbf{Power BI} est intégré dans la plateforme via un \textit{iframe} (\texttt{reportEmbed}), accessible depuis la page dédiée du frontend (voir Section~\ref{subsec:interfaces_ch5}).
+Restitution Power BI. En complément du tableau de bord React, un rapport Power BI est intégré dans la plateforme via un \textit{iframe} (\texttt{reportEmbed}), accessible depuis la page dédiée du frontend (voir Section~\ref{subsec:interfaces_ch5}).
 
-\textbf{Flux global.} L'utilisateur s'authentifie depuis le frontend React, qui obtient un token JWT auprès de \texttt{/auth/token} et l'utilise pour interroger les endpoints \texttt{/api/*}. Le backend sert les données issues du \texttt{DataLoaderService} (scores de risque, profils 360°, agrégations) et, pour l'assistant IA, interroge ChromaDB puis l'API Groq. En parallèle, la page Power BI affiche un rapport externe embarqué, alimenté par les mêmes données de production.
+Flux global. L'utilisateur s'authentifie depuis le frontend React, qui obtient un token JWT auprès de \texttt{/auth/token} et l'utilise pour interroger les endpoints \texttt{/api/*}. Le backend sert les données issues du \texttt{DataLoaderService} (scores de risque, profils 360°, agrégations) et, pour l'assistant IA, interroge ChromaDB puis l'API Groq. En parallèle, la page Power BI affiche un rapport externe embarqué, alimenté par les mêmes données de production.
 
-L'API intègre par ailleurs une configuration \textbf{CORS} (\textit{Cross-Origin Resource Sharing}) permettant au frontend React, servi sur un port différent, d'effectuer des requêtes cross-origin en développement. En production, les origines autorisées seraient restreintes aux domaines de confiance.
+L'API intègre par ailleurs une configuration CORS (\textit{Cross-Origin Resource Sharing}) permettant au frontend React, servi sur un port différent, d'effectuer des requêtes cross-origin en développement. En production, les origines autorisées seraient restreintes aux domaines de confiance.
 
 \subsubsection{Communication et reporting}
 
 Deux outils assurent la communication et le reporting autour de la plateforme IDP~:
 
 \begin{itemize}
-    \item \textbf{Power BI Desktop}~: conception du rapport de restitution (KPIs, transactions, contrats, alertes) à partir des datasets de production issus du pipeline IDP (\texttt{transactions\_risk.csv}, \texttt{supplier\_risk.csv}, \texttt{Contracts.csv}), publié puis intégré dans la plateforme via \textit{Power BI Embed}.
-    \item \textbf{Power Automate}~: mobilisé en appui du reporting Power BI pour l'automatisation de flux d'alerte (notifications vers les équipes concernées en cas de transactions ou fournisseurs à risque élevé), dans la continuité de l'écosystème Microsoft déjà déployé chez FORVIA.
+    \item Power BI Desktop~: conception du rapport de restitution (KPIs, transactions, contrats, alertes) à partir des datasets de production issus du pipeline IDP (\texttt{transactions\_risk.csv}, \texttt{supplier\_risk.csv}, \texttt{Contracts.csv}), publié puis intégré dans la plateforme via \textit{Power BI Embed}.
+    \item Power Automate~: mobilisé en appui du reporting Power BI pour l'automatisation de flux d'alerte (notifications vers les équipes concernées en cas de transactions ou fournisseurs à risque élevé), dans la continuité de l'écosystème Microsoft déjà déployé chez FORVIA.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -238,10 +238,10 @@ Dès la connexion, la page \textit{Dashboard} (\texttt{DashboardPage.tsx}) offre
 
 \begin{itemize}
     \item des cartes de statistiques (\textit{StatCard})~: nombre total de transactions, nombre total de fournisseurs, score de risque moyen des transactions, score de risque moyen des fournisseurs, nombre de transactions critiques, nombre de fournisseurs critiques~;
-    \item un graphique de \textbf{distribution des risques} par niveau (LOW/MEDIUM/HIGH/CRITICAL)~;
-    \item un graphique de \textbf{classement des fournisseurs} par score de risque (top~10)~;
-    \item une répartition par \textbf{cluster} de fournisseurs~;
-    \item un résumé des \textbf{anomalies}~: taux d'anomalie transactionnelle, taux de transactions en retard, nombre de transactions avec anomalies, nombre de transactions à risque élevé~;
+    \item un graphique de distribution des risques par niveau (LOW/MEDIUM/HIGH/CRITICAL)~;
+    \item un graphique de classement des fournisseurs par score de risque (top~10)~;
+    \item une répartition par cluster de fournisseurs~;
+    \item un résumé des anomalies~: taux d'anomalie transactionnelle, taux de transactions en retard, nombre de transactions avec anomalies, nombre de transactions à risque élevé~;
     \item un encart \textit{Executive spotlight}~: fournisseur le plus à risque (nom, identifiant, niveau et score), exposition critique et concentration fournisseurs.
 \end{itemize}
 
@@ -249,30 +249,30 @@ Chaque section est rafraîchie au chargement de la page via les requêtes \textt
 
 \subsubsection{Transactions}
 
-La page \textit{Transactions} (\texttt{TransactionsPage.tsx}) et la vue de détail associée (\texttt{TransactionDetailPage.tsx}) constituent le centre d'investigation transactionnelle. Le tableau principal liste, de manière paginée, les transactions avec les colonnes~: identifiant de transaction, identifiant et nom du fournisseur, score de risque, niveau de risque, nombre de jours dans le système, écart de montant (\%) et date de création. Un clic sur une ligne ouvre la vue de détail \textit{Transaction 360}, qui présente le \textbf{profil de la transaction}, la \textbf{décomposition du score de risque} par composante, les \textbf{informations fournisseur} associées, une \textbf{explication textuelle} générée par le moteur de risque, ainsi que les \textbf{alertes corrélées}.
+La page \textit{Transactions} (\texttt{TransactionsPage.tsx}) et la vue de détail associée (\texttt{TransactionDetailPage.tsx}) constituent le centre d'investigation transactionnelle. Le tableau principal liste, de manière paginée, les transactions avec les colonnes~: identifiant de transaction, identifiant et nom du fournisseur, score de risque, niveau de risque, nombre de jours dans le système, écart de montant (\%) et date de création. Un clic sur une ligne ouvre la vue de détail \textit{Transaction 360}, qui présente le profil de la transaction, la décomposition du score de risque par composante, les informations fournisseur associées, une explication textuelle générée par le moteur de risque, ainsi que les alertes corrélées.
 
 La recherche et le filtrage s'effectuent par identifiant de fournisseur, niveau de risque (LOW/MEDIUM/HIGH/CRITICAL), score minimal/maximal, période (date de début/fin) et mot-clé, avec pagination des résultats. Cette interface permet aux analystes d'identifier et d'investiguer individuellement les transactions présentant un comportement anormal au sein du processus SAP P2P~--- dont les champs sources sont documentés dans le dictionnaire de données du projet (par exemple le numéro de commande d'achat \texttt{ebeln}, le code fournisseur \texttt{lifnr} et le montant \texttt{wrbtr})~--- en s'appuyant à la fois sur le score chiffré et sur son explication textuelle.
 
 \subsubsection{Fournisseurs}
 
-La page \textit{Suppliers} (\texttt{SuppliersPage.tsx}) et la vue de détail associée (\texttt{SupplierDetailPage.tsx}) constituent le centre d'intelligence fournisseur. Le tableau principal liste, de manière paginée, les fournisseurs avec les colonnes~: identifiant, nom, score de risque, niveau de risque, cluster, taux d'anomalie, fréquence de transaction et score de stabilité~; un encart \textit{Top risk suppliers} met en évidence les fournisseurs les plus à risque. Un clic sur un fournisseur ouvre la vue de détail \textit{Supplier 360}, qui présente son \textbf{profil}, ses \textbf{métriques comportementales} (fréquence de transaction, volatilité des montants, etc.), ses \textbf{métriques d'anomalie}, son appartenance à un \textbf{cluster} (\texttt{TRUSTED\_SUPPLIERS}, \texttt{STANDARD\_SUPPLIERS}, \texttt{MONITORED\_SUPPLIERS} ou \texttt{HIGH\_RISK\_SUPPLIERS}), une \textbf{explication textuelle} du risque, ainsi que ses \textbf{transactions récentes}.
+La page \textit{Suppliers} (\texttt{SuppliersPage.tsx}) et la vue de détail associée (\texttt{SupplierDetailPage.tsx}) constituent le centre d'intelligence fournisseur. Le tableau principal liste, de manière paginée, les fournisseurs avec les colonnes~: identifiant, nom, score de risque, niveau de risque, cluster, taux d'anomalie, fréquence de transaction et score de stabilité~; un encart \textit{Top risk suppliers} met en évidence les fournisseurs les plus à risque. Un clic sur un fournisseur ouvre la vue de détail \textit{Supplier 360}, qui présente son profil, ses métriques comportementales (fréquence de transaction, volatilité des montants, etc.), ses métriques d'anomalie, son appartenance à un cluster (\texttt{TRUSTED\_SUPPLIERS}, \texttt{STANDARD\_SUPPLIERS}, \texttt{MONITORED\_SUPPLIERS} ou \texttt{HIGH\_RISK\_SUPPLIERS}), une explication textuelle du risque, ainsi que ses transactions récentes.
 
-La recherche et le filtrage s'effectuent par identifiant de fournisseur, cluster, niveau de risque (LOW/MEDIUM/HIGH/CRITICAL) et score minimal/maximal. Cette interface permet aux équipes achats/finance d'identifier les fournisseurs nécessitant une attention particulière (cluster \texttt{HIGH\_RISK\_SUPPLIERS}, niveau \texttt{CRITICAL}) et de comprendre, via les métriques comportementales et l'explication textuelle, les facteurs à l'origine de leur niveau de risque. À ce stade, le score affiché et son explication reposent sur le moteur de scoring déterministe décrit au Chapitre~4~; une explicabilité locale par \textbf{SHAP} a été identifiée comme amélioration future possible (voir Conclusion générale) mais n'est pas implémentée dans la version actuelle.
+La recherche et le filtrage s'effectuent par identifiant de fournisseur, cluster, niveau de risque (LOW/MEDIUM/HIGH/CRITICAL) et score minimal/maximal. Cette interface permet aux équipes achats/finance d'identifier les fournisseurs nécessitant une attention particulière (cluster \texttt{HIGH\_RISK\_SUPPLIERS}, niveau \texttt{CRITICAL}) et de comprendre, via les métriques comportementales et l'explication textuelle, les facteurs à l'origine de leur niveau de risque. À ce stade, le score affiché et son explication reposent sur le moteur de scoring déterministe décrit au Chapitre~4~; une explicabilité locale par SHAP a été identifiée comme amélioration future possible (voir Conclusion générale) mais n'est pas implémentée dans la version actuelle.
 
 \subsubsection{Assistant IA conversationnel -- IDP Copilot}
 
-La page \textit{Chatbot} (\texttt{ChatbotPage.tsx}) expose l'assistant IA conversationnel \textbf{IDP Copilot}, implémenté selon l'architecture RAG (\textit{Retrieval-Augmented Generation}) décrite au Chapitre~2. Le traitement d'une requête suit le flux suivant~:
+La page \textit{Chatbot} (\texttt{ChatbotPage.tsx}) expose l'assistant IA conversationnel IDP Copilot, implémenté selon l'architecture RAG (\textit{Retrieval-Augmented Generation}) décrite au Chapitre~2. Le traitement d'une requête suit le flux suivant~:
 
 \begin{enumerate}
-    \item \textbf{Requête utilisateur}~: l'analyste pose une question en langage naturel depuis la page \textit{Chatbot}.
-    \item \textbf{Encodage sémantique}~: la requête est encodée par le modèle \texttt{all-MiniLM-L6-v2} (\textit{sentence-transformers}).
-    \item \textbf{Récupération contextuelle}~: ChromaDB recherche les documents les plus similaires dans la collection persistante \texttt{p2p\_copilot\_v2} (similarité cosinus), indexant fournisseurs, transactions et contrats (\texttt{Contracts.csv}).
-    \item \textbf{Construction du prompt}~: les métadonnées récupérées sont assemblées en un contexte structuré.
-    \item \textbf{Génération de la réponse}~: le contexte est transmis à l'\textbf{API Groq} (modèle \texttt{llama-3.3-70b-versatile}, \texttt{temperature=0.0}, \texttt{max\_tokens=900}) qui génère la réponse.
-    \item \textbf{Fallback déterministe}~: en l'absence de clé \texttt{GROQ\_API\_KEY} ou en cas d'erreur réseau, une réponse structurée est construite directement depuis les métadonnées récupérées, garantissant la disponibilité du service.
+    \item Requête utilisateur~: l'analyste pose une question en langage naturel depuis la page \textit{Chatbot}.
+    \item Encodage sémantique~: la requête est encodée par le modèle \texttt{all-MiniLM-L6-v2} (\textit{sentence-transformers}).
+    \item Récupération contextuelle~: ChromaDB recherche les documents les plus similaires dans la collection persistante \texttt{p2p\_copilot\_v2} (similarité cosinus), indexant fournisseurs, transactions et contrats (\texttt{Contracts.csv}).
+    \item Construction du prompt~: les métadonnées récupérées sont assemblées en un contexte structuré.
+    \item Génération de la réponse~: le contexte est transmis à l'API Groq (modèle \texttt{llama-3.3-70b-versatile}, \texttt{temperature=0.0}, \texttt{max\_tokens=900}) qui génère la réponse.
+    \item Fallback déterministe~: en l'absence de clé \texttt{GROQ\_API\_KEY} ou en cas d'erreur réseau, une réponse structurée est construite directement depuis les métadonnées récupérées, garantissant la disponibilité du service.
 \end{enumerate}
 
-\textbf{Choix du moteur de génération~: d'Ollama vers l'API Groq.} Lors des premières itérations, le moteur de génération retenu était \textbf{Ollama}, exécuté localement (\texttt{http://127.0.0.1:11434}) avec le modèle léger \texttt{llama3.2:1b}. Cette solution fonctionnait hors-ligne mais présentait des limites en conditions réelles, ce qui a conduit à la remplacer par l'\textbf{API Groq} (modèle \texttt{llama-3.3-70b-versatile}). Le Tableau~\ref{tab:ollama_vs_groq} synthétise cette comparaison.
+Choix du moteur de génération~: d'Ollama vers l'API Groq. Lors des premières itérations, le moteur de génération retenu était Ollama, exécuté localement (\texttt{http://127.0.0.1:11434}) avec le modèle léger \texttt{llama3.2:1b}. Cette solution fonctionnait hors-ligne mais présentait des limites en conditions réelles, ce qui a conduit à la remplacer par l'API Groq (modèle \texttt{llama-3.3-70b-versatile}). Le Tableau~\ref{tab:ollama_vs_groq} synthétise cette comparaison.
 
 \begin{table}[H]
 \centering
@@ -280,7 +280,7 @@ La page \textit{Chatbot} (\texttt{ChatbotPage.tsx}) expose l'assistant IA conver
 \label{tab:ollama_vs_groq}
 \begin{tabular}{|p{3cm}|p{5.3cm}|p{5.3cm}|}
 \hline
-\textbf{Critère} & \textbf{Ollama (local, \texttt{llama3.2:1b})} & \textbf{API Groq (\texttt{llama-3.3-70b-versatile})} \\
+Critère & Ollama (local, \texttt{llama3.2:1b}) & API Groq (\texttt{llama-3.3-70b-versatile}) \\
 \hline
 Hébergement & Local, nécessite un serveur Ollama actif sur la machine hôte & Cloud, accessible via une simple requête REST avec une clé \texttt{GROQ\_API\_KEY} \\
 \hline
@@ -303,51 +303,51 @@ La page \textit{Chatbot} propose une interface de conversation avec bulles de di
 
 \subsubsection{Analytics}
 
-La page \textit{Analytics} (\texttt{AnalyticsPage.tsx}) offre une vue dédiée à l'analyse globale des distributions de risque, complémentaire au dashboard principal. Elle regroupe un graphique de \textbf{distribution des risques} (LOW/MEDIUM/HIGH/CRITICAL), un graphique de \textbf{classement des fournisseurs} par score de risque (top~10), un graphique de \textbf{distribution par cluster}, ainsi qu'un bloc \textbf{anomalies}~: nombre de transactions avec anomalies, taux d'anomalie, nombre et taux de transactions en retard. Ces graphiques sont actualisés via les mêmes endpoints d'analytique que le dashboard principal. Cette page centralise les indicateurs de pilotage utilisés pour le reporting périodique (revues de risque, comités achats), en offrant une vue agrégée indépendante de l'exploration transaction par transaction.
+La page \textit{Analytics} (\texttt{AnalyticsPage.tsx}) offre une vue dédiée à l'analyse globale des distributions de risque, complémentaire au dashboard principal. Elle regroupe un graphique de distribution des risques (LOW/MEDIUM/HIGH/CRITICAL), un graphique de classement des fournisseurs par score de risque (top~10), un graphique de distribution par cluster, ainsi qu'un bloc anomalies~: nombre de transactions avec anomalies, taux d'anomalie, nombre et taux de transactions en retard. Ces graphiques sont actualisés via les mêmes endpoints d'analytique que le dashboard principal. Cette page centralise les indicateurs de pilotage utilisés pour le reporting périodique (revues de risque, comités achats), en offrant une vue agrégée indépendante de l'exploration transaction par transaction.
 
 \subsubsection{Suivi des contrats (Power BI)}
 
-La page \textit{Power BI} (\texttt{PowerBIPage.tsx}), intitulée \textbf{``Contract Monitoring Dashboard''}, intègre dans la plateforme un rapport \textbf{Power BI} portant sur le suivi des contrats, la performance fournisseur et les KPIs achats. Le rapport embarqué (via \textit{Power BI Embed}, \texttt{reportEmbed}) s'appuie sur les datasets de production du pipeline IDP (\texttt{transactions\_risk.csv}, \texttt{supplier\_risk.csv}, \texttt{Contracts.csv}) et regroupe, sous forme de pages de rapport~:
+La page \textit{Power BI} (\texttt{PowerBIPage.tsx}), intitulée ``Contract Monitoring Dashboard'', intègre dans la plateforme un rapport Power BI portant sur le suivi des contrats, la performance fournisseur et les KPIs achats. Le rapport embarqué (via \textit{Power BI Embed}, \texttt{reportEmbed}) s'appuie sur les datasets de production du pipeline IDP (\texttt{transactions\_risk.csv}, \texttt{supplier\_risk.csv}, \texttt{Contracts.csv}) et regroupe, sous forme de pages de rapport~:
 
 \begin{itemize}
-    \item des \textbf{indicateurs clés de performance}~: volumes traités, répartition par niveau de risque, montants engagés, nombre de fournisseurs actifs, évolution temporelle~;
-    \item des \textbf{tables détaillées de transactions et de contrats}~: commandes, accords-cadres, conditions de paiement, avec filtrage et tri~;
-    \item une vue \textbf{alertes}~: mismatches GR/IR, factures en retard, fournisseurs à risque élevé.
+    \item des indicateurs clés de performance~: volumes traités, répartition par niveau de risque, montants engagés, nombre de fournisseurs actifs, évolution temporelle~;
+    \item des tables détaillées de transactions et de contrats~: commandes, accords-cadres, conditions de paiement, avec filtrage et tri~;
+    \item une vue alertes~: mismatches GR/IR, factures en retard, fournisseurs à risque élevé.
 \end{itemize}
 
-La page affiche en outre un indicateur d'état du chargement du rapport (\textit{Loading}, \textit{Report loaded}, \textit{Load error}) et un bouton \textit{Open in Power BI} ouvrant le rapport directement dans Power BI en cas d'indisponibilité de l'\textit{iframe}, permettant la navigation (filtrage, changement de page de rapport) au sein du rapport embarqué. Cette interface assure la continuité avec les outils de reporting déjà utilisés par les équipes métier de FORVIA~: alors que les pages précédentes offrent une exploration interactive orientée profils techniques, le rapport Power BI s'adresse en priorité aux utilisateurs métier déjà familiarisés avec cet outil, en particulier pour le suivi contractuel et fournisseur. Couplée à \textbf{Power Automate} (Section~\ref{subsubsec:interfaces_api}), cette restitution permet la diffusion automatisée d'alertes vers les équipes concernées.
+La page affiche en outre un indicateur d'état du chargement du rapport (\textit{Loading}, \textit{Report loaded}, \textit{Load error}) et un bouton \textit{Open in Power BI} ouvrant le rapport directement dans Power BI en cas d'indisponibilité de l'\textit{iframe}, permettant la navigation (filtrage, changement de page de rapport) au sein du rapport embarqué. Cette interface assure la continuité avec les outils de reporting déjà utilisés par les équipes métier de FORVIA~: alors que les pages précédentes offrent une exploration interactive orientée profils techniques, le rapport Power BI s'adresse en priorité aux utilisateurs métier déjà familiarisés avec cet outil, en particulier pour le suivi contractuel et fournisseur. Couplée à Power Automate (Section~\ref{subsubsec:interfaces_api}), cette restitution permet la diffusion automatisée d'alertes vers les équipes concernées.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Déploiement prévu de l'application sur Microsoft Azure}
 \label{subsec:azure_ch5}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-La plateforme IDP, dans son état actuel, est un \textbf{prototype de haute fidélité}~: l'API FastAPI est exécutée localement (\texttt{uvicorn}) et le frontend React est servi par le serveur de développement Vite. Dans la perspective de son industrialisation, \textbf{Microsoft Azure est envisagé comme environnement de production cible}. Les sous-sections suivantes présentent les axes ayant guidé cette orientation~; il est important de souligner qu'\textbf{aucun déploiement Azure n'a été réalisé à ce stade}~--- il s'agit d'une orientation prévue pour une phase ultérieure du projet.
+La plateforme IDP, dans son état actuel, est un prototype de haute fidélité~: l'API FastAPI est exécutée localement (\texttt{uvicorn}) et le frontend React est servi par le serveur de développement Vite. Dans la perspective de son industrialisation, Microsoft Azure est envisagé comme environnement de production cible. Les sous-sections suivantes présentent les axes ayant guidé cette orientation~; il est important de souligner qu'aucun déploiement Azure n'a été réalisé à ce stade~--- il s'agit d'une orientation prévue pour une phase ultérieure du projet.
 
 \subsubsection{Simplicité de mise en \oe{}uvre}
 
-La première étape vers ce déploiement consisterait à \textbf{conteneuriser} les composants de la plateforme avec Docker~:
+La première étape vers ce déploiement consisterait à conteneuriser les composants de la plateforme avec Docker~:
 
 \begin{itemize}
-    \item \textbf{Image backend}~: image Python embarquant FastAPI, Uvicorn, Pandas, Scikit-learn, ChromaDB et sentence-transformers, démarrant le \texttt{DataLoaderService} puis Uvicorn.
-    \item \textbf{Image frontend}~: image Node.js pour la construction du frontend React (Vite), servie ensuite par une image légère (Nginx).
+    \item Image backend~: image Python embarquant FastAPI, Uvicorn, Pandas, Scikit-learn, ChromaDB et sentence-transformers, démarrant le \texttt{DataLoaderService} puis Uvicorn.
+    \item Image frontend~: image Node.js pour la construction du frontend React (Vite), servie ensuite par une image légère (Nginx).
 \end{itemize}
 
-Ces images Docker pourraient ensuite être publiées sur un \textbf{Azure Container Registry} et déployées sur \textbf{Azure App Service for Containers}, ce qui simplifierait la mise en production~: Azure App Service prendrait en charge le déploiement, le redémarrage et la mise à jour des conteneurs, sans nécessiter la gestion d'une infrastructure serveur dédiée. Un pipeline CI/CD (par exemple GitHub Actions) permettrait d'automatiser la construction des images et leur publication vers Azure Container Registry à chaque évolution du code.
+Ces images Docker pourraient ensuite être publiées sur un Azure Container Registry et déployées sur Azure App Service for Containers, ce qui simplifierait la mise en production~: Azure App Service prendrait en charge le déploiement, le redémarrage et la mise à jour des conteneurs, sans nécessiter la gestion d'une infrastructure serveur dédiée. Un pipeline CI/CD (par exemple GitHub Actions) permettrait d'automatiser la construction des images et leur publication vers Azure Container Registry à chaque évolution du code.
 
 \subsubsection{Fiabilité et disponibilité}
 
-Azure App Service offrirait un \textbf{niveau de disponibilité contractuel (SLA)} pour l'hébergement de l'API et du frontend. L'API expose déjà un endpoint \texttt{/healthz}, qui vérifie la disponibilité du \texttt{DataLoaderService}~: ce point de contrôle pourrait être utilisé par Azure App Service pour la \textbf{surveillance automatique de l'état du service} et le redémarrage en cas de défaillance. La répartition sur plusieurs zones de disponibilité Azure permettrait en outre de réduire le risque d'interruption de service.
+Azure App Service offrirait un niveau de disponibilité contractuel (SLA) pour l'hébergement de l'API et du frontend. L'API expose déjà un endpoint \texttt{/healthz}, qui vérifie la disponibilité du \texttt{DataLoaderService}~: ce point de contrôle pourrait être utilisé par Azure App Service pour la surveillance automatique de l'état du service et le redémarrage en cas de défaillance. La répartition sur plusieurs zones de disponibilité Azure permettrait en outre de réduire le risque d'interruption de service.
 
 \subsubsection{Sécurité renforcée}
 
 Le déploiement sur Azure permettrait de renforcer la sécurité de la plateforme actuelle~:
 
 \begin{itemize}
-    \item \textbf{Azure Key Vault} pourrait être utilisé pour stocker de manière sécurisée les secrets actuellement gérés via variables d'environnement (clé \texttt{GROQ\_API\_KEY}, clé de signature des tokens JWT).
-    \item Azure App Service fournirait nativement le \textbf{chiffrement HTTPS} des échanges entre le frontend et l'API.
-    \item La configuration \textbf{CORS}, actuellement ouverte (\texttt{allow\_origins=["*"]}) pour faciliter le développement local, serait restreinte aux domaines de confiance de la plateforme déployée.
-    \item L'authentification JWT existante pourrait, à terme, être complétée par une intégration avec \textbf{Microsoft Entra ID} (Azure AD), cohérente avec l'écosystème Microsoft déjà utilisé par FORVIA (Power BI, Power Automate, Teams).
+    \item Azure Key Vault pourrait être utilisé pour stocker de manière sécurisée les secrets actuellement gérés via variables d'environnement (clé \texttt{GROQ\_API\_KEY}, clé de signature des tokens JWT).
+    \item Azure App Service fournirait nativement le chiffrement HTTPS des échanges entre le frontend et l'API.
+    \item La configuration CORS, actuellement ouverte (\texttt{allow\_origins=["*"]}) pour faciliter le développement local, serait restreinte aux domaines de confiance de la plateforme déployée.
+    \item L'authentification JWT existante pourrait, à terme, être complétée par une intégration avec Microsoft Entra ID (Azure AD), cohérente avec l'écosystème Microsoft déjà utilisé par FORVIA (Power BI, Power Automate, Teams).
 \end{itemize}
 
 \subsubsection{Adaptabilité des ressources}
@@ -355,15 +355,15 @@ Le déploiement sur Azure permettrait de renforcer la sécurité de la plateform
 L'architecture actuelle repose sur des données chargées en mémoire (CSV) et une base SQLite pour l'authentification, adaptée au contexte de prototypage. Un déploiement Azure offrirait des chemins de migration adaptés à la montée en charge~:
 
 \begin{itemize}
-    \item Migration de SQLite vers \textbf{Azure Database for PostgreSQL}, pour la persistance des scores et des métadonnées utilisateurs.
-    \item Utilisation d'\textbf{Azure Cache for Redis} pour mettre en cache les agrégations fréquemment consultées (distributions de risque, classements de fournisseurs), actuellement recalculées par le \texttt{DataLoaderService}.
-    \item \textbf{Autoscaling} d'Azure App Service (ou migration vers \textbf{Azure Kubernetes Service} pour des besoins plus importants), permettant d'adapter dynamiquement le nombre d'instances de l'API à la charge.
-    \item Pour une détection en quasi-temps réel, un pipeline de streaming basé sur \textbf{Azure Event Hubs} pourrait permettre de scorer les transactions SAP au fil de leur enregistrement.
+    \item Migration de SQLite vers Azure Database for PostgreSQL, pour la persistance des scores et des métadonnées utilisateurs.
+    \item Utilisation d'Azure Cache for Redis pour mettre en cache les agrégations fréquemment consultées (distributions de risque, classements de fournisseurs), actuellement recalculées par le \texttt{DataLoaderService}.
+    \item Autoscaling d'Azure App Service (ou migration vers Azure Kubernetes Service pour des besoins plus importants), permettant d'adapter dynamiquement le nombre d'instances de l'API à la charge.
+    \item Pour une détection en quasi-temps réel, un pipeline de streaming basé sur Azure Event Hubs pourrait permettre de scorer les transactions SAP au fil de leur enregistrement.
 \end{itemize}
 
 \subsubsection{Contrôle des coûts}
 
-Le modèle de facturation \textbf{à la consommation} (\textit{pay-as-you-go}) d'Azure constituerait un avantage par rapport à une infrastructure serveur dédiée à coût fixe, en particulier pour une plateforme dont la charge varie selon les périodes (analyses ponctuelles, revues périodiques). \textbf{Azure Cost Management + Budgets} permettrait de suivre et de plafonner les dépenses liées à l'hébergement de l'API, du frontend et, le cas échéant, de la base de données. Des options de mise à l'échelle vers zéro (\textit{scale-to-zero}), disponibles sur certains services Azure (par exemple Azure Container Apps), permettraient de limiter les coûts en dehors des périodes d'utilisation.
+Le modèle de facturation à la consommation (\textit{pay-as-you-go}) d'Azure constituerait un avantage par rapport à une infrastructure serveur dédiée à coût fixe, en particulier pour une plateforme dont la charge varie selon les périodes (analyses ponctuelles, revues périodiques). Azure Cost Management + Budgets permettrait de suivre et de plafonner les dépenses liées à l'hébergement de l'API, du frontend et, le cas échéant, de la base de données. Des options de mise à l'échelle vers zéro (\textit{scale-to-zero}), disponibles sur certains services Azure (par exemple Azure Container Apps), permettraient de limiter les coûts en dehors des périodes d'utilisation.
 
 \subsubsection{Justification du choix d'Azure}
 
@@ -375,7 +375,7 @@ Le Tableau~\ref{tab:comparaison_hebergement} compare, sur quelques critères per
 \label{tab:comparaison_hebergement}
 \begin{tabular}{|p{3.2cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|p{2.6cm}|}
 \hline
-\textbf{Critère} & \textbf{Poste local (état actuel)} & \textbf{Serveur on-premise FORVIA} & \textbf{Microsoft Azure} & \textbf{Fournisseurs cloud alternatifs (AWS, GCP)} \\
+Critère & Poste local (état actuel) & Serveur on-premise FORVIA & Microsoft Azure & Fournisseurs cloud alternatifs (AWS, GCP) \\
 \hline
 Coût initial & Nul (poste de développement) & Élevé (matériel dédié) & Faible, à la consommation & Faible, à la consommation \\
 \hline
@@ -390,13 +390,13 @@ Adaptabilité (montée en charge) & Aucune & Limitée, dimensionnement statique 
 \end{tabular}
 \end{table}
 
-\textbf{Pourquoi un déploiement ``prévu'' et non réalisé.} La plateforme IDP est, à ce stade, un prototype validé sur les données réelles du processus SAP P2P de FORVIA (Chapitres~3 et~4), développé et exécuté en environnement local. Le passage à un environnement de production~--- quel qu'il soit~--- relève d'une décision d'industrialisation qui dépasse le cadre du projet de fin d'études et nécessiterait une validation par la gouvernance IT de FORVIA (choix d'hébergement, conformité, budget). Microsoft Azure est néanmoins identifié comme la solution la plus adaptée pour cette phase future, notamment en raison de sa \textbf{cohérence avec l'écosystème Microsoft déjà utilisé} par FORVIA pour la restitution (Power BI) et l'automatisation des alertes (Power Automate), et de la possibilité de \textbf{conteneuriser directement} les composants existants (FastAPI, React) sans réécriture majeure.
+Pourquoi un déploiement ``prévu'' et non réalisé. La plateforme IDP est, à ce stade, un prototype validé sur les données réelles du processus SAP P2P de FORVIA (Chapitres~3 et~4), développé et exécuté en environnement local. Le passage à un environnement de production~--- quel qu'il soit~--- relève d'une décision d'industrialisation qui dépasse le cadre du projet de fin d'études et nécessiterait une validation par la gouvernance IT de FORVIA (choix d'hébergement, conformité, budget). Microsoft Azure est néanmoins identifié comme la solution la plus adaptée pour cette phase future, notamment en raison de sa cohérence avec l'écosystème Microsoft déjà utilisé par FORVIA pour la restitution (Power BI) et l'automatisation des alertes (Power Automate), et de la possibilité de conteneuriser directement les composants existants (FastAPI, React) sans réécriture majeure.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 \label{sec:conclusion_ch5}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Ce chapitre a présenté l'environnement de travail mobilisé pour développer la plateforme IDP (langages, logiciels, bibliothèques Python et outils de communication), puis chacune des interfaces de la plateforme~: authentification, dashboard principal, exploration des transactions et des fournisseurs, assistant IA conversationnel IDP Copilot, module Analytics et restitution Power BI dédiée au suivi des contrats. Il a enfin présenté le \textbf{déploiement prévu de la plateforme sur Microsoft Azure}, en détaillant les axes de simplicité de mise en \oe{}uvre, de fiabilité, de sécurité, d'adaptabilité et de contrôle des coûts qui justifient cette orientation, tout en soulignant son caractère prospectif.
+Ce chapitre a présenté l'environnement de travail mobilisé pour développer la plateforme IDP (langages, logiciels, bibliothèques Python et outils de communication), puis chacune des interfaces de la plateforme~: authentification, dashboard principal, exploration des transactions et des fournisseurs, assistant IA conversationnel IDP Copilot, module Analytics et restitution Power BI dédiée au suivi des contrats. Il a enfin présenté le déploiement prévu de la plateforme sur Microsoft Azure, en détaillant les axes de simplicité de mise en \oe{}uvre, de fiabilité, de sécurité, d'adaptabilité et de contrôle des coûts qui justifient cette orientation, tout en soulignant son caractère prospectif.
 
 La plateforme IDP, dans son état actuel de prototype haute fidélité, valide la faisabilité technique et la pertinence métier de l'approche développée tout au long de ce projet. La conclusion générale qui suit revient sur l'ensemble des apports du projet, ses limites et les perspectives d'évolution, parmi lesquelles figure ce déploiement vers un environnement de production.

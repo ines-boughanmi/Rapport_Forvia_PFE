@@ -1,134 +1,133 @@
 \babel@toc {french}{}\relax 
-\contentsline {chapter}{Notations et Abréviations}{ix}{chapter*.5}%
-\contentsline {chapter}{Introduction générale}{1}{chapter*.6}%
-\contentsline {starchapter}{Introduction générale}{1}{chapter*.6}%
-\contentsline {chapter}{\numberline {1}Cadre du projet}{5}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Introduction}{5}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Présentation de l'établissement d'accueil}{5}{section.1.2}%
-\contentsline {subsection}{\numberline {1.2.1}Présentation de Forvia}{5}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2}Les activités de Forvia}{6}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3}Présentation de FIT}{7}{subsection.1.2.3}%
-\contentsline {section}{\numberline {1.3}Présentation du projet}{7}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Contexte et étude de l'existant}{8}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Problématique}{9}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3}Solution proposée}{9}{subsection.1.3.3}%
-\contentsline {section}{\numberline {1.4}Méthodologie adoptée}{11}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Méthodologies envisagées}{11}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Méthodologie retenue : CRISP-DM}{12}{subsection.1.4.2}%
-\contentsline {subsection}{\numberline {1.4.3}Justification du choix de CRISP-DM}{13}{subsection.1.4.3}%
-\contentsline {section}{\numberline {1.5}Planification du projet}{15}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1}Principales phases du projet}{15}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Diagramme de Gantt}{17}{subsection.1.5.2}%
-\contentsline {section}{\numberline {1.6}Conclusion}{18}{section.1.6}%
-\contentsline {chapter}{\numberline {2}État de l'art}{19}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Introduction}{19}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Concepts et technologies utilisées}{19}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Le processus Procure-to-Pay et SAP}{19}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Machine Learning pour la détection d'anomalies financières}{20}{subsection.2.2.2}%
-\contentsline {subsubsection}{Approches supervisées}{20}{section*.7}%
-\contentsline {subsubsection}{Approches non supervisées}{20}{section*.8}%
-\contentsline {subsubsection}{Gestion du déséquilibre de classes}{21}{section*.9}%
-\contentsline {subsection}{\numberline {2.2.3}RAG : Retrieval-Augmented Generation}{21}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {2.2.4}Technologies de développement web}{22}{subsection.2.2.4}%
-\contentsline {subsubsection}{FastAPI}{22}{section*.10}%
-\contentsline {subsubsection}{React et TypeScript}{22}{section*.11}%
-\contentsline {subsubsection}{ChromaDB et sentence-transformers}{22}{section*.12}%
-\contentsline {section}{\numberline {2.3}Comparaison avec des solutions existantes}{22}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Analyse des solutions similaires}{22}{subsection.2.3.1}%
-\contentsline {subsubsection}{Solutions ERP natives (SAP Audit Management, SAP Analytics Cloud)}{22}{section*.13}%
-\contentsline {subsubsection}{Plateformes analytiques commerciales (Power BI, Tableau)}{23}{section*.14}%
-\contentsline {subsubsection}{Solutions spécialisées P2P (Medius, Basware, Tipalti)}{23}{section*.15}%
-\contentsline {subsubsection}{Approches académiques}{23}{section*.16}%
-\contentsline {subsection}{\numberline {2.3.2}Forces et faiblesses des solutions existantes}{23}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Positionnement de la solution IDP}{24}{subsection.2.3.3}%
-\contentsline {section}{\numberline {2.4}Conclusion}{25}{section.2.4}%
-\contentsline {chapter}{\numberline {3}Compréhension et préparation des données}{27}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Introduction}{27}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Acquisition des données}{27}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Source des données}{27}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Format et structure des données}{28}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Volume et dimensions des données}{28}{subsection.3.2.3}%
-\contentsline {section}{\numberline {3.3}Compréhension des données}{29}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Exploration des variables}{29}{subsection.3.3.1}%
-\contentsline {subsubsection}{Variables d'identification}{29}{section*.17}%
-\contentsline {subsubsection}{Variables financières}{29}{section*.18}%
-\contentsline {subsubsection}{Variables temporelles}{30}{section*.19}%
-\contentsline {subsubsection}{Variables catégorielles}{30}{section*.20}%
-\contentsline {subsubsection}{Statistiques descriptives clés}{31}{section*.21}%
-\contentsline {subsection}{\numberline {3.3.2}Analyse des relations entre variables}{31}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Détection des problèmes potentiels}{36}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Prétraitement et ingénierie des features}{39}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Nettoyage des données}{39}{subsection.3.4.1}%
-\contentsline {subsubsection}{Agrégation par poste de commande}{39}{section*.22}%
-\contentsline {subsubsection}{Gestion des valeurs manquantes}{39}{section*.23}%
-\contentsline {subsubsection}{Traitement des valeurs aberrantes}{39}{section*.24}%
-\contentsline {subsection}{\numberline {3.4.2}Ingénierie des features}{39}{subsection.3.4.2}%
-\contentsline {subsubsection}{Features financières}{40}{section*.25}%
-\contentsline {subsubsection}{Features temporelles}{40}{section*.26}%
-\contentsline {subsubsection}{Features fournisseur}{40}{section*.27}%
-\contentsline {subsubsection}{Features opérationnelles}{41}{section*.28}%
-\contentsline {subsubsection}{Encodage des variables catégorielles}{41}{section*.29}%
-\contentsline {subsection}{\numberline {3.4.3}Génération des labels proxy}{41}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Normalisation et mise à l'échelle}{41}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Gestion du déséquilibre de classes}{42}{subsection.3.4.5}%
-\contentsline {section}{\numberline {3.5}Stockage et gestion des données}{43}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Organisation des fichiers de données}{43}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Datasets de production}{43}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Persistance des artefacts ML}{44}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Conclusion}{44}{section.3.6}%
-\contentsline {chapter}{\numberline {4}Modélisation et entraînement}{47}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Introduction}{47}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Sélection et justification des modèles}{47}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Architecture multi-modèles}{47}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Modèles supervisés}{48}{subsection.4.2.2}%
-\contentsline {subsubsection}{Régression Logistique}{48}{section*.30}%
-\contentsline {subsubsection}{Random Forest}{48}{section*.31}%
-\contentsline {subsubsection}{XGBoost}{48}{section*.32}%
-\contentsline {subsubsection}{LightGBM}{49}{section*.33}%
-\contentsline {subsection}{\numberline {4.2.3}Modèles non supervisés}{49}{subsection.4.2.3}%
-\contentsline {subsubsection}{Isolation Forest}{49}{section*.34}%
-\contentsline {subsubsection}{K-Means}{49}{section*.35}%
-\contentsline {section}{\numberline {4.3}Techniques d'entraînement et optimisation}{50}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Pipeline d'entraînement}{50}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Validation croisée}{50}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Paramètres des modèles}{50}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Évaluation des modèles}{51}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Métriques pour les modèles supervisés}{51}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Comparaison des performances des modèles supervisés}{51}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Métriques pour l'Isolation Forest}{55}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}Métriques pour le K-Means}{55}{subsection.4.4.4}%
-\contentsline {subsection}{\numberline {4.4.5}Importance des features}{57}{subsection.4.4.5}%
-\contentsline {section}{\numberline {4.5}Moteur de scoring de risque composite}{58}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Architecture du moteur de scoring}{58}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Formule de scoring composite}{59}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Rôle effectif de chaque modèle dans le pipeline}{60}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Explicabilité des scores}{61}{subsection.4.5.4}%
-\contentsline {section}{\numberline {4.6}Conclusion}{62}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Déploiement et application web}{63}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introduction}{63}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Environnement de travail}{63}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Environnement matériel}{63}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Environnement logiciel}{64}{subsection.5.2.2}%
-\contentsline {subsubsection}{Langages de programmation}{64}{section*.36}%
-\contentsline {subsubsection}{Logiciels et éditeurs}{64}{section*.37}%
-\contentsline {subsubsection}{Bibliothèques Python}{65}{section*.38}%
-\contentsline {subsubsection}{Interfaces et API}{66}{section*.39}%
-\contentsline {subsubsection}{Communication et reporting}{69}{section*.40}%
-\contentsline {section}{\numberline {5.3}Présentation de la plateforme}{70}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Interfaces de la plateforme}{70}{subsection.5.3.1}%
-\contentsline {subsubsection}{Authentification}{70}{section*.41}%
-\contentsline {subsubsection}{Dashboard principal}{70}{section*.42}%
-\contentsline {subsubsection}{Transactions}{71}{section*.43}%
-\contentsline {subsubsection}{Fournisseurs}{71}{section*.44}%
-\contentsline {subsubsection}{Assistant IA conversationnel -- IDP Copilot}{72}{section*.45}%
-\contentsline {subsubsection}{Analytics}{74}{section*.46}%
-\contentsline {subsubsection}{Suivi des contrats (Power BI)}{74}{section*.47}%
-\contentsline {subsection}{\numberline {5.3.2}Déploiement prévu de l'application sur Microsoft Azure}{74}{subsection.5.3.2}%
-\contentsline {subsubsection}{Simplicité de mise en \oe {}uvre}{75}{section*.48}%
-\contentsline {subsubsection}{Fiabilité et disponibilité}{75}{section*.49}%
-\contentsline {subsubsection}{Sécurité renforcée}{75}{section*.50}%
-\contentsline {subsubsection}{Adaptabilité des ressources}{76}{section*.51}%
-\contentsline {subsubsection}{Contrôle des coûts}{76}{section*.52}%
-\contentsline {subsubsection}{Justification du choix d'Azure}{76}{section*.53}%
-\contentsline {section}{\numberline {5.4}Conclusion}{78}{section.5.4}%
-\contentsline {chapter}{Conclusion et perspectives}{79}{chapter*.54}%
+\contentsline {chapter}{Notations et Abréviations}{ix}{chapter*.4}%
+\contentsline {starchapter}{Introduction générale}{1}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Cadre du projet}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Présentation de l'établissement d'accueil}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Présentation de Forvia}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Les activités de Forvia}{4}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Présentation de FIT}{5}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Présentation du projet}{5}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Contexte du projet}{5}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Étude de l'existant}{6}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Critique de l'existant}{7}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Solution proposée}{7}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Méthodologie de travail}{8}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Méthodologies de travail}{8}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Méthodologie retenue}{12}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Planification du projet}{13}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Diagramme de Gantt}{13}{subsection.1.5.1}%
+\contentsline {section}{\numberline {1.6}Conclusion}{14}{section.1.6}%
+\contentsline {chapter}{\numberline {2}État de l'art}{15}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{15}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Concepts et technologies utilisées}{15}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Le processus Procure-to-Pay et SAP}{15}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Machine Learning pour la détection d'anomalies financières}{16}{subsection.2.2.2}%
+\contentsline {subsubsection}{Approches supervisées}{16}{section*.6}%
+\contentsline {subsubsection}{Approches non supervisées}{16}{section*.7}%
+\contentsline {subsubsection}{Gestion du déséquilibre de classes}{17}{section*.8}%
+\contentsline {subsection}{\numberline {2.2.3}RAG : Retrieval-Augmented Generation}{18}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Technologies de développement web}{19}{subsection.2.2.4}%
+\contentsline {subsubsection}{FastAPI}{19}{section*.9}%
+\contentsline {subsubsection}{React et TypeScript}{19}{section*.10}%
+\contentsline {subsubsection}{ChromaDB et sentence-transformers}{19}{section*.11}%
+\contentsline {section}{\numberline {2.3}Comparaison avec des solutions existantes}{20}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Analyse des solutions similaires}{20}{subsection.2.3.1}%
+\contentsline {subsubsection}{Solutions ERP natives (SAP Audit Management, SAP Analytics Cloud)}{20}{section*.12}%
+\contentsline {subsubsection}{Plateformes analytiques commerciales (Power BI, Tableau)}{20}{section*.13}%
+\contentsline {subsubsection}{Solutions spécialisées P2P (Medius, Basware, Tipalti)}{20}{section*.14}%
+\contentsline {subsubsection}{Approches académiques}{21}{section*.15}%
+\contentsline {subsection}{\numberline {2.3.2}Forces et faiblesses des solutions existantes}{21}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Positionnement de la solution IDP}{21}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Conclusion}{22}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Compréhension et préparation des données}{23}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{23}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Acquisition des données}{23}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Source des données}{23}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Format et structure des données}{24}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Volume et dimensions des données}{24}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Compréhension des données}{25}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Exploration des variables}{25}{subsection.3.3.1}%
+\contentsline {subsubsection}{Variables d'identification}{25}{section*.16}%
+\contentsline {subsubsection}{Variables financières}{25}{section*.17}%
+\contentsline {subsubsection}{Variables temporelles}{26}{section*.18}%
+\contentsline {subsubsection}{Variables catégorielles}{26}{section*.19}%
+\contentsline {subsection}{\numberline {3.3.2}Analyse des relations entre variables}{26}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Détection des problèmes potentiels}{28}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Prétraitement et ingénierie des features}{31}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Nettoyage des données}{31}{subsection.3.4.1}%
+\contentsline {subsubsection}{Agrégation par poste de commande}{31}{section*.20}%
+\contentsline {subsubsection}{Gestion des valeurs manquantes}{32}{section*.21}%
+\contentsline {subsubsection}{Traitement des valeurs aberrantes}{32}{section*.22}%
+\contentsline {subsection}{\numberline {3.4.2}Ingénierie des features}{32}{subsection.3.4.2}%
+\contentsline {subsubsection}{Features financières}{32}{section*.23}%
+\contentsline {paragraph}{Features financières utilisées dans le score de risque composite uniquement.}{32}{section*.24}%
+\contentsline {paragraph}{Features financières retenues pour l'entraînement ML.}{33}{section*.25}%
+\contentsline {subsubsection}{Features temporelles}{33}{section*.26}%
+\contentsline {subsubsection}{Features fournisseur}{33}{section*.27}%
+\contentsline {subsubsection}{Features opérationnelles}{34}{section*.28}%
+\contentsline {subsubsection}{Encodage des variables catégorielles}{34}{section*.29}%
+\contentsline {subsection}{\numberline {3.4.3}Génération des labels proxy}{34}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Normalisation et mise à l'échelle}{35}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Gestion du déséquilibre de classes}{35}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Stockage et gestion des données}{36}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Organisation des fichiers de données}{36}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Datasets de production}{37}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Persistance des artefacts ML}{37}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Conclusion}{38}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Modélisation et évaluation}{39}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{39}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Sélection et justification des modèles}{39}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Architecture multi-modèles}{39}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Modèles supervisés}{40}{subsection.4.2.2}%
+\contentsline {subsubsection}{Régression Logistique}{40}{section*.30}%
+\contentsline {subsubsection}{Random Forest}{40}{section*.31}%
+\contentsline {subsubsection}{XGBoost}{40}{section*.32}%
+\contentsline {subsubsection}{LightGBM}{41}{section*.33}%
+\contentsline {subsection}{\numberline {4.2.3}Modèles non supervisés}{41}{subsection.4.2.3}%
+\contentsline {subsubsection}{Isolation Forest}{41}{section*.34}%
+\contentsline {subsubsection}{K-Means}{41}{section*.35}%
+\contentsline {section}{\numberline {4.3}Techniques d'entraînement et optimisation}{42}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Pipeline d'entraînement}{42}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Validation croisée}{42}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Paramètres des modèles}{42}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Évaluation des modèles}{43}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Métriques pour les modèles supervisés}{43}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Comparaison des performances des modèles supervisés}{43}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Métriques pour l'Isolation Forest}{46}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Métriques pour le K-Means}{46}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}Importance des features}{48}{subsection.4.4.5}%
+\contentsline {section}{\numberline {4.5}Moteur de scoring de risque composite}{49}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Architecture du moteur de scoring}{49}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Formule de scoring composite}{49}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Rôle effectif de chaque modèle dans le pipeline}{51}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Explicabilité des scores}{53}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}Conclusion}{53}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Déploiement et application web}{55}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{55}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Environnement de travail}{55}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Environnement matériel}{55}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Environnement logiciel}{56}{subsection.5.2.2}%
+\contentsline {subsubsection}{Langages de programmation}{56}{section*.36}%
+\contentsline {subsubsection}{Logiciels et éditeurs}{56}{section*.37}%
+\contentsline {subsubsection}{Bibliothèques Python}{57}{section*.38}%
+\contentsline {subsubsection}{Interfaces et API}{58}{section*.39}%
+\contentsline {subsubsection}{Communication et reporting}{61}{section*.40}%
+\contentsline {section}{\numberline {5.3}Présentation de la plateforme}{62}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Interfaces de la plateforme}{62}{subsection.5.3.1}%
+\contentsline {subsubsection}{Authentification}{62}{section*.41}%
+\contentsline {subsubsection}{Dashboard principal}{62}{section*.42}%
+\contentsline {subsubsection}{Transactions}{63}{section*.43}%
+\contentsline {subsubsection}{Fournisseurs}{63}{section*.44}%
+\contentsline {subsubsection}{Assistant IA conversationnel -- IDP Copilot}{64}{section*.45}%
+\contentsline {subsubsection}{Analytics}{66}{section*.46}%
+\contentsline {subsubsection}{Suivi des contrats (Power BI)}{66}{section*.47}%
+\contentsline {subsection}{\numberline {5.3.2}Déploiement prévu de l'application sur Microsoft Azure}{67}{subsection.5.3.2}%
+\contentsline {subsubsection}{Simplicité de mise en \oe {}uvre}{67}{section*.48}%
+\contentsline {subsubsection}{Fiabilité et disponibilité}{67}{section*.49}%
+\contentsline {subsubsection}{Sécurité renforcée}{67}{section*.50}%
+\contentsline {subsubsection}{Adaptabilité des ressources}{68}{section*.51}%
+\contentsline {subsubsection}{Contrôle des coûts}{68}{section*.52}%
+\contentsline {subsubsection}{Justification du choix d'Azure}{69}{section*.53}%
+\contentsline {section}{\numberline {5.4}Conclusion}{70}{section.5.4}%
+\contentsline {chapter}{Conclusion et perspectives}{71}{chapter*.54}%

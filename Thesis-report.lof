@@ -1,39 +1,37 @@
 \babel@toc {french}{}\relax 
 \addvspace {10\p@ }
-\contentsline {xchapter}{Cadre du projet}{5}{chapter.1}%
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Logo officiel de FORVIA}}{6}{figure.1.1}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Architecture globale de la plateforme IDP}}{10}{figure.1.2}%
-\contentsline {figure}{\numberline {1.3}{\ignorespaces Cycle de la méthodologie CRISP-DM}}{12}{figure.1.3}%
-\contentsline {figure}{\numberline {1.4}{\ignorespaces Diagramme de Gantt du projet IDP}}{17}{figure.1.4}%
+\contentsline {xchapter}{Cadre du projet}{3}{chapter.1}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Logo officiel de FORVIA}}{4}{figure.1.1}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Cycle de la méthodologie CRISP-DM}}{9}{figure.1.2}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Processus KDD (\textit {Knowledge Discovery in Databases})}}{9}{figure.1.3}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Étapes de la méthodologie SEMMA}}{10}{figure.1.4}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Cycle de la méthodologie TDSP (\textit {Team Data Science Process})}}{10}{figure.1.5}%
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Cycle de la méthodologie CRISP-DM}}{12}{figure.1.6}%
+\contentsline {figure}{\numberline {1.7}{\ignorespaces Diagramme de Gantt du projet IDP}}{14}{figure.1.7}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{État de l'art}{19}{chapter.2}%
+\contentsline {xchapter}{État de l'art}{15}{chapter.2}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Principe général d'une architecture RAG (Retrieval-Augmented Generation)}}{18}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Logo de FastAPI}}{19}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Logos de React et TypeScript}}{19}{figure.2.3}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Compréhension et préparation des données}{27}{chapter.3}%
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Distribution des montants (\texttt {amount}) : échelle brute, échelle logarithmique et estimation de densité (KDE)}}{30}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Distribution temporelle des dates de document, des mouvements GR (réception) et IR (facturation)}}{30}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Répartition des principales valeurs des variables catégorielles \texttt {purchasing\_doc\_type} et \texttt {purchasing\_group}}}{31}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Matrice de corrélation de Pearson entre les principales variables SAP P2P}}{32}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Benchmark des corrélations clés~: valeurs attendues vs. valeurs observées}}{33}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Relation entre montant GR et montant IR (échelle logarithmique, $r \approx 0.163$)}}{34}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Relation entre le vieillissement (\texttt {Aging Days}) et le score de risque ($r \approx 0.322$, $R^2 = 0.104$)}}{35}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Relation entre la quantité totale (\texttt {total\_quantity}) et le montant par unité (\texttt {amount\_per\_qty}), $r \approx -0.002$}}{35}{figure.3.8}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Pourcentage de valeurs manquantes par colonne dans le jeu de données brut}}{36}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Complétude des mouvements GR et IR au niveau (PO, item)}}{37}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Boxplots (échelle logarithmique) et taux de valeurs aberrantes (méthode IQR) pour les variables financières}}{37}{figure.3.11}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Répartition des classes de labels proxy (\texttt {transaction\_status})}}{38}{figure.3.12}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Distribution du nombre de mouvements GR/IR par couple (PO, item)}}{38}{figure.3.13}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Distribution de la variable cible binaire \texttt {is\_anomaly} avant équilibrage}}{42}{figure.3.14}%
-\contentsline {figure}{\numberline {3.15}{\ignorespaces Distribution des classes de l'ensemble d'entraînement avant et après application de SMOTE}}{43}{figure.3.15}%
-\contentsline {figure}{\numberline {3.16}{\ignorespaces Vue d'ensemble du pipeline de compréhension et de préparation des données (Chapitre 3)}}{45}{figure.3.16}%
+\contentsline {xchapter}{Compréhension et préparation des données}{23}{chapter.3}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Matrice de corrélation de Pearson entre les principales variables SAP P2P}}{27}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Pourcentage de valeurs manquantes par colonne dans le jeu de données brut}}{29}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Complétude des mouvements GR et IR au niveau (PO, item)}}{29}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Boxplots (échelle logarithmique) et taux de valeurs aberrantes (méthode IQR) pour les variables financières}}{30}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Répartition des classes de labels proxy (\texttt {transaction\_status})}}{30}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Distribution du nombre de mouvements GR/IR par couple (PO, item)}}{31}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Distribution de la variable cible binaire \texttt {is\_anomaly} avant équilibrage}}{35}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Distribution des classes de l'ensemble d'entraînement avant et après application de SMOTE}}{36}{figure.3.8}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Modélisation et entraînement}{47}{chapter.4}%
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Courbes ROC (one-vs-rest) des quatre modèles supervisés sur le jeu de test}}{52}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Matrice de confusion du meilleur modèle (XGBoost) sur le jeu de test}}{53}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Validation croisée à 5 plis du meilleur modèle (XGBoost) : accuracy, précision, rappel et F1-score pondérés}}{54}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Choix du nombre de clusters~$k$ : méthode du coude, Silhouette Score et indice de Davies-Bouldin}}{56}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Segmentation des fournisseurs en 3 clusters — projection PCA (PC1 = 32{,}0\%, PC2 = 17{,}3\%)}}{56}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Répartition des fournisseurs par tier (gauche) et montant total engagé par tier (droite)}}{57}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Importance des features — modèle XGBoost (Top 15)}}{58}{figure.4.7}%
+\contentsline {xchapter}{Modélisation et évaluation}{39}{chapter.4}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Courbes ROC (one-vs-rest) des quatre modèles supervisés sur le jeu de test}}{44}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Matrice de confusion du meilleur modèle (LightGBM) sur le jeu de test}}{44}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Validation croisée à 5 plis du meilleur modèle (LightGBM) : F1-score macro sur les 5 plis}}{45}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Choix du nombre de clusters~$k$ : méthode du coude, Silhouette Score et indice de Davies-Bouldin}}{47}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Segmentation des fournisseurs en 3 clusters — projection PCA (PC1 = 32{,}0\%, PC2 = 17{,}3\%)}}{47}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Répartition des fournisseurs par tier (gauche) et montant total engagé par tier (droite)}}{48}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Importance des features — modèle LightGBM (sur les 20 features propres, sans leakage)}}{49}{figure.4.7}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Déploiement et application web}{63}{chapter.5}%
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture générale de la plateforme IDP}}{70}{figure.5.1}%
+\contentsline {xchapter}{Déploiement et application web}{55}{chapter.5}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture générale de la plateforme IDP}}{62}{figure.5.1}%
