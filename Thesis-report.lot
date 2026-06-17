@@ -3,27 +3,25 @@
 \contentsline {xchapter}{Cadre du projet}{3}{chapter.1}%
 \contentsline {table}{\numberline {1.1}{\ignorespaces Comparaison des méthodologies de travail}}{11}{table.1.1}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{État de l'art}{15}{chapter.2}%
-\contentsline {table}{\numberline {2.1}{\ignorespaces Comparaison des solutions de surveillance P2P}}{21}{table.2.1}%
+\contentsline {xchapter}{Compréhension et préparation des données}{15}{chapter.2}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Caractéristiques du jeu de données (Documents1.csv)}}{17}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Catégories de variables dans le jeu de données brut (Documents1.csv)}}{18}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Principales corrélations observées et leur interprétation}}{20}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Labels proxy générés par le moteur de règles métier (colonne \texttt {anomaly\_type})}}{26}{table.2.4}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Organisation des répertoires de données du projet}}{29}{table.2.5}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Compréhension et préparation des données}{23}{chapter.3}%
-\contentsline {table}{\numberline {3.1}{\ignorespaces Caractéristiques du jeu de données brut (Documents1.csv)}}{25}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Synthèse des principales corrélations entre variables SAP P2P}}{28}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Labels proxy générés par le moteur de règles métier (colonne \texttt {anomaly\_type})}}{34}{table.3.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Organisation des répertoires de données du projet}}{37}{table.3.4}%
+\contentsline {xchapter}{Modélisation et évaluation}{31}{chapter.3}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Paramètres des modèles de Machine Learning}}{39}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Performances comparatives des modèles supervisés sur le jeu de test (20 features, sans leakage)}}{40}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Scores K-Means pour $k \in [2, 6]$ sur le jeu d'entraînement}}{43}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Composantes du score de risque composite v2 et leurs pondérations recalibrées}}{47}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Correspondance score de risque / niveau de risque}}{47}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Rôle de chaque modèle dans le pipeline IDP}}{48}{table.3.6}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Modélisation et évaluation}{39}{chapter.4}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Paramètres des modèles de Machine Learning}}{43}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Performances comparatives des modèles supervisés sur le jeu de test (20 features, sans leakage)}}{44}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Scores K-Means pour $k \in [2, 6]$ sur le jeu d'entraînement}}{46}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Composantes du score de risque composite v2 et leurs pondérations recalibrées}}{50}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Correspondance score de risque / niveau de risque}}{51}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Rôle de chaque modèle dans le pipeline IDP}}{52}{table.4.6}%
-\addvspace {10\p@ }
-\contentsline {xchapter}{Déploiement et application web}{55}{chapter.5}%
-\contentsline {table}{\numberline {5.1}{\ignorespaces Caractéristiques de l'environnement matériel de développement}}{55}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Logiciels et éditeurs utilisés}}{57}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Bibliothèques Python utilisées, par domaine}}{58}{table.5.3}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Principaux endpoints de l'API REST FastAPI}}{60}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Comparaison entre Ollama (local) et l'API Groq}}{65}{table.5.5}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Comparaison des solutions d'hébergement envisageables pour la plateforme IDP}}{69}{table.5.6}%
+\contentsline {xchapter}{Déploiement et application web}{51}{chapter.4}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Caractéristiques de l'environnement matériel de développement}}{51}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Logiciels et éditeurs utilisés}}{53}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Bibliothèques Python utilisées, par domaine}}{54}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Principaux endpoints de l'API REST FastAPI}}{56}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Comparaison entre Ollama (local) et l'API Groq}}{61}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Comparaison des solutions d'hébergement envisageables pour la plateforme IDP}}{65}{table.4.6}%

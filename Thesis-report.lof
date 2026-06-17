@@ -9,29 +9,28 @@
 \contentsline {figure}{\numberline {1.6}{\ignorespaces Cycle de la méthodologie CRISP-DM}}{12}{figure.1.6}%
 \contentsline {figure}{\numberline {1.7}{\ignorespaces Diagramme de Gantt du projet IDP}}{14}{figure.1.7}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{État de l'art}{15}{chapter.2}%
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Principe général d'une architecture RAG (Retrieval-Augmented Generation)}}{18}{figure.2.1}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Logo de FastAPI}}{19}{figure.2.2}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Logos de React et TypeScript}}{19}{figure.2.3}%
+\contentsline {xchapter}{Compréhension et préparation des données}{15}{chapter.2}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Matrice de corrélation de Pearson entre les principales variables SAP P2P (log1p, 294~722 transactions)}}{19}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Boxplots (échelle log1p) des features fournisseurs agrégées~: présence de valeurs aberrantes dans toutes les variables}}{21}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Répartition des classes de labels proxy (\texttt {anomaly\_type})~: forte dominance de la classe \texttt {NONE}}}{22}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Distribution du nombre de transactions par fournisseur dans le jeu de données agrégé}}{23}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Impact de SMOTE sur l'équilibre des classes dans l'ensemble d'entraînement (avant~: 235~777 échantillons, après~: 677~148 échantillons)}}{28}{figure.2.5}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Compréhension et préparation des données}{23}{chapter.3}%
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Matrice de corrélation de Pearson entre les principales variables SAP P2P}}{27}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Pourcentage de valeurs manquantes par colonne dans le jeu de données brut}}{29}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Complétude des mouvements GR et IR au niveau (PO, item)}}{29}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Boxplots (échelle logarithmique) et taux de valeurs aberrantes (méthode IQR) pour les variables financières}}{30}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Répartition des classes de labels proxy (\texttt {transaction\_status})}}{30}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Distribution du nombre de mouvements GR/IR par couple (PO, item)}}{31}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Distribution de la variable cible binaire \texttt {is\_anomaly} avant équilibrage}}{35}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Distribution des classes de l'ensemble d'entraînement avant et après application de SMOTE}}{36}{figure.3.8}%
+\contentsline {xchapter}{Modélisation et évaluation}{31}{chapter.3}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Architecture de la Régression Logistique~: modèle linéaire avec fonction sigmoïde}}{33}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Architecture de la Random Forest~: $N$ arbres de décision entraînés par \textit {bagging}, agrégés par vote majoritaire}}{34}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Principe de XGBoost~: sous-échantillonnage des données et construction parallèle d'arbres correcteurs d'erreurs résiduelles}}{35}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Principe de LightGBM~: construction séquentielle \textit {leaf-wise} des arbres de boosting par gradient}}{35}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Architecture de l'Isolation Forest~: les anomalies (n\oe {}uds foncés) sont isolées plus rapidement dans les iTrees que les observations normales}}{36}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Isolation Forest~: distribution des scores d'isolation, répartition des anomalies détectées (5\%) et scores par classe réelle sur le jeu de test}}{37}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Principe du K-Means~: avant clustering, les données sont non partitionnées~; après, chaque point est affecté au cluster le plus proche}}{37}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Courbes ROC (one-vs-rest) des quatre modèles supervisés sur le jeu de test}}{40}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Matrice de confusion du meilleur modèle (LightGBM) sur le jeu de test}}{41}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Validation croisée à 5 plis du meilleur modèle (LightGBM) : F1-score macro sur les 5 plis}}{41}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Choix du nombre de clusters~$k$ : méthode du coude, Silhouette Score et indice de Davies-Bouldin}}{43}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Segmentation des fournisseurs en 3 clusters — projection PCA (PC1 = 32{,}0\%, PC2 = 17{,}3\%)}}{44}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Répartition des fournisseurs par tier (gauche) et montant total engagé par tier (droite)}}{44}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Importance des features — modèle LightGBM (sur les 20 features propres, sans leakage)}}{45}{figure.3.14}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Modélisation et évaluation}{39}{chapter.4}%
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Courbes ROC (one-vs-rest) des quatre modèles supervisés sur le jeu de test}}{44}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Matrice de confusion du meilleur modèle (LightGBM) sur le jeu de test}}{44}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Validation croisée à 5 plis du meilleur modèle (LightGBM) : F1-score macro sur les 5 plis}}{45}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Choix du nombre de clusters~$k$ : méthode du coude, Silhouette Score et indice de Davies-Bouldin}}{47}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Segmentation des fournisseurs en 3 clusters — projection PCA (PC1 = 32{,}0\%, PC2 = 17{,}3\%)}}{47}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Répartition des fournisseurs par tier (gauche) et montant total engagé par tier (droite)}}{48}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Importance des features — modèle LightGBM (sur les 20 features propres, sans leakage)}}{49}{figure.4.7}%
-\addvspace {10\p@ }
-\contentsline {xchapter}{Déploiement et application web}{55}{chapter.5}%
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture générale de la plateforme IDP}}{62}{figure.5.1}%
+\contentsline {xchapter}{Déploiement et application web}{51}{chapter.4}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Architecture générale de la plateforme IDP}}{58}{figure.4.1}%

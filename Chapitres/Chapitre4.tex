@@ -15,6 +15,16 @@ Ce chapitre est organisé comme suit~: la Section~\ref{sec:selection_ch4} prése
 \label{sec:selection_ch4}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Contexte théorique : Machine Learning pour la détection d'anomalies financières}
+
+La détection d'anomalies dans les données financières et comptables mobilise deux grandes familles d'approches, choisies en fonction de la disponibilité des labels~\cite{chandola2009anomaly}~:
+
+\textbf{Approches supervisées} --- Lorsque des données labellisées sont disponibles, un classificateur est entraîné à distinguer transactions normales et anormales. En l'absence de données de fraude vérifiées dans notre contexte P2P, des \textbf{labels proxy} générés par le moteur de règles métier SAP (mismatches GR/IR, vieillissement, écarts de montants) servent de supervision indirecte. Des techniques comme \textbf{SMOTE} permettent de compenser le fort déséquilibre de classes inhérent à ce type de données~\cite{chawla2002smote}. Quatre modèles supervisés complémentaires sont retenus~: la Régression Logistique (référence interprétable), la Random Forest (robustesse et feature importance), et les algorithmes de boosting par gradient XGBoost~\cite{chen2016xgboost} et LightGBM~\cite{ke2017lightgbm}, reconnus pour leurs hautes performances sur données tabulaires.
+
+\textbf{Approches non supervisées} --- Lorsqu'aucun label n'est disponible, des méthodes non supervisées identifient les observations qui s'écartent statistiquement de la norme sans supervision préalable. L'\textbf{Isolation Forest}~\cite{liu2008isolation} détecte les anomalies transactionnelles en exploitant le principe que les observations anormales sont plus faciles à isoler dans un arbre aléatoire. Le \textbf{K-Means} segmente les fournisseurs en profils comportementaux homogènes, contextualisant ainsi le risque de chaque transaction par rapport au comportement habituel de son fournisseur.
+
+L'architecture multi-modèles combinant ces deux familles offre une couverture plus large des types d'anomalies qu'une approche mono-modèle et constitue le cœur analytique de la plateforme IDP.
+
 \subsection{Architecture multi-modèles}
 
 La stratégie de modélisation adoptée repose sur une architecture multi-modèles complémentaires, où chaque modèle apporte un signal différent qui est ensuite combiné par le moteur de scoring~:
@@ -29,72 +39,82 @@ La stratégie de modélisation adoptée repose sur une architecture multi-modèl
 
 \subsubsection{Régression Logistique}
 
-La Régression Logistique est le modèle de référence (baseline) du projet. Elle modélise la probabilité d'appartenance à une classe via la fonction sigmoïde~:
+La Régression Logistique est le modèle de référence (\textit{baseline}) du projet. Elle modélise la probabilité d'appartenance à une classe via la fonction sigmoïde, qui transforme une combinaison linéaire des features en une probabilité comprise entre 0 et 1. Ses avantages dans notre contexte sont~: l'interprétabilité directe de ses coefficients (les features à coefficients élevés sont les plus discriminantes), la rapidité d'entraînement, et la production naturelle de probabilités calibrées utilisables dans le moteur de scoring. Sa principale limitation est sa linéarité, qui ne lui permet pas de capturer les interactions complexes entre features, d'où sa position de modèle de référence plutôt que de modèle de production.
 
-\begin{equation}
-P(y=1 | \mathbf{x}) = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x} + b)}}
-\label{eq:logistic}
-\end{equation}
-
-où $\mathbf{x}$ est le vecteur de features, $\mathbf{w}$ les poids appris et $b$ le biais. Ses avantages dans notre contexte sont~: l'interprétabilité directe de ses coefficients (les features avec des poids élevés sont les plus discriminantes), la rapidité d'entraînement, et la production naturelle de probabilités calibrées. Sa principale limitation est sa linéarité, qui ne lui permet pas de capturer les interactions complexes entre features.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{regression.jpeg}
+    \caption{Architecture de la Régression Logistique~: modèle linéaire avec fonction sigmoïde}
+    \label{fig:logistic_regression_arch}
+\end{figure}
 
 \subsubsection{Random Forest}
 
-La Random Forest (\textit{Forêt Aléatoire}) est un ensemble de $N$ arbres de décision entraînés sur des sous-échantillons aléatoires du jeu de données (\textit{bagging}). La prédiction finale est la moyenne des probabilités de tous les arbres~:
+La Random Forest (\textit{Forêt Aléatoire}) est un ensemble de $N$ arbres de décision entraînés sur des sous-échantillons aléatoires du jeu de données selon le principe du \textit{bagging}. La prédiction finale est obtenue par agrégation des probabilités de tous les arbres de la forêt. Ses avantages sont~: la robustesse au surapprentissage grâce au \textit{bagging}, la capacité à capturer des interactions non-linéaires entre features, et la fourniture de mesures d'importance des variables (\textit{feature importance} par impureté de Gini), très utiles pour l'explicabilité des décisions. Dans notre projet, la Random Forest constitue le modèle supervisé de référence intermédiaire entre la Régression Logistique et les algorithmes de boosting.
 
-\begin{equation}
-P_{RF}(y=1|\mathbf{x}) = \frac{1}{N}\sum_{i=1}^{N} h_i(\mathbf{x})
-\label{eq:rf}
-\end{equation}
-
-où $h_i$ est le $i$-ème arbre. Ses avantages sont~: la robustesse au surapprentissage grâce au \textit{bagging}, la capacité à capturer des interactions non-linéaires entre features, et la fourniture de mesures d'importance des variables (\textit{feature importance} par impureté de Gini) très utiles pour l'explicabilité. Dans notre projet, Random Forest constitue le modèle supervisé de référence pour la génération des probabilités d'anomalie.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{random-forest.jpg}
+    \caption{Architecture de la Random Forest~: $N$ arbres de décision entraînés par \textit{bagging}, agrégés par vote majoritaire}
+    \label{fig:random_forest_arch}
+\end{figure}
 
 \subsubsection{XGBoost}
 
-XGBoost (\textit{eXtreme Gradient Boosting}) est un algorithme de boosting par gradient qui construit séquentiellement des arbres correcteurs d'erreurs résiduelles. À chaque itération $t$, un nouvel arbre $h_t$ est appris pour minimiser la perte résiduelle~:
+XGBoost (\textit{eXtreme Gradient Boosting}) est un algorithme de boosting par gradient qui construit séquentiellement des arbres correcteurs d'erreurs résiduelles. À chaque itération, un nouvel arbre est entraîné pour minimiser la perte résiduelle du modèle précédent, pondérée par un taux d'apprentissage. XGBoost intègre une régularisation L1/L2 sur les poids des feuilles, ce qui le rend robuste au surapprentissage sur des jeux de données de taille moyenne. Il gère également nativement les valeurs manquantes par apprentissage de la direction d'imputation optimale, un avantage appréciable sur des données SAP parfois incomplètes.
 
-\begin{equation}
-F_t(\mathbf{x}) = F_{t-1}(\mathbf{x}) + \eta \cdot h_t(\mathbf{x})
-\label{eq:xgboost}
-\end{equation}
-
-où $\eta$ est le taux d'apprentissage. XGBoost intègre une régularisation L1/L2 sur les poids des feuilles, ce qui le rend robuste au surapprentissage sur des jeux de données de taille moyenne. Il gère nativement les valeurs manquantes par apprentissage de la direction d'imputation optimale.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{XGBOOST.png}
+    \caption{Principe de XGBoost~: sous-échantillonnage des données et construction parallèle d'arbres correcteurs d'erreurs résiduelles}
+    \label{fig:xgboost_arch}
+\end{figure}
 
 \subsubsection{LightGBM}
 
-LightGBM (\textit{Light Gradient Boosting Machine}) est une variante optimisée de XGBoost utilisant deux techniques innovantes pour réduire la complexité computationnelle~:
-\begin{itemize}
-    \item GOSS (\textit{Gradient-based One-Side Sampling})~: conserve uniquement les instances avec les gradients les plus élevés, réduisant la taille effective du jeu d'entraînement sans perte significative de précision.
-    \item EFB (\textit{Exclusive Feature Bundling})~: regroupe les features mutuellement exclusives pour réduire la dimensionnalité.
-\end{itemize}
+LightGBM (\textit{Light Gradient Boosting Machine}) est une variante optimisée de XGBoost reposant sur deux techniques innovantes~: le \textit{GOSS} (\textit{Gradient-based One-Side Sampling}), qui conserve uniquement les instances aux gradients les plus élevés afin de réduire la taille effective du jeu d'entraînement sans perte significative de précision~; et l'\textit{EFB} (\textit{Exclusive Feature Bundling}), qui regroupe les features mutuellement exclusives pour réduire la dimensionnalité. Ces optimisations rendent LightGBM particulièrement adapté aux jeux de données de grande dimension (294~722 transactions, 30+ features) et lui permettent de produire des temps d'entraînement significativement plus courts que XGBoost pour des performances équivalentes, voire supérieures.
 
-LightGBM est particulièrement adapté aux jeux de données de grande dimension (294~722 transactions, 30+ features) et produit des temps d'entraînement significativement plus courts que XGBoost pour des performances équivalentes.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{lightgbm.png}
+    \caption{Principe de LightGBM~: construction séquentielle \textit{leaf-wise} des arbres de boosting par gradient}
+    \label{fig:lightgbm_arch}
+\end{figure}
 
 \subsection{Modèles non supervisés}
 
 \subsubsection{Isolation Forest}
 
-L'Isolation Forest est un algorithme de détection d'anomalies non supervisé basé sur le concept d'\textit{isolation} : les anomalies sont rares et différentes des observations normales, elles nécessitent donc moins de splits dans un arbre de décision aléatoire pour être isolées~\cite{liu2008isolation}. Le score d'anomalie est calculé comme~:
+L'Isolation Forest est un algorithme de détection d'anomalies non supervisé fondé sur le concept d'\textit{isolation}~\cite{liu2008isolation}. Son principe repose sur l'observation que les anomalies sont rares et structurellement différentes des observations normales~: elles nécessitent donc en moyenne moins de partitions (\textit{splits}) dans un arbre de décision aléatoire pour être isolées du reste des données. Plus une observation est isolée rapidement, plus son score d'anomalie est élevé. Un score proche de~1 indique une forte suspicion d'anomalie, un score proche de~0{,}5 une observation normale.
 
-\begin{equation}
-s(\mathbf{x}, n) = 2^{-\frac{E[h(\mathbf{x})]}{c(n)}}
-\label{eq:iforest}
-\end{equation}
+Dans notre pipeline, l'Isolation Forest est entraîné sur les features numériques normalisées avec un taux de contamination de 5\% (\texttt{contamination=0.05}). Il produit un flag binaire (\texttt{anomaly\_if\_flag}) et un score continu (\texttt{anomaly\_if\_score}) pour chaque transaction. Ces sorties sont complétées par des détecteurs statistiques (Z-score, IQR) pour une validation croisée des anomalies détectées.
 
-où $E[h(\mathbf{x})]$ est la profondeur d'isolation moyenne de l'observation $\mathbf{x}$ dans la forêt, et $c(n)$ est la profondeur moyenne d'un arbre binaire de recherche. Un score proche de 1 indique une anomalie, un score proche de 0.5 une observation normale.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{isolation.png}
+    \caption{Architecture de l'Isolation Forest~: les anomalies (n\oe{}uds foncés) sont isolées plus rapidement dans les iTrees que les observations normales}
+    \label{fig:isolation_arch}
+\end{figure}
 
-Dans notre pipeline, l'Isolation Forest est entraîné sur les features numériques normalisées et produit un flag binaire (\texttt{anomaly\_if\_flag}) et un score continu (\texttt{anomaly\_if\_score}). Ces sorties sont complétées par des détecteurs statistiques (Z-score, IQR) pour une validation croisée des anomalies.
+La Figure~\ref{fig:anomaly_distribution} illustre la distribution des scores d'isolation et la répartition des anomalies détectées sur le jeu de test.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figures/04_anomaly_distribution.png}
+    \caption{Isolation Forest~: distribution des scores d'isolation, répartition des anomalies détectées (5\%) et scores par classe réelle sur le jeu de test}
+    \label{fig:anomaly_distribution}
+\end{figure}
 
 \subsubsection{K-Means}
 
-L'algorithme K-Means partitionne les fournisseurs en $k$ groupes homogènes en minimisant la somme des distances euclidiennes intra-cluster~:
+L'algorithme K-Means partitionne les fournisseurs en $k$ groupes homogènes en cherchant à minimiser la dispersion intra-cluster, c'est-à-dire la somme des distances euclidiennes entre chaque fournisseur et le centroïde de son cluster. L'algorithme alterne entre deux étapes~: l'affectation de chaque observation au cluster dont le centroïde est le plus proche, et la mise à jour des centroïdes par calcul de la moyenne des observations affectées. La méthode du coude combinée au Silhouette Score est utilisée pour déterminer le nombre optimal de clusters $k$. Les clusters obtenus sont ensuite profilés et labellisés en tiers de risque (\textit{Tier-1 Strategic}, \textit{Tier-2 Important}, \textit{Tier-3 Tactical}) sur la base de leurs caractéristiques comportementales agrégées.
 
-\begin{equation}
-\min_{C} \sum_{j=1}^{k} \sum_{\mathbf{x} \in C_j} \|\mathbf{x} - \mu_j\|^2
-\label{eq:kmeans}
-\end{equation}
-
-où $\mu_j$ est le centroïde du cluster $C_j$. La méthode du coude (\textit{elbow method}) est utilisée pour déterminer le nombre optimal de clusters $k$. Les clusters obtenus sont profilés et labellisés en tiers de risque (ex.~: \textit{Haute Fréquence}, \textit{Occasionnel}, \textit{À Risque Élevé}) sur la base de leurs caractéristiques agrégées.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{kmeans.png}
+    \caption{Principe du K-Means~: avant clustering, les données sont non partitionnées~; après, chaque point est affecté au cluster le plus proche}
+    \label{fig:kmeans_arch}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Techniques d'entraînement et optimisation}
@@ -158,19 +178,33 @@ K-Means & \texttt{n\_clusters=k*} (déterminé par méthode du coude), \texttt{r
 
 \subsection{Métriques pour les modèles supervisés}
 
-Les modèles supervisés sont évalués à l'aide d'un ensemble complet de métriques adaptées au contexte déséquilibré de la détection d'anomalies~:
+Les modèles supervisés sont évalués à l'aide d'un ensemble complet de métriques adaptées au contexte déséquilibré de la détection d'anomalies.
 
-\begin{itemize}
-    \item Précision (Precision)~: $\frac{TP}{TP + FP}$. Mesure la capacité du modèle à éviter les faux positifs (transactions normales classées comme anormales). Primordiale pour éviter les alertes injustifiées.
+\textbf{Précision (Precision)} --- Mesure la capacité du modèle à éviter les faux positifs (transactions normales classées comme anormales). Primordiale pour éviter les alertes injustifiées.
+\begin{equation}
+    \text{Precision} = \frac{TP}{TP + FP}
+    \label{eq:precision}
+\end{equation}
 
-    \item Rappel (Recall)~: $\frac{TP}{TP + FN}$. Mesure la capacité à détecter toutes les véritables anomalies. Primordial pour ne pas manquer de transactions risquées.
+\textbf{Rappel (Recall)} --- Mesure la capacité à détecter toutes les véritables anomalies. Primordial pour ne pas manquer de transactions risquées.
+\begin{equation}
+    \text{Recall} = \frac{TP}{TP + FN}
+    \label{eq:recall}
+\end{equation}
 
-    \item F1-score~: $\frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$. Moyenne harmonique entre précision et rappel, métrique principale pour les classes déséquilibrées.
+\textbf{F1-score} --- Moyenne harmonique entre précision et rappel~; métrique principale retenue pour les classes déséquilibrées.
+\begin{equation}
+    \text{F1} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+    \label{eq:f1}
+\end{equation}
 
-    \item ROC-AUC~: aire sous la courbe ROC, mesure globale de la capacité discriminante du modèle, insensible au seuil de classification.
+\textbf{Accuracy} --- Proportion globale de prédictions correctes. Moins pertinente en cas de déséquilibre, présentée à titre de référence.
+\begin{equation}
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+    \label{eq:accuracy}
+\end{equation}
 
-    \item Accuracy~: proportion globale de prédictions correctes ($\frac{TP+TN}{TP+TN+FP+FN}$). Moins pertinente en cas de déséquilibre, présentée à titre de référence.
-\end{itemize}
+\textbf{ROC-AUC} --- Aire sous la courbe ROC~; mesure globale de la capacité discriminante du modèle, insensible au seuil de classification.
 
 \subsection{Comparaison des performances des modèles supervisés}
 
